@@ -1,6 +1,8 @@
 # Apex Innovate – Current release and acceptance register
 
-Release baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
+Latest application release: PR #21, commit `eed5aaca3fccd2807ce19dc6f8aa6ef775385a8b`, production deployment `dpl_59EsJ7iZKta6zLWNid3Naz5yHYnS`, READY; verified 29 November 2026. See Contact email evidence below. Documentation-only updates may follow without changing the deployed application.
+
+Previous baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
 
 ## Completed (retain evidence; avoid repeating completed source work)
 
@@ -29,7 +31,9 @@ Apex Innovate FZE LLC is a UAE-registered company active in e-commerce and marke
 - Contact metadata, shared Organization structured data and correspondence privacy wording include email. Canonical URLs, sitemap and robots remain unchanged.
 - Mailbox provisioning and delivery have not been tested; no email was sent.
 - Production build, TypeScript and lint passed. Built Contact HTML contains the mailto link, both WhatsApp destinations and the Organization email. Build used system TLS certificates for Google Fonts.
-- Browser viewport checks could not run: browser executable unavailable and download blocked. Production verification pending.
+- Local browser viewport checks could not run: browser executable unavailable and download blocked. Cloud browser verified the live desktop Contact page, email mailto destination and both WhatsApp links. Mobile viewport checks remain unverified.
+- PR #21 merged as `eed5aaca3fccd2807ce19dc6f8aa6ef775385a8b`; authorized production workflow run `46297107542` published deployment `dpl_59EsJ7iZKta6zLWNid3Naz5yHYnS`, READY, with both official domains assigned to that exact application SHA.
+- Live HTTP 200 checks: homepage, Contact on both hostnames, Privacy, Terms, sitemap and robots. Homepage Organization JSON-LD contains the email; both Contact hostnames return its mailto link. Mail delivery remains untested.
 
 ## History
 
