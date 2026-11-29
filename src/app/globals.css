@@ -39,6 +39,7 @@
 .apx-contact-intro{max-width:62ch;font-size:clamp(17px,1.65vw,21px);line-height:1.55;color:var(--muted-ink);margin:0 0 40px}
 .apx-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .apx-contact-card{display:flex;flex-direction:column;gap:12px;min-height:180px;border-top:1px solid var(--line);padding-top:24px;text-decoration:none}
+.apx-contact-email{grid-column:1/-1}
 .apx-contact-card:hover .apx-contact-action{color:var(--accent-text)}
 .apx-contact-label{color:var(--accent-text);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 .apx-contact-name{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.04em;line-height:1.18;color:var(--ink)}

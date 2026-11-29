@@ -15,9 +15,12 @@ export const siteConfig = {
   url: "https://apexinnovate.ae",
 } as const;
 
+export const companyEmail = "connect@apexinnovate.ae";
+
 export const companyConfig: CompanyConfig = {
   company: "Apex Innovate FZE LLC",
   links: {
+    email: `mailto:${companyEmail}`,
     whatsapp: "https://wa.me/971586749577",
     whatsappLebanon: "https://wa.me/96176713497",
   },

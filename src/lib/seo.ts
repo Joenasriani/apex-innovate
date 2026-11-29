@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { companyPositioning } from "@/data/config";
+import { companyPositioning, companyEmail } from "@/data/config";
 import { ventures, type VentureId } from "@/data/ventures";
 
 /**
@@ -61,6 +61,7 @@ export const organizationNode = {
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
   legalName: "Apex Innovate FZE LLC",
+  email: companyEmail,
   url: `${SITE_URL}/`,
   description: companyPositioning.description,
   address: { "@type": "PostalAddress", addressLocality: "Ajman", addressCountry: "AE" },
