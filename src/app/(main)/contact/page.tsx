@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { ContentPanel } from "@/components/layout/content-panel";
-import { companyConfig } from "@/data/config";
+import { companyConfig, companyEmail } from "@/data/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Apex Innovate FZE LLC for business enquiries, partnerships and new ventures via WhatsApp in the UAE or Lebanon.",
+  description: "Contact Apex Innovate FZE LLC for business enquiries, partnerships and new ventures by email or WhatsApp in the UAE or Lebanon.",
   path: "/contact",
 });
 
@@ -26,9 +26,17 @@ export default function ContactPage() {
   return (
     <ContentPanel sectionId="contact" title="Get in touch.">
       <p className="apx-contact-intro">
-        For business enquiries, partnerships and project discussions, contact Apex Innovate directly via WhatsApp.
+        For business enquiries, partnerships and project discussions, contact Apex Innovate by email or WhatsApp.
       </p>
       <div className="apx-contact-grid">
+        <a className="apx-contact-card apx-contact-email" href={companyConfig.links.email}>
+          <span className="apx-contact-label">Business enquiries</span>
+          <span className="apx-contact-name">Email</span>
+          <span className="apx-contact-detail">{companyEmail}</span>
+          <span className="apx-contact-action">
+            Send an email <span aria-hidden="true">↗</span>
+          </span>
+        </a>
         {contacts.map((contact) => (
           <a
             key={contact.location}

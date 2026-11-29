@@ -19,8 +19,17 @@ Apex Innovate FZE LLC is a UAE-registered company active in e-commerce and marke
 - Final rendered checks for changed content on the next published release; record actual HTTP and browser outcomes separately from deployment metadata.
 - Search Console recrawl of retired URLs and current content, when new crawl evidence is available.
 - Licence renewal/validity evidence: recorded expiry 2 December 2026; verify with company records.
-- Legal sufficiency and actual privacy practices: qualified review; corporate mailbox only when operationally verified.
+- Legal sufficiency and actual privacy practices: qualified review; mailbox delivery remains untested.
 - Previously recorded live cache, CSP/font, social preview and responsive evidence gaps remain separate from completed local tests. No broad re-audit is required without a specific change or new evidence.
+
+## Contact email – 29 November 2026
+
+- Joe approved connect@apexinnovate.ae as the main public website email.
+- Contact page places a full-width email card before both existing WhatsApp cards; the mailto link uses shared company configuration.
+- Contact metadata, shared Organization structured data and correspondence privacy wording include email. Canonical URLs, sitemap and robots remain unchanged.
+- Mailbox provisioning and delivery have not been tested; no email was sent.
+- Production build, TypeScript and lint passed. Built Contact HTML contains the mailto link, both WhatsApp destinations and the Organization email. Build used system TLS certificates for Google Fonts.
+- Browser viewport checks could not run: browser executable unavailable and download blocked. Production verification pending.
 
 ## History
 

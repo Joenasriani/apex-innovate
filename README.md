@@ -1,6 +1,6 @@
 # Apex Innovate FZE LLC
 
-Apex Innovate FZE LLC is a UAE-registered company active in e-commerce and marketing management, developing and managing businesses, digital platforms and new ventures. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The selected ventures are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
+Apex Innovate FZE LLC is a UAE-registered company active in e-commerce and marketing management, developing and managing businesses, digital platforms and new ventures. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The main public email is connect@apexinnovate.ae, displayed on the Contact page alongside WhatsApp. The selected ventures are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
 
 Official website: https://apexinnovate.ae/
 

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2 className="legal-heading">Information you provide</h2>
-          <p className="mt-2">When you contact Apex Innovate through WhatsApp or another communication channel, we may receive your name, phone number and the information you include in your message. We use this information to respond to enquiries and manage business correspondence. WhatsApp processes messages and related information under its own privacy terms.</p>
+          <p className="mt-2">When you contact Apex Innovate by email, WhatsApp or another communication channel, we may receive your name, email address, phone number and the information you include in your message. We use this information to respond to enquiries and manage business correspondence. WhatsApp processes messages and related information under its own privacy terms.</p>
         </section>
         <section>
           <h2 className="legal-heading">Website technology</h2>
