@@ -126,3 +126,6 @@
   .apx-contact-detail{font-size:13px}
   .apx-contact-action{font-size:11px}
 }
+
+.apx-contact-action-mobile{display:none}
+@media(max-width:760px){.apx-contact-action-desktop{display:none}.apx-contact-action-mobile{display:inline}}
