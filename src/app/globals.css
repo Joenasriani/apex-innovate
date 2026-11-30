@@ -129,3 +129,7 @@
 
 .apx-contact-action-mobile{display:none}
 @media(max-width:760px){.apx-contact-action-desktop{display:none}.apx-contact-action-mobile{display:inline}}
+
+/* Separate the enquiry form from the alternate contact directory. */
+.apx-page[data-section="contact"] .apx-enquiry{margin-bottom:clamp(56px,6vw,88px)}
+@media(max-width:760px){.apx-page[data-section="contact"] .apx-enquiry{margin-bottom:48px}}
