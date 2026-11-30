@@ -27,12 +27,12 @@ export default function ContactPage() {
   return (
     <ContentPanel sectionId="contact" title="Discuss your project.">
       <p className="apx-contact-intro">
-        For business enquiries, partnerships and project discussions, tell us what you have in mind.
+        Share your project objectives, business requirements or partnership enquiry.
       </p>
       <EnquiryForm />
       <h2 className="apx-contact-methods-heading">Other ways to connect</h2>
       <div className="apx-contact-grid">
-        <a className="apx-contact-card apx-contact-email" href={companyConfig.links.email}>
+        <a className="apx-contact-card" href={companyConfig.links.email}>
           <span className="apx-contact-label">Business enquiries</span>
           <span className="apx-contact-name">Email</span>
           <span className="apx-contact-detail">{companyEmail}</span>
