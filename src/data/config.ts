@@ -4,7 +4,7 @@ import type { CompanyConfig } from "@/types";
 export const companyPositioning = {
   heroEyebrow: "ARTIFICIAL INTELLIGENCE & INNOVATION · UNITED ARAB EMIRATES",
   heroSubtitle: "Intelligent solutions, digital products and creative experiences for businesses.",
-  description: "Apex Innovate FZE LLC is a UAE-based company bringing together artificial intelligence, innovation consultancy, software development and creative technology to help businesses develop digital products and improve their operations and customer experiences.",
+  description: "Apex Innovate is a UAE-based artificial intelligence, innovation and creative technology company.",
 } as const;
 
 export const siteConfig = {
@@ -26,4 +26,102 @@ export const companyConfig: CompanyConfig = {
   },
 };
 
-export const capabilities = [["Artificial Intelligence","Integrate intelligent solutions, AI-powered applications and automation into your business."],["Innovation & Consultancy","Identify emerging opportunities, rethink existing processes and develop forward-looking strategies."],["Software & Digital Products","Transform ideas into functional applications, platforms and interactive experiences."],["Digital Commerce","Develop and enhance online business models, marketplaces and commerce experiences."],["Marketing & Communication","Strengthen brand positioning, digital presence and audience engagement."],["Creative & Digital Content","Create visual communication, multimedia content and technology-driven experiences."]] as const;
+export const capabilities = [
+  [
+    "Artificial Intelligence & Automation",
+    "Harness artificial intelligence to improve business operations, enhance decision-making and create new possibilities.",
+    [
+      "AI-powered applications and intelligent systems",
+      "AI agents and workflow automation",
+      "Generative AI solutions",
+      "AI integration and implementation",
+      "Intelligent business tools"
+    ]
+  ],
+  [
+    "Innovation & Strategic Consultancy",
+    "Explore emerging technologies, identify opportunities and develop strategies for business evolution.",
+    [
+      "AI adoption and innovation strategy",
+      "Technology research and assessment",
+      "Business transformation advisory",
+      "Concept development and feasibility exploration",
+      "Product and opportunity discovery"
+    ]
+  ],
+  [
+    "Software & Product Development",
+    "Transform ideas and business requirements into functional digital products, platforms and applications.",
+    [
+      "Web platforms and applications",
+      "Custom software solutions",
+      "Digital product development",
+      "Interactive prototypes",
+      "SaaS platforms and business tools",
+      "User experience and interface design"
+    ]
+  ],
+  [
+    "Creative Technology & Digital Experiences",
+    "Connect creativity with technology to develop engaging digital experiences and content.",
+    [
+      "Interactive and immersive experiences",
+      "Virtual and augmented reality",
+      "3D design and visualization",
+      "Animation and multimedia",
+      "AI-assisted creative production",
+      "Digital content development"
+    ]
+  ],
+  [
+    "Digital Commerce",
+    "Develop digital commerce experiences that connect businesses, products and customers.",
+    [
+      "E-commerce platforms",
+      "Digital marketplaces",
+      "Online business development",
+      "Product discovery experiences",
+      "Digital customer journeys",
+      "Commerce technology integration"
+    ]
+  ],
+  [
+    "Marketing & Brand Communication",
+    "Strengthen how businesses communicate, position themselves and engage with their audiences.",
+    [
+      "Brand strategy and positioning",
+      "Creative direction",
+      "Advertising concepts and campaigns",
+      "Digital marketing strategy",
+      "Social media marketing",
+      "AI-assisted content workflows"
+    ]
+  ]
+] as const;
+
+export const approach = [
+  [
+    "Discover",
+    "Understand the business, its objectives, challenges and opportunities."
+  ],
+  [
+    "Define",
+    "Establish the strategic direction, identify appropriate technologies and define the solution."
+  ],
+  [
+    "Develop",
+    "Translate the strategy into functional products, systems, prototypes or experiences."
+  ],
+  [
+    "Evolve",
+    "Refine solutions through evaluation, feedback and continuous improvement."
+  ]
+] as const;
+
+export const corporateDetails = {
+  registrationNumber: "262207559888",
+  registrationDate: "3 December 2025",
+  authority: "Ajman NuVentures Centre Free Zone",
+  decree: "Amiri Decree No. 15 of 2023",
+  address: "CWS-1V-223377, 26th Floor, Amber Gem Tower, Ajman, United Arab Emirates",
+} as const;
