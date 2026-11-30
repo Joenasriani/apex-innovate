@@ -53,6 +53,15 @@ function start() {
   gsap.ticker.lagSmoothing(0);
 
   const hero = createHeroLight();
+  // When the 3D sculpture takes the stage, retire the 2D light layer and re-measure the new layout.
+  document.addEventListener("apex:sculpture-ready", () => {
+    ScrollTrigger.refresh();
+    if (!hero) return;
+    gsap.to(hero.canvas, {
+      autoAlpha: 0, duration: 1.4, ease: "sine.inOut",
+      onComplete: () => { hero.dispose(); },
+    });
+  }, { once: true });
   introTimeline(hero);
   scrollReveals();
   if (hero) heroScroll(hero);
@@ -182,7 +191,7 @@ function scrollReveals() {
 /* ------------------------------------------------------------------ */
 
 type Uniforms = { sweep: number; intro: number; scroll: number; px: number; py: number };
-type HeroLight = { uniforms: Uniforms; canvas: HTMLCanvasElement };
+type HeroLight = { uniforms: Uniforms; canvas: HTMLCanvasElement; dispose: () => void };
 
 const VERT = `#version 300 es
 in vec2 p; out vec2 vUv;
@@ -320,7 +329,7 @@ function createHeroLight(): HeroLight | null {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(section);
 
   const t0 = performance.now();
-  gsap.ticker.add(() => {
+  const draw = () => {
     if (!ready || !visible || document.hidden) return;
     uniforms.px += (pointer.x - uniforms.px) * 0.06;
     uniforms.py += (pointer.y - uniforms.py) * 0.06;
@@ -330,7 +339,8 @@ function createHeroLight(): HeroLight | null {
     gl.uniform1f(U.intro, uniforms.intro);
     gl.uniform1f(U.scroll, uniforms.scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  });
+  };
+  gsap.ticker.add(draw);
 
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
@@ -352,7 +362,13 @@ function createHeroLight(): HeroLight | null {
   source.addEventListener("error", () => console.warn("[apex-motion] hero texture unavailable"), { once: true });
   source.src = (img.currentSrc || img.src).replace(/([?&])w=\d+/, `$1w=${width}`);
 
-  return { uniforms, canvas };
+  const dispose = () => {
+    ready = false;
+    gsap.ticker.remove(draw);
+    canvas.remove();
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  };
+  return { uniforms, canvas, dispose };
 }
 
 function heroScroll(hero: HeroLight) {
