@@ -62,3 +62,7 @@ PR #24: responsive optimized image URLs with WebP negotiation and unchanged sour
 ## Search discovery evidence – 30 November 2026
 
 Google URL Inspection via OpenSEO: homepage and Privacy indexed with matching canonicals; Contact and Terms discovered but not indexed. Homepage last crawled 27 November, Privacy 15 November. Preview sitemap returned HTTP 200 with exactly four canonical pages; robots and llms.txt returned 200. Six service entities and 34 offerings matched homepage and discovery text. Five retired routes returned 410. Production PageSpeed lab LCP desktop 0.707 s, mobile 2.9 s; CLS and TBT zero on both; real-user INP/CrUX and independent schema validation unavailable. These results predate release of PR #24. Direct production HTML verification blocked by connector permissions. Recheck following deployment; indexing requests are not confirmed.
+
+## Apex Desk – deskoverlay development
+
+Floating, closed-by-default, bottom-right chat overlay on the standalone homepage and shared secondary layout. Same-origin script and CSS; deterministic starter retrieval from approved company capability and venture data; no paid API or chat persistence. Contact links lead to the existing visitor-sent email form. V1.2 full 260-entry draft archive integration and entry validation remain pending. Build, browser, accessibility and retrieval acceptance not yet verified. No production release or merge authorized by this change.
