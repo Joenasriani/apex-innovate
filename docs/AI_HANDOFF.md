@@ -1,6 +1,6 @@
 # Apex Innovate – Continuity guide
 
-Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, software development and creative technology company focused on business collaboration and digital solutions. The public positioning approved on 30 November 2026 puts client capabilities first and selected projects second. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The main public email is connect@apexinnovate.ae, displayed on the Contact page alongside WhatsApp. The selected projects are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
+Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, software development and creative technology company focused on business collaboration and digital solutions. The public positioning approved on 30 November 2026 puts client capabilities first and selected projects second. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The main public email is connect@apexinnovate.ae, displayed on the Contact page alongside WhatsApp. In the merged PR #24 source, the project enquiry form prepares an email for the visitor to send. The selected projects are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
 
 ## Approved source map
 
@@ -10,7 +10,7 @@ Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, softwa
 - SEO and structured data: `src/lib/seo.ts`, `src/app/layout.tsx`, sitemap, robots and proxy.
 - Original artwork: `source-assets/astra-preview.html` and media route. Preserve artwork bytes.
 - Approved brand: lowercase Oxanium code mark and wordmark, original light editorial design.
-- Production release: existing authorized GitHub Actions workflow `.github/workflows/deploy-production.yml`, existing RoboMarket team Apex project. Preview project is separate.
+- Production release: existing authorized GitHub Actions workflow `.github/workflows/deploy-production.yml`, existing RoboMarket team Apex project. Preview deployments are not production releases.
 
 Current task status and verification evidence: [acceptance register](apex-acceptance-checklist.md). Historical engineering and evidence records are retained in the Git revision `0745f45d6f6979c79511fb6677d60f983396451a` of these documents. Historical observations describe their respective dates, not current operating conditions.
 
@@ -21,3 +21,7 @@ Company first, client opportunities and capabilities next, selected projects as 
 ## Corporate discovery
 
 Corporate search metadata and Organization, Service, OfferCatalog and ContactPoint data are defined in `src/lib/seo.ts`. The public `/llms.txt` route derives its content from `src/data/config.ts` and `src/data/ventures.ts`. Keep these sources synchronized and distinguish selected projects from commercial capabilities. Current production release evidence is maintained in the acceptance register.
+
+## Current release continuity
+
+PR #24 merged into `main` on 30 November 2026. Latest verified production remains PR #23 until the authorized workflow publishes the new application. See the acceptance register for exact SHAs and evidence. The merged source uses responsive image delivery with WebP negotiation, retains original artwork, and includes a project enquiry form on `/contact`. The XML sitemap contains only `/`, `/contact`, `/privacy`, `/terms`; the separate `/llms.txt` discovery resource is not an HTML canonical page. Verify production before marking deployment complete.
