@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnquiryForm } from "@/components/contact/enquiry-form";
 import { pageMetadata } from "@/lib/seo";
 import { ContentPanel } from "@/components/layout/content-panel";
 import { companyConfig, companyEmail } from "@/data/config";
@@ -24,10 +25,12 @@ const contacts = [
 
 export default function ContactPage() {
   return (
-    <ContentPanel sectionId="contact" title="Get in touch.">
+    <ContentPanel sectionId="contact" title="Discuss your project.">
       <p className="apx-contact-intro">
-        For business enquiries, partnerships and project discussions, contact Apex Innovate by email or WhatsApp.
+        For business enquiries, partnerships and project discussions, tell us what you have in mind.
       </p>
+      <EnquiryForm />
+      <h2 className="apx-contact-methods-heading">Other ways to connect</h2>
       <div className="apx-contact-grid">
         <a className="apx-contact-card apx-contact-email" href={companyConfig.links.email}>
           <span className="apx-contact-label">Business enquiries</span>
