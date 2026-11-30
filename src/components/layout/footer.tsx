@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { corporateDetails } from "@/data/config";
 import { usePathname } from "next/navigation";
 
 export function Footer() {
@@ -12,16 +13,17 @@ export function Footer() {
         <div className="apx-footer-top">
           <p className="apx-kicker">Apex Innovate FZE LLC</p>
           {isContact ? (
-            <Link className="apx-footer-contact" href="/#projects">Explore our projects <span aria-hidden="true">↗</span></Link>
+            <Link className="apx-footer-contact" href="/#capabilities">Explore our capabilities <span aria-hidden="true">↗</span></Link>
           ) : (
             <Link className="apx-footer-contact" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
           )}
-          <p className="apx-footer-summary">E-commerce &amp; marketing management · United Arab Emirates</p>
+          <p className="apx-footer-summary">Artificial intelligence, innovation and digital solutions · United Arab Emirates</p>
         </div>
         <div className="apx-footer-bottom">
-          <span>Apex Innovate FZE LLC · Ajman NuVentures Centre Free Zone, United Arab Emirates</span>
+          <span>Apex Innovate FZE LLC · United Arab Emirates · {corporateDetails.decree} · Registration {corporateDetails.registrationNumber} · {corporateDetails.registrationDate}</span>
           <nav aria-label="Footer navigation">
             <Link href="/">Home</Link>
+            <Link href="/terms#company-information">Company Information</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             {!isContact && <Link href="/contact">Contact</Link>}

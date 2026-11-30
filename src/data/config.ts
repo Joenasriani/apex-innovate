@@ -2,9 +2,9 @@ import type { CompanyConfig } from "@/types";
 
 /** Approved corporate copy shared by the homepage, SEO and handoff. Do not narrow the company to its current three showcased ventures. */
 export const companyPositioning = {
-  heroEyebrow: "E-COMMERCE & MARKETING MANAGEMENT · UNITED ARAB EMIRATES",
-  heroSubtitle: "Developing and managing businesses, digital platforms, and new ventures.",
-  description: "Apex Innovate FZE LLC is a UAE-registered company working in e-commerce and marketing management while developing and managing businesses, digital platforms, and new ventures.",
+  heroEyebrow: "ARTIFICIAL INTELLIGENCE & INNOVATION · UNITED ARAB EMIRATES",
+  heroSubtitle: "Intelligent solutions, digital products and creative experiences for businesses.",
+  description: "Apex Innovate is a UAE-based artificial intelligence, innovation and creative technology company.",
 } as const;
 
 export const siteConfig = {
@@ -25,3 +25,103 @@ export const companyConfig: CompanyConfig = {
     whatsappLebanon: "https://wa.me/96176713497",
   },
 };
+
+export const capabilities = [
+  [
+    "Artificial Intelligence & Automation",
+    "Harness artificial intelligence to improve business operations, enhance decision-making and create new possibilities.",
+    [
+      "AI-powered applications and intelligent systems",
+      "AI agents and workflow automation",
+      "Generative AI solutions",
+      "AI integration and implementation",
+      "Intelligent business tools"
+    ]
+  ],
+  [
+    "Innovation & Strategic Consultancy",
+    "Explore emerging technologies, identify opportunities and develop strategies for business evolution.",
+    [
+      "AI adoption and innovation strategy",
+      "Technology research and assessment",
+      "Business transformation advisory",
+      "Concept development and feasibility exploration",
+      "Product and opportunity discovery"
+    ]
+  ],
+  [
+    "Software & Product Development",
+    "Transform ideas and business requirements into functional digital products, platforms and applications.",
+    [
+      "Web platforms and applications",
+      "Custom software solutions",
+      "Digital product development",
+      "Interactive prototypes",
+      "SaaS platforms and business tools",
+      "User experience and interface design"
+    ]
+  ],
+  [
+    "Creative Technology & Digital Experiences",
+    "Connect creativity with technology to develop engaging digital experiences and content.",
+    [
+      "Interactive and immersive experiences",
+      "Virtual and augmented reality",
+      "3D design and visualization",
+      "Animation and multimedia",
+      "AI-assisted creative production",
+      "Digital content development"
+    ]
+  ],
+  [
+    "Digital Commerce",
+    "Develop digital commerce experiences that connect businesses, products and customers.",
+    [
+      "E-commerce platforms",
+      "Digital marketplaces",
+      "Online business development",
+      "Product discovery experiences",
+      "Digital customer journeys",
+      "Commerce technology integration"
+    ]
+  ],
+  [
+    "Marketing & Brand Communication",
+    "Strengthen how businesses communicate, position themselves and engage with their audiences.",
+    [
+      "Brand strategy and positioning",
+      "Creative direction",
+      "Advertising concepts and campaigns",
+      "Digital marketing strategy",
+      "Social media marketing",
+      "AI-assisted content workflows"
+    ]
+  ]
+] as const;
+
+export const approach = [
+  [
+    "Discover",
+    "Understand the business, its objectives, challenges and opportunities."
+  ],
+  [
+    "Define",
+    "Establish the strategic direction, identify appropriate technologies and define the solution."
+  ],
+  [
+    "Develop",
+    "Translate the strategy into functional products, systems, prototypes or experiences."
+  ],
+  [
+    "Evolve",
+    "Refine solutions through evaluation, feedback and continuous improvement."
+  ]
+] as const;
+
+export const corporateDetails = {
+  registrationNumber: "262207559888",
+  registrationDate: "3 December 2025",
+  authority: "Ajman NuVentures Centre Free Zone",
+  decree: "Amiri Decree No. 15 of 2023",
+  address: "CWS-1V-223377, 26th Floor, Amber Gem Tower, Ajman, United Arab Emirates",
+} as const;
