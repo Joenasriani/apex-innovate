@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:motion": "esbuild src/motion/apex-motion.ts src/motion/apex-summit.ts --bundle --minify --format=iife --target=es2020 --legal-comments=none --outdir=public",
+    "build:motion": "esbuild src/motion/apex-motion.ts src/motion/apex-sculpture.ts --bundle --minify --format=iife --target=es2020 --legal-comments=none --outdir=public",
     "predev": "npm run build:motion",
     "dev": "next dev",
     "prebuild": "npm run build:motion",
