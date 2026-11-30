@@ -5,7 +5,7 @@ import { companyConfig, companyEmail } from "@/data/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Apex Innovate FZE LLC for business enquiries, partnerships and new ventures by email or WhatsApp in the UAE or Lebanon.",
+  description: "Contact Apex Innovate FZE LLC for business enquiries, partnerships and new projects by email or WhatsApp in the UAE or Lebanon.",
   path: "/contact",
 });
 
