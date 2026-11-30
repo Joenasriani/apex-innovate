@@ -8,15 +8,15 @@ let lastTopic="",lastAnswer="",busy=false;const visitorQuestions=[];
 let bankPromise;
 function loadBank(){if(window.ApexDeskBank)return Promise.resolve(window.ApexDeskBank);if(!bankPromise)bankPromise=new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="/apex-desk-bank.js";s.onload=()=>Array.isArray(window.ApexDeskBank)?resolve(window.ApexDeskBank):reject(Error("Bank unavailable"));s.onerror=()=>{bankPromise=undefined;s.remove();reject(Error("Bank unavailable"))};document.head.append(s)});return bankPromise}
 const contact={href:"/contact",label:"Discuss your project"};
-const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const stop=new Set("a an the i we you us my our your can could would do does did is are be to for of in on with how what which who please help need want have has it that this me business company companies".split(" "));
 const synonyms={websites:"website",sites:"website",site:"website",webpage:"website",automating:"automation",automate:"automation",automated:"automation",automations:"automation",apps:"application",app:"application",applications:"application",robots:"robot",robotics:"robot",videos:"video",games:"game",gaming:"game",posting:"publish",posts:"publish",publishing:"publish",posted:"publish",prototypes:"prototype",prototyping:"prototype",searches:"search",rankings:"ranking",rank:"ranking",metrics:"analytics",tracking:"tracking",analyse:"analysis",behavioral:"behavior",behavioural:"behavior",behaviour:"behavior",customers:"customer",clients:"client",tasks:"task",workflows:"workflow",documents:"document",invoices:"invoice",emails:"email",designing:"design",development:"develop",developing:"develop",building:"build",creating:"create",creation:"create"};
 const words=s=>[...new Set(normalize(s).split(" ").filter(w=>w&&!stop.has(w)).map(w=>synonyms[w]||w))];
 const over="We help businesses with AI implementation, automation, website and software development, digital experiences, e-commerce and marketing. What would you like to explore?";
 const areas=[
 ["AI and automation",/\b(ai|automation|automate|agent|assistant|workflow)\b/,"We develop AI-powered applications, assistants and automation workflows tailored to business needs. Which tasks would you like to improve?"],
-["Websites and SEO",/\b(website|websites|seo|search engine|analytics|tracking)\b/,"We design and develop websites and explore search visibility, analytics and customer tracking. Are you planning a new website or improving an existing one?"],
-["Digital experiences",/\b(vr|ar|game|games|prototype|prototyping|immersive|3d|animation|interactive)\b/,"We develop interactive prototypes, 3D visualizations and immersive experiences. What kind of experience do you have in mind?"],
+["Websites and SEO",/\b(website|websites|seo|search engine|analytics|tracking)\b/,"We design and develop websites, optimise search visibility and configure analytics. Are you planning a new website or improving an existing one?"],
+["Digital experiences",/\b(vr|ar|game|games|prototype|prototyping|immersive|3d|animation|interactive)\b/,"We develop interactive prototypes, 3D visualisations and immersive experiences. What kind of experience do you have in mind?"],
 ["Social media",/\b(social media|ugc|reels|tiktok|instagram|video|videos|content)\b/,"We develop digital content and AI-assisted creative workflows, including video and supported publishing automation. What would you like to improve?"],
 ["Digital commerce",/\b(ecommerce|e commerce|marketplace|online store|catalogue)\b/,"We develop e-commerce platforms, marketplaces and product discovery experiences. What are you looking to build?"],
 ["Innovation",/\b(innovation|consultancy|strategy|business idea|feasibility)\b/,"We help explore business concepts, emerging technologies and practical development opportunities. Tell us about your objectives."]
@@ -25,6 +25,8 @@ const areas=[
 
 const invitation="Share your requirements through our contact form, and our team will be in touch.";
 const specificRoutes=[
+[/\b(vr|virtual reality|headset)\b.*\b(game|games|gaming)\b|\b(game|games|gaming)\b.*\b(vr|virtual reality|headset)\b/,"APX-232"],
+[/^(can (you|apex) (help (us |me )?with|do|provide|offer) seo|seo|search engine optimisation|search engine optimization)$/,"APX-197"],
 [/\b(ugc|user generated content|creator style|influencer style)\b/,"APX-243"],
 [/\b(ai|artificial intelligence)\b.*\b(video|videos|film|films)\b|\b(video|videos|film|films)\b.*\b(ai|artificial intelligence)\b/,"APX-242"],
 [/\b(social media|instagram|tiktok)\b.*\b(posting|publishing|schedule|automation|automate)\b|\b(automate|automation|schedule)\b.*\b(social media|instagram|tiktok)\b/,"APX-251"],
@@ -42,12 +44,31 @@ if(/^(no|no thanks|not now|not really)$/.test(q))return reply("Of course. Feel f
 if(/^(what (can (you|apex) do|do you (do|offer)|are your (services|capabilities)|services (do you offer|can you provide))|how can you help( me| us)?|services|capabilities|who are you|what is apex innovate|tell me about apex( innovate)?)$/.test(q))return reply(over.replace(" What would you like to explore?",""),"overview");
 const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
 if(exact)return reply(exact.answer,exact.id,exact.link);
-if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("Our published capabilities focus on AI implementation, automation and innovation consultancy. For a specific learning or advisory requirement, contact our team.",previous,contact);
+if(/[\u0600-\u06ff]/u.test(q)){
+const ar=[
+[/سعر|اسعار|أسعار|تكلف|ميزاني|كم تكلفة/,"تعتمد التكلفة على متطلبات المشروع ونطاق العمل. شاركنا التفاصيل عبر نموذج التواصل للحصول على عرض مناسب."],
+[/مقر|اين|أين|دبي|عجمان|الامارات|الإمارات/,"شركة Apex Innovate مسجلة في عجمان، الإمارات العربية المتحدة."],
+[/تدريب|ورشة|ورش|دورة/,"يمكننا مناقشة احتياجات فريقكم التدريبية والاستشارية وتحديد النطاق المناسب."],
+[/موقع|مواقع|متجر|ويب/,"نصمم ونطور المواقع والمنصات الرقمية والمتاجر الإلكترونية وفق متطلبات المشروع."],
+[/ذكاء|اتمتة|أتمتة|روبوت|مساعد/,"نطور حلول الذكاء الاصطناعي وأتمتة العمليات والمساعدات الرقمية وفق احتياجات العمل."],
+[/مدة|وقت|متى/,"يعتمد الجدول الزمني على نطاق المشروع ومتطلباته."],
+[/مرحبا|مرحباً|السلام عليكم|اهلا|أهلا/,"مرحباً، كيف يمكننا مساعدتك؟"]
+];const hit=ar.find(([pattern])=>pattern.test(q));return reply(hit?hit[1]:"نقدم خدمات الذكاء الاصطناعي وتطوير البرمجيات والتجارب الرقمية والتجارة والتسويق. شاركنا متطلبات مشروعك عبر نموذج التواصل.","arabic",contact);
+}
+const buyer=[
+[/\b(pricing|prices|rates|cost|budget|quote|quotation)\b/,"Pricing depends on the scope, requirements and deliverables. Share your project details for a tailored proposal.","pricing"],
+[/\b(based|location|located|office|headquarters|dubai|ajman)\b.*\b(you|apex|company|office|dubai|ajman)\b|\b(you|apex|company)\b.*\b(based|located|office|dubai|ajman)\b/,"Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates. Contact us to discuss your project location and delivery requirements.","location"],
+[/\b(arabic|multilingual|bilingual)\b.*\b(chatbot|assistant|agent)\b|\b(chatbot|assistant|agent)\b.*\b(arabic|multilingual|bilingual)\b/,"We develop multilingual digital assistants, including Arabic and English, with language and accuracy testing suited to each project.","multilingual"],
+[/\b(founder|who founded)\b/,"Apex Innovate was founded by Joseph Ribal Nasr. His professional website is joenasr.me.","founder"],
+[/\b(nda|ndas|non disclosure|confidentiality agreement)\b/,"We can discuss confidentiality and NDA requirements before sensitive project details are shared.","confidentiality"],
+[/\b(training|workshop|workshops|upskilling|teach|course|courses)\b/,"We can discuss tailored AI workshops, staff training and advisory sessions based on your team's objectives and requirements.","training"],
+[/\b(when can|how soon|how long|timeline|turnaround|delivery time|deadline)\b/,"Project schedules depend on the scope and availability. Share your requirements so we can agree on a realistic timeline.","timeline"]
+];const buyerMatch=buyer.find(([pattern])=>pattern.test(q));if(buyerMatch)return reply(buyerMatch[1],buyerMatch[2],buyerMatch[2]==="founder"?{href:"/terms#company-information",label:"Company information"}:contact);
 if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|where .{0,30}based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
 if(/\b(whatsapp|phone number|telephone)\b/.test(q))return reply("WhatsApp: UAE +971 58 674 9577; Lebanon +961 76 713 497.",previous,{href:"/contact",label:"View contact channels"});
 if(/\b(email|e mail)\b/.test(q))return reply("Our business enquiries email is connect@apexinnovate.ae.",previous,{href:"mailto:connect@apexinnovate.ae",label:"Send an email"});
 return reply("Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates.",previous,{href:"/contact",label:"View contact information"});}
-const commercial=/\\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\\b/.test(q);
+const commercial=/\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\b/.test(q);
 if(commercial)return handover(/\b(how much|cost|pricing|price|budget|quote|quotation|proposal)\b/.test(q)?"Pricing depends on your project requirements.":/\b(timeline|how long)\b/.test(q)?"Timelines depend on the project scope.":"");
 const route=specificRoutes.find(([pattern])=>pattern.test(q));
 if(route){const e=bank.find(e=>e.id===route[1]);if(e)return reply(e.answer,e.id,e.link)}
@@ -58,7 +79,7 @@ const ranked=bank.map(e=>({e,score:Math.max(...e.questions.map(score))})).sort((
 const first=ranked[0],second=ranked[1];
 if(first&&first.score>=7.5&&(first.score===100||first.score-(second?.score||0)>=0.7)){const e=first.e;return reply(e.answer,e.id,e.link)}
 const area=areas.find(a=>a[1].test(q));if(area)return reply(area[2].split(/(?<=\.) (?=Which|Are|What|Tell)/)[0],area[0]);
-if(previous&&previous!=="overview")return handover("We can explore a solution suited to your objectives.");
+if(previous&&previous!=="overview")return handover("Our team can discuss a solution suited to your objectives.");
 return reply("Apex Innovate offers AI, software, creative technology, commerce and marketing solutions. For a specific requirement, our team can assist.",previous,contact);
 }
 

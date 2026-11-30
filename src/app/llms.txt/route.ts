@@ -10,7 +10,7 @@ export function GET() {
     "",
     "> " + companyPositioning.description,
     "",
-    "Legal name: Apex Innovate FZE LLC. Based in the United Arab Emirates.",
+    "Legal name: Apex Innovate FZE LLC. Registered in Ajman, United Arab Emirates.",
     "Business enquiries: " + companyEmail,
     "",
     "## Capabilities",
@@ -19,6 +19,7 @@ export function GET() {
       "### " + name, description, ...services.map(service => "- " + service), ""
     ]),
     "## Selected projects",
+    "A selection of digital platforms and products developed through our multidisciplinary capabilities.",
     ...Object.values(ventures).map(project => "- [" + project.name + "](" + project.url + "): " + project.detail),
     "",
     "## Official pages",

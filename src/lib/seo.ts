@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { companyPositioning, companyEmail, capabilities } from "@/data/config";
+import { companyEmail, capabilities } from "@/data/config";
 import { ventures, type VentureId } from "@/data/ventures";
 
 /**
@@ -63,13 +63,17 @@ export const organizationNode = {
   legalName: "Apex Innovate FZE LLC",
   email: companyEmail,
   url: `${SITE_URL}/`,
-  description: companyPositioning.description,
+  description: HOME_DESCRIPTION,
+  logo: `${SITE_URL}/icon.svg`,
   address: { "@type": "PostalAddress", addressLocality: "Ajman", addressCountry: "AE" },
   areaServed: [
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Place", name: "Gulf Cooperation Council" },
   ],
-  contactPoint: { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+971586749577", areaServed: "AE" },
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+971586749577", areaServed: "AE" },
+    { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+96176713497", areaServed: "LB" },
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog", name: "Apex Innovate capabilities",
     itemListElement: capabilities.map(([name, description, services]) => ({
@@ -87,6 +91,12 @@ export const organizationNode = {
     "Software development",
     "Digital content",
     "AI automation",
+    "Search engine optimisation",
+    "AI search discoverability",
+    "Website analytics and performance",
+    "Interactive games and gamification",
+    "AI-assisted video production",
+    "Social media publishing automation",
     "Creative technology",
     "Interactive and immersive experiences",
     "Digital product development",
@@ -108,6 +118,7 @@ export const websiteNode = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   publisher: { "@id": `${SITE_URL}/#organization` },
+  inLanguage: "en",
 };
 
 /** Venture ItemList for the homepage, in the order the ventures are displayed. */

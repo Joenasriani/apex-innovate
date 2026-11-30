@@ -37,7 +37,7 @@ export default function ContactPage() {
           <span className="apx-contact-name">Email</span>
           <span className="apx-contact-detail">{companyEmail}</span>
           <span className="apx-contact-action">
-            Send an email <span aria-hidden="true">↗</span>
+            <span className="apx-contact-action-desktop">Send an email</span><span className="apx-contact-action-mobile">Email</span> <span aria-hidden="true">↗</span>
           </span>
         </a>
         {contacts.map((contact) => (
@@ -52,7 +52,7 @@ export default function ContactPage() {
             <span className="apx-contact-name">WhatsApp</span>
             <span className="apx-contact-detail">{contact.number}</span>
             <span className="apx-contact-action">
-              Send a message <span aria-hidden="true">↗</span>
+              <span className="apx-contact-action-desktop">Send a message</span><span className="apx-contact-action-mobile">WhatsApp</span> <span aria-hidden="true">↗</span>
             </span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>

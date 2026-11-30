@@ -21,8 +21,8 @@ export const companyConfig: CompanyConfig = {
   company: "Apex Innovate FZE LLC",
   links: {
     email: `mailto:${companyEmail}`,
-    whatsapp: "https://wa.me/971586749577",
-    whatsappLebanon: "https://wa.me/96176713497",
+    whatsapp: "https://wa.me/971586749577?text=Hi%20Apex%2C%20I'd%20like%20to%20discuss%20a%20project.",
+    whatsappLebanon: "https://wa.me/96176713497?text=Hi%20Apex%2C%20I'd%20like%20to%20discuss%20a%20project.",
   },
 };
 
@@ -58,7 +58,9 @@ export const capabilities = [
       "Digital product development",
       "Interactive prototypes",
       "SaaS platforms and business tools",
-      "User experience and interface design"
+      "User experience and interface design",
+      "Search engine optimisation (SEO) and AI search discoverability",
+      "Website analytics and performance optimisation"
     ]
   ],
   [
@@ -67,10 +69,12 @@ export const capabilities = [
     [
       "Interactive and immersive experiences",
       "Virtual and augmented reality",
-      "3D design and visualization",
+      "3D design and visualisation",
       "Animation and multimedia",
       "AI-assisted creative production",
-      "Digital content development"
+      "Digital content development",
+      "Interactive games and gamification",
+      "AI-assisted video production"
     ]
   ],
   [
@@ -94,7 +98,9 @@ export const capabilities = [
       "Advertising concepts and campaigns",
       "Digital marketing strategy",
       "Social media marketing",
-      "AI-assisted content workflows"
+      "AI-assisted content workflows",
+      "AI-assisted creator-style content",
+      "Social media publishing automation"
     ]
   ]
 ] as const;
@@ -102,19 +108,19 @@ export const capabilities = [
 export const approach = [
   [
     "Discover",
-    "Understand the business, its objectives, challenges and opportunities."
+    "Identify business objectives, operational requirements and opportunities to produce a focused project brief."
   ],
   [
     "Define",
-    "Establish the strategic direction, identify appropriate technologies and define the solution."
+    "Define the solution, technical approach, deliverables and agreed project scope."
   ],
   [
     "Develop",
-    "Translate the strategy into functional products, systems, prototypes or experiences."
+    "Design, build and test the agreed product, system, prototype or experience."
   ],
   [
     "Evolve",
-    "Refine solutions through evaluation, feedback and continuous improvement."
+    "Evaluate results, incorporate feedback and agree on improvements and next steps."
   ]
 ] as const;
 
