@@ -21,8 +21,8 @@ export const companyConfig: CompanyConfig = {
   company: "Apex Innovate FZE LLC",
   links: {
     email: `mailto:${companyEmail}`,
-    whatsapp: "https://wa.me/971586749577",
-    whatsappLebanon: "https://wa.me/96176713497",
+    whatsapp: "https://wa.me/971586749577?text=Hi%20Apex%2C%20I'd%20like%20to%20discuss%20a%20project.",
+    whatsappLebanon: "https://wa.me/96176713497?text=Hi%20Apex%2C%20I'd%20like%20to%20discuss%20a%20project.",
   },
 };
 
