@@ -44,3 +44,7 @@ Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, softwa
 ## History
 
 Historical engineering and evidence records are retained in the Git revision `0745f45d6f6979c79511fb6677d60f983396451a` of these documents. Historical observations describe their respective dates, not current operating conditions.
+
+## Full corporate content update – 30 November 2026
+
+Source changes: approved six pillars and service lists, about copy, approach, client audience, selected project descriptions, contact CTA, SEO, Terms, Privacy and corporate footer disclosures. Article 2 capital disclosure remains unresolved: current official records omit the amount; Sarsan reassurance is archived but is not registrar confirmation. No capital figure published. Legal sufficiency and actual privacy practices require separate review. Preview and rendered acceptance pending; production unchanged.
