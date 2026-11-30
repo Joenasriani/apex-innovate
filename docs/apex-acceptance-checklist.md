@@ -1,6 +1,8 @@
 # Apex Innovate – Current release and acceptance register
 
-Latest application release: PR #23, commit `4ee750e58b5150bd5014ab23f7ab3925bfc9caa0`, production deployment `dpl_HxUGtQBr19gcNqDo6hjCn7cafmV7`, READY; verified via Vercel on 30 November 2026. Live rendered acceptance remains separate.
+Latest verified production application release: PR #23, commit `4ee750e58b5150bd5014ab23f7ab3925bfc9caa0`, production deployment `dpl_HxUGtQBr19gcNqDo6hjCn7cafmV7`, READY; verified via Vercel on 30 November 2026. Live rendered acceptance remains separate.
+
+Latest merged application: PR #24, `16c6c5df8064ec695d50d6f2c3ab9358d4687cdc`, merged 30 November 2026. Production remains PR #23 as verified via Vercel. Release PR #24 through the existing authorized workflow; verify the production SHA and official domains separately. Only main remains; no open PRs at cleanup verification.
 
 Previous baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
 
@@ -51,8 +53,12 @@ Source changes: approved six pillars and service lists, about copy, approach, cl
 
 ## Corporate SEO alignment – 30 November 2026
 
-SEO branch: unified corporate metadata, removed obsolete keyword array, added service OfferCatalog and ContactPoint, generated `/llms.txt` from approved shared company and project data. Preview build and live crawl validation pending. No change to approved canonical pages or artwork.
+PR #24 (merged into main): unified corporate metadata, removed obsolete keyword array, added service OfferCatalog and ContactPoint, generated `/llms.txt` from approved shared company and project data. Preview build and HTTP/JSON-LD consistency checks passed at `5ee6a14628fe4a65dc61411c68cb706cf9f7ceb3`; later contact and image changes built READY at `aec7e18e840fc0b05136a0eb9a7f6cbcdea46237`. No change to approved canonical pages or artwork.
 
 ## Contact enquiry and artwork optimization
 
-PR #24: responsive optimized image URLs with WebP negotiation and unchanged source artwork; Contact page enquiry form prepares a user-sent email to the corporate address. Direct server-side submission is not configured; no delivery claim is made. Removed the capabilities CTA from the Contact footer only. Validate rendered form, image delivery and build before merge.
+PR #24: responsive optimized image URLs with WebP negotiation and unchanged source artwork; Contact page enquiry form prepares a user-sent email to the corporate address. Direct server-side submission is not configured; no delivery claim is made. Removed the capabilities CTA from the Contact footer only. Final preview build READY; user requested merge after layout corrections. Final rendered layout, WebP transfer sizes and mobile LCP remain unverified.
+
+## Search discovery evidence – 30 November 2026
+
+Google URL Inspection via OpenSEO: homepage and Privacy indexed with matching canonicals; Contact and Terms discovered but not indexed. Homepage last crawled 27 November, Privacy 15 November. Preview sitemap returned HTTP 200 with exactly four canonical pages; robots and llms.txt returned 200. Six service entities and 34 offerings matched homepage and discovery text. Five retired routes returned 410. Production PageSpeed lab LCP desktop 0.707 s, mobile 2.9 s; CLS and TBT zero on both; real-user INP/CrUX and independent schema validation unavailable. These results predate release of PR #24. Direct production HTML verification blocked by connector permissions. Recheck following deployment; indexing requests are not confirmed.
