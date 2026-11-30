@@ -29,3 +29,6 @@ PR #24 merged into `main` on 30 November 2026. Latest verified production remain
 ## Apex Desk – deskoverlay development
 
 Floating, closed-by-default, bottom-right chat overlay on the standalone homepage and shared secondary layout. Same-origin script and CSS; deterministic starter retrieval from approved company capability and venture data; no paid API or chat persistence. Contact links lead to the existing visitor-sent email form. V1.2 full 260-entry draft archive integration and entry validation remain pending. Build, browser, accessibility and retrieval acceptance not yet verified. No production release or merge authorized by this change.
+
+### Apex Desk browser retrieval update
+260 draft Q&A entries integrated into a lazy-loaded public answer bank, with 193 alternative phrasings extracted from the Markdown source. Browser-side matching replaces the removed internal endpoint; no visitor questions are sent to a server. General capability overview and commercial handover have explicit routing. Mobile panel is more compact. Entry-by-entry validation, remaining variant reconciliation, build and rendered acceptance remain open. Preview only; no production merge.
