@@ -17,3 +17,7 @@ Current task status and verification evidence: [acceptance register](apex-accept
 ## Approved corporate content – 30 November 2026
 
 Company first, client opportunities and capabilities next, selected projects as supporting work. Six public pillars: Artificial Intelligence & Automation; Innovation & Strategic Consultancy; Software & Product Development; Creative Technology & Digital Experiences; Digital Commerce; Marketing & Brand Communication. Approach: Discover, Define, Develop, Evolve. Corporate information is linked from the footer to the Terms company section. Keep public copy free of licensing history; the eight current licensed activities are recorded in Terms. Do not infer registered capital from the proposed correction; the official records omit the amount. Formal training is not advertised. Preserve design until the separately planned redesign.
+
+## Corporate discovery
+
+Corporate search metadata and Organization, Service, OfferCatalog and ContactPoint data are defined in `src/lib/seo.ts`. The public `/llms.txt` route derives its content from `src/data/config.ts` and `src/data/ventures.ts`. Keep these sources synchronized and distinguish selected projects from commercial capabilities. Current production release evidence is maintained in the acceptance register.

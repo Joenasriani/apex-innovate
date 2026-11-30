@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { companyPositioning, companyEmail } from "@/data/config";
+import { companyPositioning, companyEmail, capabilities } from "@/data/config";
 import { ventures, type VentureId } from "@/data/ventures";
 
 /**
@@ -10,9 +10,9 @@ export const SITE_URL = "https://apexinnovate.ae";
 export const SITE_NAME = "Apex Innovate";
 
 /** Approved homepage title and meta description (do not diverge between meta, Open Graph and Twitter). */
-export const HOME_TITLE = "Apex Innovate | Artificial Intelligence, Innovation & Creative Technology";
+export const HOME_TITLE = "Apex Innovate | AI, Innovation & Creative Technology UAE";
 export const HOME_DESCRIPTION =
-  "Apex Innovate is a UAE-based AI, innovation and creative technology company offering AI automation, strategic consultancy, software development, digital commerce and brand communication.";
+  "UAE-based AI development, innovation consultancy, software development, digital commerce, creative technology and marketing solutions for businesses.";
 
 /** Branded sharing card: 1200x630, composed from the approved hero artwork and the Oxanium wordmark. */
 export const SOCIAL_IMAGE = {
@@ -69,6 +69,18 @@ export const organizationNode = {
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Place", name: "Gulf Cooperation Council" },
   ],
+  contactPoint: { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+971586749577", areaServed: "AE" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog", name: "Apex Innovate capabilities",
+    itemListElement: capabilities.map(([name, description, services]) => ({
+      "@type": "Offer", itemOffered: {
+        "@type": "Service", name, description,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "United Arab Emirates" },
+        serviceType: services,
+      },
+    })),
+  },
   knowsAbout: [
     "Artificial intelligence",
     "Innovation research and consultancy",

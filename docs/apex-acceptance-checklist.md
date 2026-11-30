@@ -1,6 +1,6 @@
 # Apex Innovate – Current release and acceptance register
 
-Latest application release: PR #21, commit `eed5aaca3fccd2807ce19dc6f8aa6ef775385a8b`, production deployment `dpl_59EsJ7iZKta6zLWNid3Naz5yHYnS`, READY; verified 29 November 2026. See Contact email evidence below. Documentation-only updates may follow without changing the deployed application.
+Latest application release: PR #23, commit `4ee750e58b5150bd5014ab23f7ab3925bfc9caa0`, production deployment `dpl_HxUGtQBr19gcNqDo6hjCn7cafmV7`, READY; verified via Vercel on 30 November 2026. Live rendered acceptance remains separate.
 
 Previous baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
 
@@ -19,14 +19,14 @@ Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, softwa
 ## Client-focused positioning – 30 November 2026
 
 - Approved content update: six commercial capability areas, company-first homepage, selected projects as supporting work, aligned SEO and Organization metadata. Preserve artwork, project destinations and contact channels.
-- Renewal records supplied by company: licence expiry 2 December 2027; eight licensed activities. Lifestyle coaching is omitted from public positioning. No training activity is claimed.
-- Build, review and production release evidence for this change must be recorded after verification.
+- Current corporate records: licence expiry 2 December 2027; eight licensed activities. Lifestyle coaching is omitted from public positioning. No training activity is claimed.
+- PR #23 merged and production deployment verified READY.
 
 ## Open evidence tasks only
 
 - Final rendered checks for changed content on the next published release; record actual HTTP and browser outcomes separately from deployment metadata.
 - Search Console recrawl of retired URLs and current content, when new crawl evidence is available.
-- Independent registrar verification of renewed licence remains separate from company-supplied renewal records.
+- Independent registrar verification of company-supplied licence records remains a separate legal evidence task.
 - Legal sufficiency and actual privacy practices: qualified review; mailbox delivery remains untested.
 - Previously recorded live cache, CSP/font, social preview and responsive evidence gaps remain separate from completed local tests. No broad re-audit is required without a specific change or new evidence.
 
@@ -47,4 +47,12 @@ Historical engineering and evidence records are retained in the Git revision `07
 
 ## Full corporate content update – 30 November 2026
 
-Source changes: approved six pillars and service lists, about copy, approach, client audience, selected project descriptions, contact CTA, SEO, Terms, Privacy and corporate footer disclosures. Article 2 capital disclosure remains unresolved: current official records omit the amount; Sarsan reassurance is archived but is not registrar confirmation. No capital figure published. Legal sufficiency and actual privacy practices require separate review. Preview and rendered acceptance pending; production unchanged.
+Source changes: approved six pillars and service lists, about copy, approach, client audience, selected project descriptions, contact CTA, SEO, Terms, Privacy and corporate footer disclosures. Article 2 capital disclosure remains unresolved: current official records omit the amount; Sarsan reassurance is archived but is not registrar confirmation. No capital figure published. Legal sufficiency and actual privacy practices require separate review. PR #23 production deployment READY; live rendered acceptance pending.
+
+## Corporate SEO alignment – 30 November 2026
+
+SEO branch: unified corporate metadata, removed obsolete keyword array, added service OfferCatalog and ContactPoint, generated `/llms.txt` from approved shared company and project data. Preview build and live crawl validation pending. No change to approved canonical pages or artwork.
+
+## Contact enquiry and artwork optimization
+
+PR #24: responsive optimized image URLs with WebP negotiation and unchanged source artwork; Contact page enquiry form prepares a user-sent email to the corporate address. Direct server-side submission is not configured; no delivery claim is made. Removed the capabilities CTA from the Contact footer only. Validate rendered form, image delivery and build before merge.

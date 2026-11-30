@@ -12,9 +12,7 @@ export function Footer() {
       <div className="apx-shell">
         <div className="apx-footer-top">
           <p className="apx-kicker">Apex Innovate FZE LLC</p>
-          {isContact ? (
-            <Link className="apx-footer-contact" href="/#capabilities">Explore our capabilities <span aria-hidden="true">↗</span></Link>
-          ) : (
+          {!isContact && (
             <Link className="apx-footer-contact" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
           )}
           <p className="apx-footer-summary">Artificial intelligence, innovation and digital solutions · United Arab Emirates</p>
