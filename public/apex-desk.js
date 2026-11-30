@@ -15,8 +15,8 @@ const words=s=>[...new Set(normalize(s).split(" ").filter(w=>w&&!stop.has(w)).ma
 const over="We help businesses with AI implementation, automation, website and software development, digital experiences, e-commerce and marketing. What would you like to explore?";
 const areas=[
 ["AI and automation",/\b(ai|automation|automate|agent|assistant|workflow)\b/,"We develop AI-powered applications, assistants and automation workflows tailored to business needs. Which tasks would you like to improve?"],
-["Websites and SEO",/\b(website|websites|seo|search engine|analytics|tracking)\b/,"We design and develop websites and explore search visibility, analytics and customer tracking. Are you planning a new website or improving an existing one?"],
-["Digital experiences",/\b(vr|ar|game|games|prototype|prototyping|immersive|3d|animation|interactive)\b/,"We develop interactive prototypes, 3D visualizations and immersive experiences. What kind of experience do you have in mind?"],
+["Websites and SEO",/\b(website|websites|seo|search engine|analytics|tracking)\b/,"We design and develop websites, optimise search visibility and configure analytics. Are you planning a new website or improving an existing one?"],
+["Digital experiences",/\b(vr|ar|game|games|prototype|prototyping|immersive|3d|animation|interactive)\b/,"We develop interactive prototypes, 3D visualisations and immersive experiences. What kind of experience do you have in mind?"],
 ["Social media",/\b(social media|ugc|reels|tiktok|instagram|video|videos|content)\b/,"We develop digital content and AI-assisted creative workflows, including video and supported publishing automation. What would you like to improve?"],
 ["Digital commerce",/\b(ecommerce|e commerce|marketplace|online store|catalogue)\b/,"We develop e-commerce platforms, marketplaces and product discovery experiences. What are you looking to build?"],
 ["Innovation",/\b(innovation|consultancy|strategy|business idea|feasibility)\b/,"We help explore business concepts, emerging technologies and practical development opportunities. Tell us about your objectives."]
@@ -42,12 +42,12 @@ if(/^(no|no thanks|not now|not really)$/.test(q))return reply("Of course. Feel f
 if(/^(what (can (you|apex) do|do you (do|offer)|are your (services|capabilities)|services (do you offer|can you provide))|how can you help( me| us)?|services|capabilities|who are you|what is apex innovate|tell me about apex( innovate)?)$/.test(q))return reply(over.replace(" What would you like to explore?",""),"overview");
 const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
 if(exact)return reply(exact.answer,exact.id,exact.link);
-if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("Our published capabilities focus on AI implementation, automation and innovation consultancy. For a specific learning or advisory requirement, contact our team.",previous,contact);
+if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("We focus on AI implementation, automation and innovation consultancy. Contact our team to discuss your advisory requirements.",previous,contact);
 if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|where .{0,30}based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
 if(/\b(whatsapp|phone number|telephone)\b/.test(q))return reply("WhatsApp: UAE +971 58 674 9577; Lebanon +961 76 713 497.",previous,{href:"/contact",label:"View contact channels"});
 if(/\b(email|e mail)\b/.test(q))return reply("Our business enquiries email is connect@apexinnovate.ae.",previous,{href:"mailto:connect@apexinnovate.ae",label:"Send an email"});
 return reply("Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates.",previous,{href:"/contact",label:"View contact information"});}
-const commercial=/\\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\\b/.test(q);
+const commercial=/\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\b/.test(q);
 if(commercial)return handover(/\b(how much|cost|pricing|price|budget|quote|quotation|proposal)\b/.test(q)?"Pricing depends on your project requirements.":/\b(timeline|how long)\b/.test(q)?"Timelines depend on the project scope.":"");
 const route=specificRoutes.find(([pattern])=>pattern.test(q));
 if(route){const e=bank.find(e=>e.id===route[1]);if(e)return reply(e.answer,e.id,e.link)}
@@ -58,7 +58,7 @@ const ranked=bank.map(e=>({e,score:Math.max(...e.questions.map(score))})).sort((
 const first=ranked[0],second=ranked[1];
 if(first&&first.score>=7.5&&(first.score===100||first.score-(second?.score||0)>=0.7)){const e=first.e;return reply(e.answer,e.id,e.link)}
 const area=areas.find(a=>a[1].test(q));if(area)return reply(area[2].split(/(?<=\.) (?=Which|Are|What|Tell)/)[0],area[0]);
-if(previous&&previous!=="overview")return handover("We can explore a solution suited to your objectives.");
+if(previous&&previous!=="overview")return handover("Our team can discuss a solution suited to your objectives.");
 return reply("Apex Innovate offers AI, software, creative technology, commerce and marketing solutions. For a specific requirement, our team can assist.",previous,contact);
 }
 
