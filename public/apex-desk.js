@@ -25,6 +25,8 @@ const areas=[
 
 const invitation="Share your requirements through our contact form, and our team will be in touch.";
 const specificRoutes=[
+[/\b(vr|virtual reality|headset)\b.*\b(game|games|gaming)\b|\b(game|games|gaming)\b.*\b(vr|virtual reality|headset)\b/,"APX-232"],
+[/^(can (you|apex) (help (us |me )?with|do|provide|offer) seo|seo|search engine optimisation|search engine optimization)$/,"APX-197"],
 [/\b(ugc|user generated content|creator style|influencer style)\b/,"APX-243"],
 [/\b(ai|artificial intelligence)\b.*\b(video|videos|film|films)\b|\b(video|videos|film|films)\b.*\b(ai|artificial intelligence)\b/,"APX-242"],
 [/\b(social media|instagram|tiktok)\b.*\b(posting|publishing|schedule|automation|automate)\b|\b(automate|automation|schedule)\b.*\b(social media|instagram|tiktok)\b/,"APX-251"],
