@@ -1,6 +1,12 @@
 # Apex Innovate – Evidence register
 
-Release baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
+Historical release baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, production deployment `dpl_E3iW9hbngU1FEgUSNotGQ4BCyZnu`, READY, both official domains assigned; verified 25 November 2026. PR #18 technical hardening and PR #19 footer, privacy and RoboMarket copy changes are deployed. This record describes the verified baseline; later changes require their own release evidence.
+
+## Current release evidence
+
+30 November 2026 – production application commit `32921a6234a6c9fabe845e31c34474e6e11ccf1a`, GitHub Actions run [46472974316](https://github.com/Joenasriani/apex-innovate/actions/runs/46472974316) completed successfully; Vercel deployment `dpl_nf7usdKu5mAYxeo8t7JFnqPM6hpn` READY. PR #26 (`1ad0e34d94c1d9917b547bb95321bae36748a6cd`) previously published through successful run 46470141037. The latest spacing-only commit followed PR #26. Documentation commits after this application SHA do not imply a new production deployment.
+
+Current decisions and open checks are in the [acceptance register](apex-acceptance-checklist.md). Earlier evidence below is historical.
 
 ## Recorded evidence
 
