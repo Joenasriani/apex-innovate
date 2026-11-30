@@ -13,6 +13,17 @@
 - Selected project destinations in current source: https://robomarket.ae, https://ideavent.ai, https://visual-framework-system.vercel.app. Earlier IdeaVent contract specifies ideavent.ae; external destination reconciliation remains open. Do not silently change.
 - Latest production READY and Actions success verified. Owner screenshot confirmed live desktop Contact before spacing-only update; independent rendered post-update desktop/mobile acceptance, external links, mailbox delivery, search indexing/recrawl, legal sufficiency and accessibility contrast remain separate checks. No claim of full browser acceptance. Analytics and full Arabic localisation deferred.
 
+## Candidate under review – `3dapex` branch (30 November 2026, not released)
+
+Owner-requested motion and craft candidate, branched from main at `d173860`. Preview only; merge or deletion is the owner's decision. Not a production release and makes no claim about live state.
+
+- Homepage motion layer `public/apex-motion.js`, built from `src/motion/apex-motion.ts` by `npm run build:motion` (runs automatically before `dev` and `build`). Loaded deferred after the complete static HTML; text, metadata, canonical/robots logic, structured data and Apex Desk unchanged.
+- Hero: a single WebGL2 shader lights the original copper artwork (light pass on load, slow ambient light, pointer and scroll depth, fine grain). The texture is the same approved hero asset through the existing image optimiser; artwork bytes and the static `<img>` fallback are untouched. Rendering pauses off-screen and in hidden tabs; context loss falls back to the image.
+- Typography and layout motion: GSAP (free licence incl. SplitText) masked line reveals with authored easing, drawn section rules, staggered capability and project reveals, banner clip reveal with in-frame drift; Lenis smooth scroll (Desk excluded).
+- `prefers-reduced-motion: reduce` receives the unchanged static page; a 2.4 s CSS failsafe reveals hero text if the script does not run.
+- Contrast: text accent and CTA background moved from #C88760 to #9C5A35 (white 5.35:1, on paper 5.03:1, AA). Brand mark, Desk and decorative uses keep #C88760.
+- Verified locally: type-check, lint and production build pass; desktop, mobile and reduced-motion stills reviewed. Bundle 156 kB minified / 61 kB gzip, deferred. Real-device GPU performance, Vercel preview rendering and owner visual acceptance remain open.
+
 ## Earlier evidence
 
 Historical acceptance evidence, including PRs #18–25, prior Search Console inspections, PageSpeed results and isolated Desk tests, remains available in the application revision `32921a6234a6c9fabe845e31c34474e6e11ccf1a` of this register. Earlier indexing, accessibility and performance results are not claims about the latest production build.
