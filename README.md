@@ -11,3 +11,7 @@ Next.js corporate site with four canonical pages: Home, Contact, Privacy and Ter
 Development: `npm ci`, `npm run build`.
 
 Current release and acceptance evidence: [acceptance register](docs/apex-acceptance-checklist.md). Contributor continuity: [AGENTS.md](AGENTS.md).
+
+## Corporate discovery
+
+Corporate search metadata and Organization, Service, OfferCatalog and ContactPoint data are defined in `src/lib/seo.ts`. The public `/llms.txt` route derives its content from `src/data/config.ts` and `src/data/ventures.ts`. Keep these sources synchronized and distinguish selected projects from commercial capabilities. Current production release evidence is maintained in the acceptance register.
