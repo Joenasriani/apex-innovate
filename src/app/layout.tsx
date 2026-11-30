@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { companyPositioning } from "@/data/config";
 import {
   HOME_TITLE,
+  HOME_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
   SOCIAL_IMAGE,
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
   themeColor: "#f8f8f5",
 };
 
-const companyDescription = companyPositioning.description;
+const companyDescription = HOME_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,21 +41,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: companyDescription,
-  keywords: [
-    "Apex Innovate FZE LLC",
-    "Apex Innovate UAE",
-    "Ajman NuVentures Centre Free Zone",
-    "RoboMarket",
-    "IdeaVent",
-    "Visual Framework",
-    "e-commerce",
-    "marketing management",
-    "digital platforms",
-    "business ventures",
-    "robotics marketplace",
-    "digital event ideation",
-    "visual thinking",
-  ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: "Apex Innovate FZE LLC",
