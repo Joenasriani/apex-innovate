@@ -8,7 +8,7 @@ let lastTopic="",lastAnswer="",busy=false;const visitorQuestions=[];
 let bankPromise;
 function loadBank(){if(window.ApexDeskBank)return Promise.resolve(window.ApexDeskBank);if(!bankPromise)bankPromise=new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="/apex-desk-bank.js";s.onload=()=>Array.isArray(window.ApexDeskBank)?resolve(window.ApexDeskBank):reject(Error("Bank unavailable"));s.onerror=()=>{bankPromise=undefined;s.remove();reject(Error("Bank unavailable"))};document.head.append(s)});return bankPromise}
 const contact={href:"/contact",label:"Discuss your project"};
-const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const stop=new Set("a an the i we you us my our your can could would do does did is are be to for of in on with how what which who please help need want have has it that this me business company companies".split(" "));
 const synonyms={websites:"website",sites:"website",site:"website",webpage:"website",automating:"automation",automate:"automation",automated:"automation",automations:"automation",apps:"application",app:"application",applications:"application",robots:"robot",robotics:"robot",videos:"video",games:"game",gaming:"game",posting:"publish",posts:"publish",publishing:"publish",posted:"publish",prototypes:"prototype",prototyping:"prototype",searches:"search",rankings:"ranking",rank:"ranking",metrics:"analytics",tracking:"tracking",analyse:"analysis",behavioral:"behavior",behavioural:"behavior",behaviour:"behavior",customers:"customer",clients:"client",tasks:"task",workflows:"workflow",documents:"document",invoices:"invoice",emails:"email",designing:"design",development:"develop",developing:"develop",building:"build",creating:"create",creation:"create"};
 const words=s=>[...new Set(normalize(s).split(" ").filter(w=>w&&!stop.has(w)).map(w=>synonyms[w]||w))];
@@ -42,7 +42,26 @@ if(/^(no|no thanks|not now|not really)$/.test(q))return reply("Of course. Feel f
 if(/^(what (can (you|apex) do|do you (do|offer)|are your (services|capabilities)|services (do you offer|can you provide))|how can you help( me| us)?|services|capabilities|who are you|what is apex innovate|tell me about apex( innovate)?)$/.test(q))return reply(over.replace(" What would you like to explore?",""),"overview");
 const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
 if(exact)return reply(exact.answer,exact.id,exact.link);
-if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("We focus on AI implementation, automation and innovation consultancy. Contact our team to discuss your advisory requirements.",previous,contact);
+if(/[\u0600-\u06ff]/u.test(q)){
+const ar=[
+[/سعر|اسعار|أسعار|تكلف|ميزاني|كم تكلفة/,"تعتمد التكلفة على متطلبات المشروع ونطاق العمل. شاركنا التفاصيل عبر نموذج التواصل للحصول على عرض مناسب."],
+[/مقر|اين|أين|دبي|عجمان|الامارات|الإمارات/,"شركة Apex Innovate مسجلة في عجمان، الإمارات العربية المتحدة."],
+[/تدريب|ورشة|ورش|دورة/,"يمكننا مناقشة احتياجات فريقكم التدريبية والاستشارية وتحديد النطاق المناسب."],
+[/موقع|مواقع|متجر|ويب/,"نصمم ونطور المواقع والمنصات الرقمية والمتاجر الإلكترونية وفق متطلبات المشروع."],
+[/ذكاء|اتمتة|أتمتة|روبوت|مساعد/,"نطور حلول الذكاء الاصطناعي وأتمتة العمليات والمساعدات الرقمية وفق احتياجات العمل."],
+[/مدة|وقت|متى/,"يعتمد الجدول الزمني على نطاق المشروع ومتطلباته."],
+[/مرحبا|مرحباً|السلام عليكم|اهلا|أهلا/,"مرحباً، كيف يمكننا مساعدتك؟"]
+];const hit=ar.find(([pattern])=>pattern.test(q));return reply(hit?hit[1]:"نقدم خدمات الذكاء الاصطناعي وتطوير البرمجيات والتجارب الرقمية والتجارة والتسويق. شاركنا متطلبات مشروعك عبر نموذج التواصل.","arabic",contact);
+}
+const buyer=[
+[/\b(pricing|prices|rates|cost|budget|quote|quotation)\b/,"Pricing depends on the scope, requirements and deliverables. Share your project details for a tailored proposal.","pricing"],
+[/\b(based|location|located|office|headquarters|dubai|ajman)\b.*\b(you|apex|company|office|dubai|ajman)\b|\b(you|apex|company)\b.*\b(based|located|office|dubai|ajman)\b/,"Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates. Contact us to discuss your project location and delivery requirements.","location"],
+[/\b(arabic|multilingual|bilingual)\b.*\b(chatbot|assistant|agent)\b|\b(chatbot|assistant|agent)\b.*\b(arabic|multilingual|bilingual)\b/,"We develop multilingual digital assistants, including Arabic and English, with language and accuracy testing suited to each project.","multilingual"],
+[/\b(founder|owner|who runs|who founded)\b/,"Contact our team to learn more about Apex Innovate and the expertise behind your project.","founder"],
+[/\b(nda|ndas|non disclosure|confidentiality agreement)\b/,"We can discuss confidentiality and NDA requirements before sensitive project details are shared.","confidentiality"],
+[/\b(training|workshop|workshops|upskilling|teach|course|courses)\b/,"We can discuss tailored AI workshops, staff training and advisory sessions based on your team's objectives and requirements.","training"],
+[/\b(when can|how soon|how long|timeline|turnaround|delivery time|deadline)\b/,"Project schedules depend on the scope and availability. Share your requirements so we can agree on a realistic timeline.","timeline"]
+];const buyerMatch=buyer.find(([pattern])=>pattern.test(q));if(buyerMatch)return reply(buyerMatch[1],buyerMatch[2],contact);
 if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|where .{0,30}based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
 if(/\b(whatsapp|phone number|telephone)\b/.test(q))return reply("WhatsApp: UAE +971 58 674 9577; Lebanon +961 76 713 497.",previous,{href:"/contact",label:"View contact channels"});
 if(/\b(email|e mail)\b/.test(q))return reply("Our business enquiries email is connect@apexinnovate.ae.",previous,{href:"mailto:connect@apexinnovate.ae",label:"Send an email"});
