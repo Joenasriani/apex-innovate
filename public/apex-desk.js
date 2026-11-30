@@ -40,13 +40,13 @@ if(/^(hi|hello|hey|good morning|good afternoon)$/.test(q))return reply("Hello. H
 if(/^(thanks|thank you|great)$/.test(q))return reply("You're welcome.",previous);
 if(/^(no|no thanks|not now|not really)$/.test(q))return reply("Of course. Feel free to ask another question.",previous);
 if(/^(what (can (you|apex) do|do you (do|offer)|are your (services|capabilities)|services (do you offer|can you provide))|how can you help( me| us)?|services|capabilities|who are you|what is apex innovate|tell me about apex( innovate)?)$/.test(q))return reply(over.replace(" What would you like to explore?",""),"overview");
+const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
+if(exact)return reply(exact.answer,exact.id,exact.link);
 if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("Our published capabilities focus on AI implementation, automation and innovation consultancy. For a specific learning or advisory requirement, contact our team.",previous,contact);
-if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
+if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|where .{0,30}based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
 if(/\b(whatsapp|phone number|telephone)\b/.test(q))return reply("WhatsApp: UAE +971 58 674 9577; Lebanon +961 76 713 497.",previous,{href:"/contact",label:"View contact channels"});
 if(/\b(email|e mail)\b/.test(q))return reply("Our business enquiries email is connect@apexinnovate.ae.",previous,{href:"mailto:connect@apexinnovate.ae",label:"Send an email"});
 return reply("Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates.",previous,{href:"/contact",label:"View contact information"});}
-const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
-if(exact)return reply(exact.answer,exact.id,exact.link);
 const commercial=/\\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\\b/.test(q);
 if(commercial)return handover(/\b(how much|cost|pricing|price|budget|quote|quotation|proposal)\b/.test(q)?"Pricing depends on your project requirements.":/\b(timeline|how long)\b/.test(q)?"Timelines depend on the project scope.":"");
 const route=specificRoutes.find(([pattern])=>pattern.test(q));
