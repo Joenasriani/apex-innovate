@@ -73,3 +73,10 @@
  .apx-mark,.apx-wordmark{font-size:15px}
  .apx-nav{gap:12px}
 }
+
+/* Compact contact layout and consistent small-screen navigation. */
+.apx-page[data-section="contact"]{flex:0 0 auto;padding-block:clamp(48px,6vw,88px)}
+.apx-secondary-site:has(.apx-page[data-section="contact"]){min-height:0}
+.apx-contact-card{min-height:150px;gap:8px;padding-top:20px}
+.apx-contact-intro{margin-bottom:28px}
+@media(max-width:600px){.apx-header-inner{flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding-block:16px 12px}.apx-brand{align-self:flex-start}.apx-nav{display:flex;justify-content:space-between;flex-wrap:nowrap;gap:8px}.apx-nav a{white-space:nowrap;padding-block:6px}.apx-nav a::after{inset:-5px 0}.apx-contact-card{min-height:132px}.apx-page[data-section="contact"]{padding-block:48px}}
