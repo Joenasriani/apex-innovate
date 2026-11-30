@@ -1,7 +1,7 @@
 # Apex Desk – Master knowledge bank
-Version 1.3 – content review | 30 November 2026 | English | 260 entries
+Version 1.3 – production answer bank | 30 November 2026 | English | 260 entries
 
-Canonical answer text for the public Desk library. Preserve question IDs and alternate phrasings. Project-specific integrations, delivery scope and feasibility are established during enquiry and assessment. Operational evidence remains separate from wording review.
+Canonical answer text for the public Desk library. Production application baseline `32921a6234a6c9fabe845e31c34474e6e11ccf1a`; 498 indexed patterns passed previously recorded isolated routing regression. Browser-level acceptance remains separate. Preserve answer content and IDs. Preserve question IDs and alternate phrasings. Project-specific integrations, delivery scope and feasibility are established during enquiry and assessment. Operational evidence remains separate from wording review.
 
 ## Artificial Intelligence & Automation
 
