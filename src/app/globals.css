@@ -109,3 +109,20 @@
 .apx-secondary-site:has(.apx-page[data-section="contact"]) .apx-footer-summary{margin:10px 0 22px}
 @media(max-width:760px){.apx-contact-grid{grid-template-columns:1fr;gap:16px}.apx-contact-card{padding-top:12px}}
 @media(max-width:600px){.apx-enquiry-fields{gap:13px}.apx-enquiry{margin-bottom:28px}.apx-page[data-section="contact"] .apx-page-title{font-size:clamp(2.3rem,10vw,3rem);margin-bottom:20px}.apx-page[data-section="contact"] .apx-contact-intro{font-size:16px}.apx-enquiry button{width:100%}}
+
+/* Compact contact directory on mobile; keep desktop cards unchanged. */
+@media (max-width:760px){
+  .apx-contact-methods-heading{font-size:21px;margin:0 0 10px}
+  .apx-contact-grid{gap:0;border-bottom:1px solid var(--line)}
+  .apx-contact-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label action" "detail action";align-items:center;column-gap:12px;row-gap:5px;min-height:64px;padding:14px 0}
+  .apx-contact-label{grid-area:label;font-size:10px;letter-spacing:.09em;line-height:1.3}
+  .apx-contact-name{display:none}
+  .apx-contact-detail{grid-area:detail;font-size:14px;line-height:1.4}
+  .apx-contact-action{grid-area:action;align-self:center;justify-self:end;margin:0;padding:0;font-size:12px;white-space:nowrap}
+  .apx-enquiry{margin-bottom:24px}
+}
+@media (max-width:360px){
+  .apx-contact-card{column-gap:8px}
+  .apx-contact-detail{font-size:13px}
+  .apx-contact-action{font-size:11px}
+}
