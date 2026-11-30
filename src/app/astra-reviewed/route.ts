@@ -23,7 +23,7 @@ export async function GET(request:Request){
  const host=routeUrl.hostname.toLowerCase();const official=host==="apexinnovate.ae"||host==="www.apexinnovate.ae";
  const primary=official&&routeUrl.pathname==="/";
  const robots=primary?"index,follow":"noindex,nofollow,noarchive";
- const canonical=official?'<link rel="canonical" href="https://apexinnovate.ae/"/>':"";
+ const canonical=primary?'<link rel="canonical" href="https://apexinnovate.ae/"/>':"";
 const structuredData = '<script type="application/ld+json">' + jsonLd([organizationNode, websiteNode, venturesNode(banners.map(b=>b.cls as VentureId))]) + '</script>';
  const social = primary ? '<meta property="og:type" content="website"/><meta property="og:site_name" content="'+esc(SITE_NAME)+'"/><meta property="og:title" content="'+esc(HOME_TITLE)+'"/><meta property="og:description" content="'+esc(HOME_DESCRIPTION)+'"/><meta property="og:url" content="'+SITE_URL+'/"/><meta property="og:image" content="'+SOCIAL_IMAGE.url+'"/><meta property="og:image:width" content="'+SOCIAL_IMAGE.width+'"/><meta property="og:image:height" content="'+SOCIAL_IMAGE.height+'"/><meta property="og:image:alt" content="'+esc(SOCIAL_IMAGE.alt)+'"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="'+esc(HOME_TITLE)+'"/><meta name="twitter:description" content="'+esc(HOME_DESCRIPTION)+'"/><meta name="twitter:image" content="'+SOCIAL_IMAGE.url+'"/><meta name="twitter:image:alt" content="'+esc(SOCIAL_IMAGE.alt)+'"/>' : '';
  const icons='<link rel="icon" href="/icon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-icon.svg"/>';
