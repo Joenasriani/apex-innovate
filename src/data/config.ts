@@ -58,7 +58,9 @@ export const capabilities = [
       "Digital product development",
       "Interactive prototypes",
       "SaaS platforms and business tools",
-      "User experience and interface design"
+      "User experience and interface design",
+      "Search engine optimisation (SEO) and AI search discoverability",
+      "Website analytics and performance optimisation"
     ]
   ],
   [
@@ -67,10 +69,12 @@ export const capabilities = [
     [
       "Interactive and immersive experiences",
       "Virtual and augmented reality",
-      "3D design and visualization",
+      "3D design and visualisation",
       "Animation and multimedia",
       "AI-assisted creative production",
-      "Digital content development"
+      "Digital content development",
+      "Interactive games and gamification",
+      "AI-assisted video production"
     ]
   ],
   [
@@ -94,7 +98,9 @@ export const capabilities = [
       "Advertising concepts and campaigns",
       "Digital marketing strategy",
       "Social media marketing",
-      "AI-assisted content workflows"
+      "AI-assisted content workflows",
+      "AI-assisted creator-style content",
+      "Social media publishing automation"
     ]
   ]
 ] as const;
