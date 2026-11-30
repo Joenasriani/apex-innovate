@@ -17,12 +17,12 @@ export function Footer() {
           <p className="apx-footer-summary">Artificial intelligence, innovation and creative technology.</p>
         </div>
         <div className="apx-footer-bottom">
-          <span>© {new Date().getFullYear()} Apex Innovate FZE LLC. All rights reserved.</span>
           <nav aria-label="Footer navigation">
             <Link href="/#company">About</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
           </nav>
+          <span>© {new Date().getFullYear()} Apex Innovate FZE LLC. All rights reserved.</span>
         </div>
       </div>
     </footer>
