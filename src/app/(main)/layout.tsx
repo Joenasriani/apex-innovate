@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
@@ -8,6 +9,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       <Header />
       {children}
       <Footer />
+      <Script src="/apex-desk.js" strategy="afterInteractive" />
     </div>
   );
 }
