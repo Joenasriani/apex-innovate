@@ -10,9 +10,9 @@ export const SITE_URL = "https://apexinnovate.ae";
 export const SITE_NAME = "Apex Innovate";
 
 /** Approved homepage title and meta description (do not diverge between meta, Open Graph and Twitter). */
-export const HOME_TITLE = "Apex Innovate FZE LLC | Digital Ventures in the UAE";
+export const HOME_TITLE = "Apex Innovate | Artificial Intelligence, Innovation & Digital Solutions";
 export const HOME_DESCRIPTION =
-  "Apex Innovate FZE LLC develops and manages businesses, digital platforms and new ventures in the UAE, with e-commerce and marketing management activities.";
+  companyPositioning.description;
 
 /** Branded sharing card: 1200x630, composed from the approved hero artwork and the Oxanium wordmark. */
 export const SOCIAL_IMAGE = {
@@ -70,6 +70,11 @@ export const organizationNode = {
     { "@type": "Place", name: "Gulf Cooperation Council" },
   ],
   knowsAbout: [
+    "Artificial intelligence",
+    "Innovation research and consultancy",
+    "Software development",
+    "Digital content",
+    "Social media marketing",
     "E-commerce",
     "Marketing management",
     "Digital platforms",
@@ -94,7 +99,7 @@ export function venturesNode(order: VentureId[]) {
   return {
     "@type": "ItemList",
     "@id": `${SITE_URL}/#projects`,
-    name: "Selected digital ventures",
+    name: "Selected projects",
     itemListElement: order.map((id, index) => ({
       "@type": "ListItem",
       position: index + 1,
