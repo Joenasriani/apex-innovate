@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { companyPositioning, companyEmail } from "@/data/config";
+import { companyPositioning, companyEmail, capabilities } from "@/data/config";
 import { ventures, type VentureId } from "@/data/ventures";
 
 /**
@@ -69,6 +69,18 @@ export const organizationNode = {
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Place", name: "Gulf Cooperation Council" },
   ],
+  contactPoint: { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+971586749577", areaServed: "AE" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog", name: "Apex Innovate capabilities",
+    itemListElement: capabilities.map(([name, description, services]) => ({
+      "@type": "Offer", itemOffered: {
+        "@type": "Service", name, description,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "United Arab Emirates" },
+        serviceType: services,
+      },
+    })),
+  },
   knowsAbout: [
     "Artificial intelligence",
     "Innovation research and consultancy",
