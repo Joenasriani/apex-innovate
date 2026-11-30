@@ -29,14 +29,14 @@ export const ventures: Record<VentureId, Venture> = {
   "event-venture": {
     id: "event-venture",
     name: "IdeaVent",
-    detail: "A platform for developing event concepts, planning experiences, and organizing production requirements.",
+    detail: "A digital platform for event concept development, experience planning and production organization.",
     category: "EVENT CONCEPTS",
     url: "https://ideavent.ai",
   },
   "framework-venture": {
     id: "framework-venture",
     name: "Visual Framework",
-    detail: "An interactive visual framework for academic psychology and behavioral analysis, supporting the organization of concepts, mapping of relationships, and exploration of behavioral patterns.",
+    detail: "An interactive visual thinking application supporting concept organization, academic psychology and behavioral analysis.",
     category: "VISUAL THINKING",
     url: "https://visual-framework-system.vercel.app",
   },
