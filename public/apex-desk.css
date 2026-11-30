@@ -10,3 +10,6 @@
 #apex-desk .desk-typing{min-width:40px;letter-spacing:3px;font-weight:700;animation:apex-desk-pulse 1s ease-in-out infinite}@keyframes apex-desk-pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){#apex-desk .desk-typing{animation:none}}
 
 @media(max-width:760px){#apex-desk .desk-brand{font-size:16px}}@media(max-width:420px){#apex-desk .desk-brand{font-size:15px}}
+
+/* Geometry-based launcher icon: independent of font baseline and glyph metrics. */
+#apex-desk .desk-toggle{position:relative;padding:0;display:block;font-size:0;line-height:0;flex:none}#apex-desk .desk-toggle::before,#apex-desk .desk-toggle::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:2px;background:currentColor;border-radius:1px;transform:translate(-50%,-50%);pointer-events:none}#apex-desk .desk-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}#apex-desk .desk-toggle[aria-expanded="true"]::after{display:none}
