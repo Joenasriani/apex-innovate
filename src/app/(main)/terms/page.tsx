@@ -4,14 +4,14 @@ import { corporateDetails, companyEmail } from "@/data/config";
 import { ContentPanel } from "@/components/layout/content-panel";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Terms",
+  title: "Terms & Conditions",
   description: "Read the terms governing the Apex Innovate FZE LLC corporate website, including its content, linked projects and use of information.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
-    <ContentPanel sectionId="terms" title="Website Terms">
+    <ContentPanel sectionId="terms" title="Terms & Conditions">
       <div className="apx-legal">
         <p>Last updated: 30 November 2026</p>
         <section id="company-information">
