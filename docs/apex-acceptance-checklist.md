@@ -14,13 +14,19 @@ Previous baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f983396451a`, pr
 
 ## Locked
 
-Apex Innovate FZE LLC is a UAE-registered company active in e-commerce and marketing management, developing and managing businesses, digital platforms and new ventures. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The selected ventures are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
+Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, software development and creative technology company focused on business collaboration and digital solutions. The public positioning approved on 30 November 2026 puts client capabilities first and selected projects second. Preserve the approved light editorial design, original copper hero and three original venture banners, lowercase Oxanium brand, and both WhatsApp contact channels. The selected projects are RoboMarket (https://robomarket.ae), IdeaVent (https://ideavent.ai), and Visual Framework (https://visual-framework-system.vercel.app).
+
+## Client-focused positioning – 30 November 2026
+
+- Approved content update: six commercial capability areas, company-first homepage, selected projects as supporting work, aligned SEO and Organization metadata. Preserve artwork, project destinations and contact channels.
+- Renewal records supplied by company: licence expiry 2 December 2027; eight licensed activities. Lifestyle coaching is omitted from public positioning. No training activity is claimed.
+- Build, review and production release evidence for this change must be recorded after verification.
 
 ## Open evidence tasks only
 
 - Final rendered checks for changed content on the next published release; record actual HTTP and browser outcomes separately from deployment metadata.
 - Search Console recrawl of retired URLs and current content, when new crawl evidence is available.
-- Licence renewal/validity evidence: recorded expiry 2 December 2026; verify with company records.
+- Independent registrar verification of renewed licence remains separate from company-supplied renewal records.
 - Legal sufficiency and actual privacy practices: qualified review; mailbox delivery remains untested.
 - Previously recorded live cache, CSP/font, social preview and responsive evidence gaps remain separate from completed local tests. No broad re-audit is required without a specific change or new evidence.
 
