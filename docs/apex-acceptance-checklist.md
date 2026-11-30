@@ -52,3 +52,7 @@ Source changes: approved six pillars and service lists, about copy, approach, cl
 ## Corporate SEO alignment – 30 November 2026
 
 SEO branch: unified corporate metadata, removed obsolete keyword array, added service OfferCatalog and ContactPoint, generated `/llms.txt` from approved shared company and project data. Preview build and live crawl validation pending. No change to approved canonical pages or artwork.
+
+## Contact enquiry and artwork optimization
+
+PR #24: responsive optimized image URLs with WebP negotiation and unchanged source artwork; Contact page enquiry form prepares a user-sent email to the corporate address. Direct server-side submission is not configured; no delivery claim is made. Removed the capabilities CTA from the Contact footer only. Validate rendered form, image delivery and build before merge.
