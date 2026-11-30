@@ -33,7 +33,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/webp"],
+    deviceSizes: [640, 768, 960, 1200, 1536, 1920, 2560, 3840],
+    qualities: [75, 85],
+    minimumCacheTTL: 86400,
+    localPatterns: [{ pathname: "/apex-art/**", search: "" }],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
