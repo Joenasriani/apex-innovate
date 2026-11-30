@@ -29,7 +29,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you integrate AI into our existing software?"
     ],
-    "answer": "Yes. We explore AI integration opportunities within existing business systems."
+    "answer": "Yes. We integrate AI into existing business systems, subject to the system’s technical requirements."
   },
   {
     "id": "APX-005",
@@ -37,7 +37,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can AI help with customer service?"
     ],
-    "answer": "AI can support customer enquiries, information retrieval and routine communications. We can explore a solution for your business."
+    "answer": "AI can support customer enquiries, information retrieval and routine communications. We develop customer assistance workflows tailored to your business."
   },
   {
     "id": "APX-006",
@@ -45,7 +45,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you automate document processing?"
     ],
-    "answer": "We can explore AI-powered solutions for extracting, organizing and processing documents."
+    "answer": "We develop AI-powered document workflows for extracting, organising and processing information."
   },
   {
     "id": "APX-007",
@@ -77,7 +77,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you connect different business systems?"
     ],
-    "answer": "We explore integration solutions that improve how business tools and processes work together."
+    "answer": "We design integrations that connect business tools and streamline processes."
   },
   {
     "id": "APX-011",
@@ -93,7 +93,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you build intelligent reporting tools?"
     ],
-    "answer": "We can explore reporting solutions that organize business information and support decision-making."
+    "answer": "We develop reporting tools that organise business information and support decision-making."
   },
   {
     "id": "APX-142",
@@ -143,7 +143,7 @@ window.ApexDeskBank = [
       "Can we test AI first?",
       "Can you build an AI proof of concept?"
     ],
-    "answer": "We can explore a focused prototype to evaluate the solution before wider implementation."
+    "answer": "We develop focused prototypes and AI pilots to evaluate solutions before wider implementation."
   },
   {
     "id": "APX-147",
@@ -153,7 +153,7 @@ window.ApexDeskBank = [
       "Can my site use AI?",
       "Can you add an AI bot to our website?"
     ],
-    "answer": "We can explore AI features that improve your website, such as customer assistance, search or product discovery."
+    "answer": "We develop AI features for websites, including customer assistance, search and product discovery, based on your technical requirements."
   },
   {
     "id": "APX-148",
@@ -183,7 +183,7 @@ window.ApexDeskBank = [
       "Can staff ask AI about company policies?",
       "Can we have our own internal chatbot?"
     ],
-    "answer": "We can explore an internal assistant that retrieves approved company information and supports everyday tasks."
+    "answer": "We design internal assistants that retrieve approved company information, with access and privacy requirements defined for each project."
   },
   {
     "id": "APX-151",
@@ -193,7 +193,7 @@ window.ApexDeskBank = [
       "Can AI read our manuals?",
       "Can you build a chatbot using our knowledge base?"
     ],
-    "answer": "We can explore a knowledge assistant that retrieves relevant answers from approved company documents."
+    "answer": "We develop knowledge assistants that retrieve relevant information from approved company documents."
   },
   {
     "id": "APX-152",
@@ -213,7 +213,7 @@ window.ApexDeskBank = [
       "Can AI organize our inbox?",
       "Can we automate email replies?"
     ],
-    "answer": "AI can help classify, summarize and draft responses to emails. We can explore a workflow with suitable approval controls."
+    "answer": "AI can help classify, summarise and draft responses to emails. We can explore a workflow with suitable approval controls."
   },
   {
     "id": "APX-154",
@@ -223,7 +223,7 @@ window.ApexDeskBank = [
       "Can AI fill in spreadsheets?",
       "Can you reduce manual data entry?"
     ],
-    "answer": "We can explore automation that transfers and organizes information between documents, forms and business systems."
+    "answer": "We design automation workflows that transfer and organise information between documents, forms and business systems."
   },
   {
     "id": "APX-155",
@@ -233,7 +233,7 @@ window.ApexDeskBank = [
       "Can you automate invoice handling?",
       "Can AI read supplier invoices?"
     ],
-    "answer": "We can explore solutions that extract invoice information and route it for review or processing."
+    "answer": "We develop invoice-processing workflows that extract information and route records for review or processing."
   },
   {
     "id": "APX-156",
@@ -253,7 +253,7 @@ window.ApexDeskBank = [
       "Can AI sort our files?",
       "Can you make our documents searchable?"
     ],
-    "answer": "We can explore intelligent document classification, search and information extraction tailored to your business."
+    "answer": "We design document classification, search and information extraction workflows tailored to your business."
   },
   {
     "id": "APX-158",
@@ -263,7 +263,7 @@ window.ApexDeskBank = [
       "Can AI summarize calls?",
       "Can we automate meeting notes?"
     ],
-    "answer": "We can explore solutions that turn authorized meeting records into summaries and action items."
+    "answer": "We develop meeting-summary workflows using authorised meeting records to prepare summaries and action items."
   },
   {
     "id": "APX-159",
@@ -273,7 +273,7 @@ window.ApexDeskBank = [
       "Can AI prepare weekly reports?",
       "Can you automate business reporting?"
     ],
-    "answer": "We can explore reporting workflows that collect information, summarize findings and prepare reports for review."
+    "answer": "We develop reporting workflows that collect information, summarise findings and prepare reports for review."
   },
   {
     "id": "APX-160",
@@ -283,7 +283,7 @@ window.ApexDeskBank = [
       "Can AI streamline approval processes?",
       "Can you automate internal requests?"
     ],
-    "answer": "We can explore workflows that route requests, collect information and notify the appropriate decision-makers."
+    "answer": "We design approval workflows that route requests, collect information and notify decision-makers."
   },
   {
     "id": "APX-161",
@@ -293,7 +293,7 @@ window.ApexDeskBank = [
       "Can you automate deadlines?",
       "Can AI remind our team about tasks?"
     ],
-    "answer": "We can explore automated reminders and follow-up workflows connected to your existing tools."
+    "answer": "We develop automated reminders and follow-up workflows based on supported integrations."
   },
   {
     "id": "APX-162",
@@ -323,7 +323,7 @@ window.ApexDeskBank = [
       "Can AI draft quotes?",
       "Can you automate proposal pricing?"
     ],
-    "answer": "We can explore quotation preparation tools based on approved pricing rules, with final review by your team."
+    "answer": "We design quotation preparation tools using approved pricing rules and final review by your team."
   },
   {
     "id": "APX-165",
@@ -353,7 +353,7 @@ window.ApexDeskBank = [
       "Can AI handle bookings?",
       "Can you automate meeting requests?"
     ],
-    "answer": "We can explore workflows that collect appointment preferences and connect with your scheduling systems."
+    "answer": "We develop appointment request workflows that collect preferences and connect with supported scheduling systems."
   },
   {
     "id": "APX-168",
@@ -393,7 +393,7 @@ window.ApexDeskBank = [
       "Can AI tailor campaigns to customers?",
       "Can you automate personalized marketing?"
     ],
-    "answer": "We can explore personalization workflows based on appropriate customer data and communication preferences."
+    "answer": "We can explore personalisation workflows based on appropriate customer data and communication preferences."
   },
   {
     "id": "APX-172",
@@ -463,7 +463,11 @@ window.ApexDeskBank = [
       "Is our company data safe with AI?",
       "How do you protect confidential information?"
     ],
-    "answer": "We assess data access, privacy and security requirements when defining a solution. Share your requirements so we can discuss a suitable approach."
+    "answer": "We assess data access, privacy and security requirements when defining a solution. Share your requirements so we can discuss a suitable approach.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-179",
@@ -483,7 +487,7 @@ window.ApexDeskBank = [
       "Do we need to replace our software?",
       "Can AI work with what we already use?"
     ],
-    "answer": "We can explore integrations that complement your current systems and minimize unnecessary changes."
+    "answer": "We can explore integrations that complement your current systems and minimise unnecessary changes."
   },
   {
     "id": "APX-181",
@@ -503,7 +507,11 @@ window.ApexDeskBank = [
       "What is the price of business AI?",
       "How much does automation cost?"
     ],
-    "answer": "Costs depend on your requirements, integrations and project scope. Share your objectives through our contact form for a tailored discussion."
+    "answer": "Costs depend on your requirements, integrations and project scope. Share your objectives through our contact form for a tailored discussion.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-183",
@@ -513,7 +521,11 @@ window.ApexDeskBank = [
       "How quickly can you implement AI?",
       "How long does an automation project take?"
     ],
-    "answer": "The timeline depends on the processes and systems involved. We can discuss a phased approach based on your priorities."
+    "answer": "The timeline depends on the processes and systems involved. We can discuss a phased approach based on your priorities.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-184",
@@ -543,7 +555,11 @@ window.ApexDeskBank = [
       "How can we hire you for AI implementation?",
       "I want to discuss business automation."
     ],
-    "answer": "Share your business objectives and the tasks you want to improve through our contact form. Our team can discuss a suitable next step."
+    "answer": "Share your business objectives and the tasks you want to improve through our contact form. Our team can discuss a suitable next step.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-013",
@@ -783,7 +799,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you produce 3D product visualizations?"
     ],
-    "answer": "Yes. We create 3D visualizations for products, concepts and digital experiences."
+    "answer": "Yes. We create 3D visualisations for products, concepts and digital experiences."
   },
   {
     "id": "APX-043",
@@ -831,7 +847,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you visualize architectural concepts?"
     ],
-    "answer": "We can explore 3D visualization solutions for architectural and spatial concepts."
+    "answer": "We can explore 3D visualisation solutions for architectural and spatial concepts."
   },
   {
     "id": "APX-049",
@@ -863,7 +879,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you help visualize a product before manufacturing?"
     ],
-    "answer": "Yes. Our 3D visualization capabilities can support product concept exploration and presentation."
+    "answer": "Yes. Our 3D visualisation capabilities can support product concept exploration and presentation."
   },
   {
     "id": "APX-053",
@@ -1031,7 +1047,7 @@ window.ApexDeskBank = [
     "questions": [
       "Can you create promotional videos?"
     ],
-    "answer": "We can explore animation, multimedia and AI-assisted production for promotional content."
+    "answer": "We develop promotional video content using animation, multimedia and AI-assisted production."
   },
   {
     "id": "APX-074",
@@ -1079,7 +1095,7 @@ window.ApexDeskBank = [
     "questions": [
       "What is RoboMarket?"
     ],
-    "answer": "RoboMarket is a UAE-first robotics marketplace connecting manufacturers and authorized suppliers with businesses and consumers.",
+    "answer": "RoboMarket is a UAE-first robotics marketplace connecting manufacturers and authorised suppliers with businesses and consumers.",
     "link": {
       "href": "https://robomarket.ae",
       "label": "Visit RoboMarket"
@@ -1091,7 +1107,11 @@ window.ApexDeskBank = [
     "questions": [
       "What types of robots can I find?"
     ],
-    "answer": "Explore RoboMarket's catalogue to discover robotics solutions across different industries and applications."
+    "answer": "Explore RoboMarket's catalogue to discover robotics solutions across different industries and applications.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-081",
@@ -1099,7 +1119,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I buy a robot for my business?"
     ],
-    "answer": "RoboMarket connects businesses with robotics products and suppliers."
+    "answer": "RoboMarket connects businesses with robotics products and suppliers.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-082",
@@ -1107,7 +1131,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can you help me find a suitable robot?"
     ],
-    "answer": "Explore RoboMarket to discover robotics solutions suited to your requirements."
+    "answer": "Explore RoboMarket to discover robotics solutions suited to your requirements.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-083",
@@ -1115,7 +1143,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I list my robotics products?"
     ],
-    "answer": "Connect with RoboMarket to discuss product listing and supplier opportunities."
+    "answer": "Connect with RoboMarket to discuss product listing and supplier opportunities.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-084",
@@ -1123,7 +1155,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can robotics manufacturers become partners?"
     ],
-    "answer": "We welcome opportunities to connect robotics manufacturers and authorized suppliers with RoboMarket."
+    "answer": "We welcome opportunities to connect robotics manufacturers and authorised suppliers with RoboMarket.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-085",
@@ -1131,7 +1167,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I compare different robots?"
     ],
-    "answer": "Explore product information and specifications through RoboMarket to evaluate suitable options."
+    "answer": "Explore product information and specifications through RoboMarket to evaluate suitable options.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-086",
@@ -1139,7 +1179,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I find robots for hotels, restaurants or warehouses?"
     ],
-    "answer": "RoboMarket helps businesses discover robotics solutions for different commercial applications."
+    "answer": "RoboMarket helps businesses discover robotics solutions for different commercial applications.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-087",
@@ -1147,7 +1191,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I advertise robotics products?"
     ],
-    "answer": "Connect with RoboMarket to discuss product visibility and promotional opportunities."
+    "answer": "Connect with RoboMarket to discuss product visibility and promotional opportunities.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-088",
@@ -1155,7 +1203,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I sell second-hand robots?"
     ],
-    "answer": "Explore RoboMarket's classifieds platform for robotics resale opportunities."
+    "answer": "Explore RoboMarket's classifieds platform for robotics resale opportunities.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-089",
@@ -1163,7 +1215,11 @@ window.ApexDeskBank = [
     "questions": [
       "Where can I follow robotics industry news?"
     ],
-    "answer": "RoboMarket features robotics industry news and developments."
+    "answer": "RoboMarket features robotics industry news and developments.",
+    "link": {
+      "href": "https://robomarket.ae",
+      "label": "Visit RoboMarket"
+    }
   },
   {
     "id": "APX-090",
@@ -1183,7 +1239,7 @@ window.ApexDeskBank = [
     "questions": [
       "What is IdeaVent?"
     ],
-    "answer": "IdeaVent is a digital platform for event concept development, experience planning and production organization.",
+    "answer": "IdeaVent is a digital platform for event concept development, experience planning and production organisation.",
     "link": {
       "href": "https://ideavent.ai",
       "label": "Visit IdeaVent"
@@ -1195,7 +1251,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it help me develop an event concept?"
     ],
-    "answer": "Yes. IdeaVent supports event ideation and concept development."
+    "answer": "Yes. IdeaVent supports event ideation and concept development.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-093",
@@ -1203,7 +1263,11 @@ window.ApexDeskBank = [
     "questions": [
       "Is it suitable for event agencies?"
     ],
-    "answer": "IdeaVent is designed around event concepts, creative planning and production organization."
+    "answer": "IdeaVent is designed around event concepts, creative planning and production organisation.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-094",
@@ -1211,7 +1275,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it help organize event production?"
     ],
-    "answer": "Yes. Production organization is one of IdeaVent's core areas."
+    "answer": "Yes. Production organisation is one of IdeaVent's core areas.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-095",
@@ -1219,7 +1287,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I use it for corporate events?"
     ],
-    "answer": "IdeaVent's concept development and planning approach can be relevant to corporate events."
+    "answer": "IdeaVent's concept development and planning approach can be relevant to corporate events.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-096",
@@ -1227,7 +1299,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it help plan exhibitions?"
     ],
-    "answer": "IdeaVent supports experience planning and concept development for event-related projects."
+    "answer": "IdeaVent supports experience planning and concept development for event-related projects.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-097",
@@ -1235,7 +1311,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it help develop brand activations?"
     ],
-    "answer": "IdeaVent's creative planning approach can support brand activation concepts."
+    "answer": "IdeaVent's creative planning approach can support brand activation concepts.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-098",
@@ -1243,7 +1323,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can creative teams use IdeaVent?"
     ],
-    "answer": "IdeaVent supports creative exploration and event planning."
+    "answer": "IdeaVent supports creative exploration and event planning.",
+    "link": {
+      "href": "https://ideavent.ai",
+      "label": "Visit IdeaVent"
+    }
   },
   {
     "id": "APX-099",
@@ -1263,7 +1347,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can we discuss a customized event solution?"
     ],
-    "answer": "Share your requirements with Apex Innovate to explore potential solutions."
+    "answer": "Share your requirements with Apex Innovate to explore potential solutions.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-101",
@@ -1271,7 +1359,7 @@ window.ApexDeskBank = [
     "questions": [
       "What is Visual Framework?"
     ],
-    "answer": "Visual Framework is an interactive visual thinking application supporting concept organization, academic psychology and behavioral analysis.",
+    "answer": "Visual Framework is an interactive visual thinking application supporting concept organisation, academic psychology and behavioural analysis.",
     "link": {
       "href": "https://visual-framework-system.vercel.app",
       "label": "Visit Visual Framework"
@@ -1283,7 +1371,11 @@ window.ApexDeskBank = [
     "questions": [
       "How does it work?"
     ],
-    "answer": "It provides an interactive visual environment for exploring and organizing concepts."
+    "answer": "Visual Framework provides an interactive environment for organising concepts and exploring relationships between them.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-103",
@@ -1291,7 +1383,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I use it to organize complex ideas?"
     ],
-    "answer": "Yes. Visual Framework supports visual concept organization."
+    "answer": "Yes. Visual Framework supports visual concept organisation.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-104",
@@ -1299,7 +1395,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can academic researchers use it?"
     ],
-    "answer": "Visual Framework offers a visual approach to exploring and organizing research concepts."
+    "answer": "Visual Framework offers a visual approach to exploring and organising research concepts.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-105",
@@ -1307,7 +1407,11 @@ window.ApexDeskBank = [
     "questions": [
       "Is it suitable for psychologists?"
     ],
-    "answer": "Visual Framework supports applications relevant to academic psychology and behavioral analysis."
+    "answer": "Visual Framework supports visual organisation of concepts for academic psychology and behavioural analysis. Its use depends on the research or analytical context.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-106",
@@ -1315,7 +1419,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it support behavioral analysis?"
     ],
-    "answer": "Yes. Behavioral analysis is one of its intended application areas."
+    "answer": "Behavioural analysis is an intended application area. Visual Framework helps organise and explore concepts and relationships.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-107",
@@ -1323,7 +1431,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I visualize relationships between concepts?"
     ],
-    "answer": "Visual Framework supports visual exploration of concepts and their relationships."
+    "answer": "Visual Framework supports visual exploration of concepts and their relationships.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-108",
@@ -1331,7 +1443,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I use it for strategic planning?"
     ],
-    "answer": "Its visual thinking approach can support the organization and exploration of strategic ideas."
+    "answer": "Its visual thinking approach can support the organisation and exploration of strategic ideas.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-109",
@@ -1339,7 +1455,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it support academic research?"
     ],
-    "answer": "It can support the visual organization and exploration of academic concepts."
+    "answer": "It can support the visual organisation and exploration of academic concepts.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-110",
@@ -1347,7 +1467,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I use it for brainstorming?"
     ],
-    "answer": "Yes. Visual Framework supports visual thinking and concept exploration."
+    "answer": "Yes. Visual Framework supports visual thinking and concept exploration.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-111",
@@ -1355,7 +1479,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can it help visualize decision-making processes?"
     ],
-    "answer": "Its concept organization approach can support the exploration of decision-making relationships."
+    "answer": "Its concept organisation approach can support the exploration of decision-making relationships.",
+    "link": {
+      "href": "https://visual-framework-system.vercel.app",
+      "label": "Visit Visual Framework"
+    }
   },
   {
     "id": "APX-112",
@@ -1375,7 +1503,11 @@ window.ApexDeskBank = [
     "questions": [
       "How much do your services cost?"
     ],
-    "answer": "Pricing depends on your project requirements. Share your objectives for a tailored proposal."
+    "answer": "Pricing depends on your project requirements, scope and deliverables. Share your objectives for a tailored proposal.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-114",
@@ -1383,7 +1515,11 @@ window.ApexDeskBank = [
     "questions": [
       "How long does a project take?"
     ],
-    "answer": "Timelines depend on the scope and complexity of your project. We can discuss a suitable development plan."
+    "answer": "Timelines depend on the scope and complexity of your project. We can discuss a suitable development plan.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-115",
@@ -1391,7 +1527,11 @@ window.ApexDeskBank = [
     "questions": [
       "Do you work with international clients?"
     ],
-    "answer": "We welcome business enquiries and collaboration opportunities internationally."
+    "answer": "We welcome business enquiries and collaboration opportunities internationally.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-116",
@@ -1399,7 +1539,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can we schedule a meeting?"
     ],
-    "answer": "Certainly. Share your contact details through our contact form to arrange a discussion."
+    "answer": "Certainly. Share your details through our contact form to arrange a discussion.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-117",
@@ -1407,7 +1551,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can you prepare a proposal?"
     ],
-    "answer": "Share your project requirements, and our team can discuss an appropriate proposal."
+    "answer": "Share your project requirements, and our team can discuss an appropriate proposal.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-118",
@@ -1415,7 +1563,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can we become business partners?"
     ],
-    "answer": "We welcome strategic partnerships and new business opportunities."
+    "answer": "We welcome strategic partnerships and new business opportunities.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-119",
@@ -1423,7 +1575,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can you work with our existing team?"
     ],
-    "answer": "We welcome collaborative projects and can discuss an approach suited to your team."
+    "answer": "We welcome collaborative projects and can discuss an approach suited to your team.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-120",
@@ -1431,7 +1587,11 @@ window.ApexDeskBank = [
     "questions": [
       "Do you offer ongoing project support?"
     ],
-    "answer": "We can discuss ongoing development and support based on your project requirements."
+    "answer": "We can discuss ongoing development and support based on your project requirements.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-121",
@@ -1439,7 +1599,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can we collaborate remotely?"
     ],
-    "answer": "We welcome opportunities for digital collaboration. Share your requirements to discuss a suitable arrangement."
+    "answer": "We welcome opportunities for digital collaboration. Share your requirements to discuss a suitable arrangement.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-122",
@@ -1447,7 +1611,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can we discuss a confidential project?"
     ],
-    "answer": "Contact our team to arrange an appropriate discussion about your project."
+    "answer": "Contact our team to arrange an appropriate discussion about your project.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-123",
@@ -1455,7 +1623,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I present an investment opportunity?"
     ],
-    "answer": "We welcome discussions about relevant investment and business opportunities."
+    "answer": "We welcome discussions about relevant investment and business opportunities.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-124",
@@ -1463,7 +1635,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I introduce my company to Apex?"
     ],
-    "answer": "Certainly. Share your company profile and potential collaboration opportunities through our contact form."
+    "answer": "Certainly. Share your company profile and potential collaboration opportunities through our contact form.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-125",
@@ -1479,7 +1655,11 @@ window.ApexDeskBank = [
     "questions": [
       "How can I contact your team?"
     ],
-    "answer": "Complete our contact form, and our team will be in touch."
+    "answer": "Contact us at connect@apexinnovate.ae or through the published WhatsApp channels on our Contact page.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-127",
@@ -1487,7 +1667,11 @@ window.ApexDeskBank = [
     "questions": [
       "I have an idea but don't know where to start."
     ],
-    "answer": "We help explore ideas and identify suitable development opportunities. Tell us what you have in mind."
+    "answer": "We help define ideas, assess their potential and identify practical development options. Share your concept through our contact form to discuss the next step.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-128",
@@ -1543,7 +1727,7 @@ window.ApexDeskBank = [
     "questions": [
       "I have several ideas. Can you help organize them?"
     ],
-    "answer": "We help explore concepts and identify suitable development directions. Visual Framework may also support your creative process."
+    "answer": "We help organise concepts and define development priorities. Visual Framework also supports visual concept organisation."
   },
   {
     "id": "APX-135",
@@ -1591,7 +1775,11 @@ window.ApexDeskBank = [
     "questions": [
       "Can I see examples of your work?"
     ],
-    "answer": "Explore our selected projects: RoboMarket, IdeaVent and Visual Framework."
+    "answer": "Discover selected ongoing projects: RoboMarket, IdeaVent and Visual Framework.",
+    "link": {
+      "href": "/#projects",
+      "label": "View selected projects"
+    }
   },
   {
     "id": "APX-141",
@@ -1599,7 +1787,11 @@ window.ApexDeskBank = [
     "questions": [
       "How do I get started?"
     ],
-    "answer": "Share your project objectives through our contact form, and our team will be in touch."
+    "answer": "Share your project objectives through our contact form, and our team will be in touch.",
+    "link": {
+      "href": "/contact",
+      "label": "Discuss your project"
+    }
   },
   {
     "id": "APX-187",
@@ -1669,7 +1861,7 @@ window.ApexDeskBank = [
       "Our website is slow.",
       "Can you optimize website performance?"
     ],
-    "answer": "We can assess website performance and identify improvements to loading, imagery and page structure."
+    "answer": "We assess website performance and optimise loading, imagery and page structure."
   },
   {
     "id": "APX-194",
@@ -1709,7 +1901,7 @@ window.ApexDeskBank = [
       "Do you offer search engine optimization?",
       "Can you help us get found on Google?"
     ],
-    "answer": "We can explore improvements to your website structure, content and search visibility based on a site assessment."
+    "answer": "We provide SEO assessments and optimisation of website structure, content and search visibility."
   },
   {
     "id": "APX-198",
@@ -1719,7 +1911,7 @@ window.ApexDeskBank = [
       "Can you check our SEO?",
       "Can you identify why our website is not ranking?"
     ],
-    "answer": "We can assess technical structure, content and search discovery opportunities, then discuss priorities."
+    "answer": "We assess technical structure, content and search discovery to identify SEO priorities."
   },
   {
     "id": "APX-199",
@@ -1729,7 +1921,7 @@ window.ApexDeskBank = [
       "Can you find keywords for us?",
       "What should our website target in search?"
     ],
-    "answer": "We can explore relevant search terms and content opportunities based on your audience and objectives."
+    "answer": "We research relevant search terms and content opportunities based on your audience and objectives."
   },
   {
     "id": "APX-200",
@@ -1749,7 +1941,7 @@ window.ApexDeskBank = [
       "Can you fix crawling issues?",
       "Can you check our sitemap and robots file?"
     ],
-    "answer": "We can assess indexing, page structure, performance and other technical factors that affect search discovery."
+    "answer": "We assess indexing, page structure, performance and other technical factors that influence search discovery."
   },
   {
     "id": "APX-202",
@@ -1769,7 +1961,7 @@ window.ApexDeskBank = [
       "Can you optimize for AI search?",
       "Can you help AI assistants understand our company?"
     ],
-    "answer": "We can improve the clarity, structure and discoverability of your public business information for AI and search systems."
+    "answer": "We improve the clarity, structure and discoverability of public business information for AI and search systems."
   },
   {
     "id": "APX-204",
@@ -1799,7 +1991,7 @@ window.ApexDeskBank = [
       "Can you guarantee rankings?",
       "Will we rank number one?"
     ],
-    "answer": "We focus on practical improvements to search visibility and measure progress against relevant business goals."
+    "answer": "Search rankings depend on many factors. We optimise search visibility and measure progress against relevant business goals."
   },
   {
     "id": "APX-207",
@@ -1819,7 +2011,7 @@ window.ApexDeskBank = [
       "Can you install Google Analytics?",
       "Can you help us measure website traffic?"
     ],
-    "answer": "We can explore analytics setup aligned with your website and the information your business needs."
+    "answer": "We plan and configure website analytics based on your measurement and privacy requirements."
   },
   {
     "id": "APX-209",
@@ -1839,7 +2031,7 @@ window.ApexDeskBank = [
       "Can you measure online sales?",
       "Can you track conversion rates?"
     ],
-    "answer": "We can explore conversion tracking for purchases and other important actions across your digital experience."
+    "answer": "We design conversion measurement for purchases and other important actions across digital experiences."
   },
   {
     "id": "APX-211",
@@ -1909,7 +2101,7 @@ window.ApexDeskBank = [
       "Can you help with cookie consent?",
       "Can you implement privacy-friendly analytics?"
     ],
-    "answer": "We can discuss consent, data minimization and tracking configurations suited to your requirements."
+    "answer": "We can discuss consent, data minimisation and tracking configurations suited to your requirements."
   },
   {
     "id": "APX-218",
@@ -1949,7 +2141,7 @@ window.ApexDeskBank = [
       "Can you simulate our workflow?",
       "Can you mock up an internal tool?"
     ],
-    "answer": "We can visualize and prototype key steps to help teams evaluate how a proposed system could work."
+    "answer": "We can visualise and prototype key steps to help teams evaluate how a proposed system could work."
   },
   {
     "id": "APX-222",
@@ -1959,7 +2151,7 @@ window.ApexDeskBank = [
       "Can you make a 3D web experience?",
       "Can you add interactive 3D to a website?"
     ],
-    "answer": "We can explore interactive 3D experiences suited to your brand, products and audience."
+    "answer": "We develop interactive 3D web experiences tailored to your brand, products and audience."
   },
   {
     "id": "APX-223",
@@ -1969,7 +2161,7 @@ window.ApexDeskBank = [
       "Can customers customize products online?",
       "Can you build a 3D configurator?"
     ],
-    "answer": "We can explore interactive product customization and visualization based on your product range."
+    "answer": "We design interactive product configurators and visualisation experiences based on your product range."
   },
   {
     "id": "APX-224",
@@ -1979,7 +2171,7 @@ window.ApexDeskBank = [
       "Can you create an exhibition kiosk?",
       "Can you make a touch display experience?"
     ],
-    "answer": "We can explore touchscreen experiences for exhibitions, presentations and brand activations."
+    "answer": "We develop interactive touchscreen experiences for exhibitions, presentations and brand activations."
   },
   {
     "id": "APX-225",
@@ -2039,7 +2231,7 @@ window.ApexDeskBank = [
       "Can you build an advertising game?",
       "Can you make a branded mini-game?"
     ],
-    "answer": "We can explore branded game concepts designed around your audience and campaign objectives."
+    "answer": "We develop branded game concepts and interactive experiences around your audience and campaign objectives."
   },
   {
     "id": "APX-231",
@@ -2049,7 +2241,7 @@ window.ApexDeskBank = [
       "Can you make a game that runs on a website?",
       "Can you create an HTML5 game?"
     ],
-    "answer": "We can discuss interactive web-based game concepts and their development requirements."
+    "answer": "We develop browser-based game concepts and prototypes, with development scope defined for each project."
   },
   {
     "id": "APX-232",
@@ -2059,7 +2251,7 @@ window.ApexDeskBank = [
       "Can you create a virtual reality game?",
       "Can you make a headset game?"
     ],
-    "answer": "We can explore immersive game concepts and suitable virtual reality platforms."
+    "answer": "We develop VR game concepts, interactive prototypes and immersive experiences."
   },
   {
     "id": "APX-233",
@@ -2069,7 +2261,7 @@ window.ApexDeskBank = [
       "Can you make an Android or iPhone game?",
       "Can you develop a smartphone game?"
     ],
-    "answer": "We can explore mobile game concepts, interaction design and development scope."
+    "answer": "We design mobile game concepts and prototypes, with development scope defined for each project."
   },
   {
     "id": "APX-234",
@@ -2129,7 +2321,7 @@ window.ApexDeskBank = [
       "Can you make videos for social platforms?",
       "Can you create short social clips?"
     ],
-    "answer": "We develop short-form video and multimedia concepts tailored to your brand and social channels."
+    "answer": "We develop short-form video and multimedia content tailored to your brand and social channels."
   },
   {
     "id": "APX-240",
@@ -2159,7 +2351,7 @@ window.ApexDeskBank = [
       "Can you make videos using AI?",
       "Can you generate AI video ads?"
     ],
-    "answer": "We can explore AI-assisted video production to create visual content suited to your brand and objectives."
+    "answer": "We develop AI-assisted video content tailored to your brand and objectives."
   },
   {
     "id": "APX-243",
@@ -2169,7 +2361,7 @@ window.ApexDeskBank = [
       "Can you make AI UGC ads?",
       "Can you create AI influencer-style product videos?"
     ],
-    "answer": "We can explore AI-assisted creator-style videos for campaigns, with appropriate disclosure and authentic product claims."
+    "answer": "We create AI-assisted creator-style video content for brand campaigns, with appropriate disclosure and authentic product claims."
   },
   {
     "id": "APX-244",
@@ -2179,7 +2371,7 @@ window.ApexDeskBank = [
       "Can you make an AI spokesperson?",
       "Can you create talking avatar videos?"
     ],
-    "answer": "We can explore synthetic presenters or authorized digital avatars suited to your brand and message."
+    "answer": "We develop synthetic presenter and authorised digital avatar concepts suited to your brand and message."
   },
   {
     "id": "APX-245",
@@ -2219,7 +2411,7 @@ window.ApexDeskBank = [
       "Can you cut podcasts into social clips?",
       "Can you repurpose interviews into Reels?"
     ],
-    "answer": "We can explore content repurposing workflows to identify and develop relevant short-form clips."
+    "answer": "We develop content repurposing workflows that turn relevant video material into short-form clips."
   },
   {
     "id": "APX-249",
@@ -2249,7 +2441,7 @@ window.ApexDeskBank = [
       "Can you schedule posts automatically?",
       "Can you automate social media publishing?"
     ],
-    "answer": "We can explore scheduling and publishing workflows for supported platforms, with approval controls suited to your team."
+    "answer": "We develop automated scheduling and publishing workflows for supported social platforms, with approval controls suited to your team."
   },
   {
     "id": "APX-252",
@@ -2269,7 +2461,7 @@ window.ApexDeskBank = [
       "Can AI plan our social calendar?",
       "Can you automate content planning?"
     ],
-    "answer": "We can explore workflows that organize content ideas, production tasks and publishing schedules."
+    "answer": "We design automated content calendars that organise ideas, production tasks and publishing schedules."
   },
   {
     "id": "APX-254",
@@ -2309,7 +2501,7 @@ window.ApexDeskBank = [
       "Can AI generate our social reports?",
       "Can you automate social analytics?"
     ],
-    "answer": "We can explore workflows that collect available platform metrics and prepare regular performance summaries."
+    "answer": "We develop reporting workflows that collect available platform metrics and prepare performance summaries."
   },
   {
     "id": "APX-258",
@@ -2339,6 +2531,6 @@ window.ApexDeskBank = [
       "Can you connect our media library to social tools?",
       "Can AI use our approved brand assets?"
     ],
-    "answer": "We can explore integrations that organize approved assets and support content preparation and scheduling."
+    "answer": "We design integrations that organise approved content assets and support preparation and scheduling."
   }
 ];
