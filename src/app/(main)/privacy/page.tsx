@@ -20,11 +20,11 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2 className="legal-heading">Information you provide</h2>
-          <p className="mt-2">When you contact Apex Innovate by email, WhatsApp or another communication channel, we may receive your name, email address, phone number and the information you include in your message. We use this information to respond to enquiries and manage business correspondence. WhatsApp processes messages and related information under its own privacy terms.</p>
+          <p className="mt-2">When you contact Apex Innovate by email, WhatsApp or another communication channel, we may receive your name, email address, phone number and the information you include in your message. We use this information to respond to enquiries and manage business correspondence. The enquiry form prepares an email locally in your browser for you to review and send using your email application. WhatsApp processes messages and related information under its own privacy terms.</p>
         </section>
         <section>
           <h2 className="legal-heading">Apex Desk</h2>
-          <p className="mt-2">Apex Desk matches questions against a public answer library in your browser. Questions are not transmitted to Apex Innovate by the Desk. If you choose to include your questions in a project enquiry, the browser temporarily stores them in the current tab session to prefill the contact form. You can review, edit or remove them before sending your enquiry from your email application.</p>
+          <p className="mt-2">Apex Desk matches questions against a public answer library in your browser. Questions are not transmitted to Apex Innovate by the Desk. If you select Include my questions, your questions are temporarily stored in the current tab session and used to prefill the contact form. The Desk’s answers are not included. You can review, edit or remove them before sending your enquiry from your email application.</p>
         </section>
         <section>
           <h2 className="legal-heading">Website technology</h2>
