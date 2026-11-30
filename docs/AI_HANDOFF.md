@@ -13,3 +13,7 @@ Apex Innovate FZE LLC is a UAE-based artificial intelligence, innovation, softwa
 - Production release: existing authorized GitHub Actions workflow `.github/workflows/deploy-production.yml`, existing RoboMarket team Apex project. Preview project is separate.
 
 Current task status and verification evidence: [acceptance register](apex-acceptance-checklist.md). Historical engineering and evidence records are retained in the Git revision `0745f45d6f6979c79511fb6677d60f983396451a` of these documents. Historical observations describe their respective dates, not current operating conditions.
+
+## Approved corporate content – 30 November 2026
+
+Company first, client opportunities and capabilities next, selected projects as supporting work. Six public pillars: Artificial Intelligence & Automation; Innovation & Strategic Consultancy; Software & Product Development; Creative Technology & Digital Experiences; Digital Commerce; Marketing & Brand Communication. Approach: Discover, Define, Develop, Evolve. Corporate information is linked from the footer to the Terms company section. Keep public copy free of licensing history; the eight current licensed activities are recorded in Terms. Do not infer registered capital from the proposed correction; the official records omit the amount. Formal training is not advertised. Preserve design until the separately planned redesign.
