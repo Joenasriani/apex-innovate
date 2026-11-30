@@ -10,9 +10,9 @@ export const SITE_URL = "https://apexinnovate.ae";
 export const SITE_NAME = "Apex Innovate";
 
 /** Approved homepage title and meta description (do not diverge between meta, Open Graph and Twitter). */
-export const HOME_TITLE = "Apex Innovate | Artificial Intelligence, Innovation & Digital Solutions";
+export const HOME_TITLE = "Apex Innovate | Artificial Intelligence, Innovation & Creative Technology";
 export const HOME_DESCRIPTION =
-  companyPositioning.description;
+  "Apex Innovate is a UAE-based AI, innovation and creative technology company offering AI automation, strategic consultancy, software development, digital commerce and brand communication.";
 
 /** Branded sharing card: 1200x630, composed from the approved hero artwork and the Oxanium wordmark. */
 export const SOCIAL_IMAGE = {
@@ -74,6 +74,10 @@ export const organizationNode = {
     "Innovation research and consultancy",
     "Software development",
     "Digital content",
+    "AI automation",
+    "Creative technology",
+    "Interactive and immersive experiences",
+    "Digital product development",
     "Social media marketing",
     "E-commerce",
     "Marketing management",
