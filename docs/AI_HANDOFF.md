@@ -25,3 +25,14 @@ Corporate search metadata and Organization, Service, OfferCatalog and ContactPoi
 ## Current release continuity
 
 PR #24 merged into `main` on 30 November 2026. Latest verified production remains PR #23 until the authorized workflow publishes the new application. See the acceptance register for exact SHAs and evidence. The merged source uses responsive image delivery with WebP negotiation, retains original artwork, and includes a project enquiry form on `/contact`. The XML sitemap contains only `/`, `/contact`, `/privacy`, `/terms`; the separate `/llms.txt` discovery resource is not an HTML canonical page. Verify production before marking deployment complete.
+
+## Apex Desk – deskoverlay development
+
+Floating, closed-by-default, bottom-right chat overlay on the standalone homepage and shared secondary layout. Same-origin script and CSS; deterministic starter retrieval from approved company capability and venture data; no paid API or chat persistence. Contact links lead to the existing visitor-sent email form. V1.2 full 260-entry draft archive integration and entry validation remain pending. Build, browser, accessibility and retrieval acceptance not yet verified. No production release or merge authorized by this change.
+
+### Apex Desk browser retrieval update
+260 draft Q&A entries integrated into a lazy-loaded public answer bank, with 193 alternative phrasings extracted from the Markdown source. Browser-side matching replaces the removed internal endpoint; no visitor questions are sent to a server. General capability overview and commercial handover have explicit routing. Mobile panel is more compact. Entry-by-entry validation, remaining variant reconciliation, build and rendered acceptance remain open. Preview only; no production merge.
+
+### Apex Desk consolidated preview corrections – 30 November 2026
+
+Current `deskoverlay` source: 260 bank entries, 498 separately indexed question patterns; all 498 retrieve their expected entry in isolated code-level testing. Exact service answers precede commercial fallback; direct email, WhatsApp and location responses and six approved project links added. Local-only retrieval with optional visitor-approved sessionStorage transfer of questions into the editable enquiry form; privacy notice updated. No automatic submission or paid API. Visual settings: logo orange #C88760 for functional fills, dark foreground for contrast, original brown editorial labels retained for legibility, Oxanium wordmark, 20% glass opacity and 4px blur, centered plus/minus, brief animated response indicator. Homepage CTA and contact form CTA aligned; redundant homepage footer email removed, Contact email retained. Full lint, TypeScript, browser/mobile keyboard and enquiry transfer acceptance, bank factual review and production release remain separate evidence tasks. Preview only; do not merge without review.

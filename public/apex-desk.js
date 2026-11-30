@@ -1,0 +1,70 @@
+(()=>{"use strict";if(document.getElementById("apex-desk"))return;
+const css=document.createElement("link");css.rel="stylesheet";css.href="/apex-desk.css";document.head.append(css);
+const root=document.createElement("aside");root.id="apex-desk";root.setAttribute("aria-label","Apex Desk");root.innerHTML='<section class="desk-panel" id="apex-desk-panel" aria-label="Apex Desk conversation" hidden><header class="desk-head"><span class="desk-brand"><span class="desk-mark" aria-hidden="true">&lt;/<span class="desk-ai">ai</span>&gt;</span> Desk</span><button type="button" class="desk-close" aria-label="Minimize Apex Desk">−</button></header><div class="desk-log" role="log" aria-live="polite" aria-relevant="additions text"></div><form class="desk-form"><input aria-label="Ask a question" placeholder="Ask a question..." maxlength="500" autocomplete="off" required><button class="desk-send" type="submit" aria-label="Send question">↑</button></form></section><button type="button" class="desk-toggle" aria-label="Open Apex Desk" aria-expanded="false" aria-controls="apex-desk-panel"></button>';
+document.body.append(root);
+const panel=root.querySelector(".desk-panel"),toggle=root.querySelector(".desk-toggle"),close=root.querySelector(".desk-close"),log=root.querySelector(".desk-log"),form=root.querySelector("form"),input=root.querySelector("input"),send=root.querySelector(".desk-send");
+let lastTopic="",lastAnswer="",busy=false;const visitorQuestions=[];
+// Load the public answer bank only when needed; question text never leaves this page.
+let bankPromise;
+function loadBank(){if(window.ApexDeskBank)return Promise.resolve(window.ApexDeskBank);if(!bankPromise)bankPromise=new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="/apex-desk-bank.js";s.onload=()=>Array.isArray(window.ApexDeskBank)?resolve(window.ApexDeskBank):reject(Error("Bank unavailable"));s.onerror=()=>{bankPromise=undefined;s.remove();reject(Error("Bank unavailable"))};document.head.append(s)});return bankPromise}
+const contact={href:"/contact",label:"Discuss your project"};
+const normalize=s=>s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const stop=new Set("a an the i we you us my our your can could would do does did is are be to for of in on with how what which who please help need want have has it that this me business company companies".split(" "));
+const synonyms={websites:"website",sites:"website",site:"website",webpage:"website",automating:"automation",automate:"automation",automated:"automation",automations:"automation",apps:"application",app:"application",applications:"application",robots:"robot",robotics:"robot",videos:"video",games:"game",gaming:"game",posting:"publish",posts:"publish",publishing:"publish",posted:"publish",prototypes:"prototype",prototyping:"prototype",searches:"search",rankings:"ranking",rank:"ranking",metrics:"analytics",tracking:"tracking",analyse:"analysis",behavioral:"behavior",behavioural:"behavior",behaviour:"behavior",customers:"customer",clients:"client",tasks:"task",workflows:"workflow",documents:"document",invoices:"invoice",emails:"email",designing:"design",development:"develop",developing:"develop",building:"build",creating:"create",creation:"create"};
+const words=s=>[...new Set(normalize(s).split(" ").filter(w=>w&&!stop.has(w)).map(w=>synonyms[w]||w))];
+const over="We help businesses with AI implementation, automation, website and software development, digital experiences, e-commerce and marketing. What would you like to explore?";
+const areas=[
+["AI and automation",/\b(ai|automation|automate|agent|assistant|workflow)\b/,"We develop AI-powered applications, assistants and automation workflows tailored to business needs. Which tasks would you like to improve?"],
+["Websites and SEO",/\b(website|websites|seo|search engine|analytics|tracking)\b/,"We design and develop websites and explore search visibility, analytics and customer tracking. Are you planning a new website or improving an existing one?"],
+["Digital experiences",/\b(vr|ar|game|games|prototype|prototyping|immersive|3d|animation|interactive)\b/,"We develop interactive prototypes, 3D visualizations and immersive experiences. What kind of experience do you have in mind?"],
+["Social media",/\b(social media|ugc|reels|tiktok|instagram|video|videos|content)\b/,"We develop digital content and AI-assisted creative workflows, including video and supported publishing automation. What would you like to improve?"],
+["Digital commerce",/\b(ecommerce|e commerce|marketplace|online store|catalogue)\b/,"We develop e-commerce platforms, marketplaces and product discovery experiences. What are you looking to build?"],
+["Innovation",/\b(innovation|consultancy|strategy|business idea|feasibility)\b/,"We help explore business concepts, emerging technologies and practical development opportunities. Tell us about your objectives."]
+];
+
+
+const invitation="Share your requirements through our contact form, and our team will be in touch.";
+const specificRoutes=[
+[/\b(ugc|user generated content|creator style|influencer style)\b/,"APX-243"],
+[/\b(ai|artificial intelligence)\b.*\b(video|videos|film|films)\b|\b(video|videos|film|films)\b.*\b(ai|artificial intelligence)\b/,"APX-242"],
+[/\b(social media|instagram|tiktok)\b.*\b(posting|publishing|schedule|automation|automate)\b|\b(automate|automation|schedule)\b.*\b(social media|instagram|tiktok)\b/,"APX-251"],
+[/\b(product demo|product demonstration)\b.*\b(video|videos|clip|clips)\b/,"APX-245"],
+[/\b(reels|tiktok)\b.*\b(video|videos|content)\b/,"APX-240"]
+];
+function retrieve(question,bank,previous,last){
+const q=normalize(question);
+const reply=(answer,topic="",link)=>({answer,topic,link});
+const prior=bank.find(e=>e.id===previous);
+const handover=(prefix="")=>reply((prefix?prefix+" ":"")+invitation,previous,contact);
+if(/^(hi|hello|hey|good morning|good afternoon)$/.test(q))return reply("Hello. How can we help you?",previous);
+if(/^(thanks|thank you|great)$/.test(q))return reply("You're welcome.",previous);
+if(/^(no|no thanks|not now|not really)$/.test(q))return reply("Of course. Feel free to ask another question.",previous);
+if(/^(what (can (you|apex) do|do you (do|offer)|are your (services|capabilities)|services (do you offer|can you provide))|how can you help( me| us)?|services|capabilities|who are you|what is apex innovate|tell me about apex( innovate)?)$/.test(q))return reply(over.replace(" What would you like to explore?",""),"overview");
+const exact=bank.find(e=>e.questions.some(t=>normalize(t)===q));
+if(exact)return reply(exact.answer,exact.id,exact.link);
+if(/\b(ai training|training courses|training workshops|ai workshops)\b/.test(q))return reply("Our published capabilities focus on AI implementation, automation and innovation consultancy. For a specific learning or advisory requirement, contact our team.",previous,contact);
+if(/\b(email|e mail|whatsapp|phone number|telephone|located|location|address|where .{0,30}based)\b/.test(q)&&/\b(your|apex|you|company|where)\b/.test(q)&&!/\b(automation|automate|workflow|campaign|marketing|robot|robomarket|ideavent|visual framework)\b/.test(q)){
+if(/\b(whatsapp|phone number|telephone)\b/.test(q))return reply("WhatsApp: UAE +971 58 674 9577; Lebanon +961 76 713 497.",previous,{href:"/contact",label:"View contact channels"});
+if(/\b(email|e mail)\b/.test(q))return reply("Our business enquiries email is connect@apexinnovate.ae.",previous,{href:"mailto:connect@apexinnovate.ae",label:"Send an email"});
+return reply("Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates.",previous,{href:"/contact",label:"View contact information"});}
+const commercial=/\\b(how much|what (is|are) (your|the) (price|prices|pricing|rates)|pricing for|cost of|budget for|request (a |an )?(quote|quotation|proposal|meeting)|schedule a meeting|contact (you|your team|apex)|hire you|get started|how (do|can) (i|we) start|speak to (someone|your team)|work with you|how long|timeline)\\b/.test(q);
+if(commercial)return handover(/\b(how much|cost|pricing|price|budget|quote|quotation|proposal)\b/.test(q)?"Pricing depends on your project requirements.":/\b(timeline|how long)\b/.test(q)?"Timelines depend on the project scope.":"");
+const route=specificRoutes.find(([pattern])=>pattern.test(q));
+if(route){const e=bank.find(e=>e.id===route[1]);if(e)return reply(e.answer,e.id,e.link)}
+const brief=/^(yes|yeah|yep|sure|certainly|absolutely|of course|ok|okay|sounds good|yes please|both|go ahead|please do|interested|tell me more|how does (it|that) work|how would that work|can you explain|can you do that|how|my company|our company|my business|our business|for (my|our) (company|business|brand|product|team))$/.test(q);
+if(brief){if(previous&&previous!=="overview")return handover(prior&&prior.id==="APX-243"?"We can tailor creator-style videos to your brand and audience.":"We can discuss an approach suited to your business.");return reply("Our services cover AI, automation, websites, digital experiences, e-commerce and marketing. Ask about any of these areas.","overview")}
+const qt=words(q);const score=t=>{if(normalize(t)===q)return 100;const a=words(t),n=a.filter(w=>qt.includes(w)).length;if(!n||!qt.length)return 0;if(n===1&&(qt.length>1||a.length>1))return 0;return 20*n/(a.length+qt.length)};
+const ranked=bank.map(e=>({e,score:Math.max(...e.questions.map(score))})).sort((a,b)=>b.score-a.score);
+const first=ranked[0],second=ranked[1];
+if(first&&first.score>=7.5&&(first.score===100||first.score-(second?.score||0)>=0.7)){const e=first.e;return reply(e.answer,e.id,e.link)}
+const area=areas.find(a=>a[1].test(q));if(area)return reply(area[2].split(/(?<=\.) (?=Which|Are|What|Tell)/)[0],area[0]);
+if(previous&&previous!=="overview")return handover("We can explore a solution suited to your objectives.");
+return reply("Apex Innovate offers AI, software, creative technology, commerce and marketing solutions. For a specific requirement, our team can assist.",previous,contact);
+}
+
+function append(message,user=false,link,existing){const el=existing||document.createElement("p");el.removeAttribute("aria-label");el.className="desk-msg"+(user?" desk-user":"");el.textContent=message;if(link){const a=document.createElement("a");a.href=link.href;a.textContent=link.label;el.append(a);if(link.href==="/contact"&&visitorQuestions.length){const share=document.createElement("a");share.href="/contact";share.textContent="Include my questions";share.addEventListener("click",()=>{try{sessionStorage.setItem("apex-desk-enquiry",visitorQuestions.join("\n").slice(0,1800))}catch{}});el.append(share)}}if(!existing)log.append(el);log.scrollTop=log.scrollHeight;return el}
+append("Hello. How can we help you?");
+function setOpen(open){panel.hidden=!open;if(open)loadBank().catch(()=>{});toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Minimize Apex Desk":"Open Apex Desk");if(open){if(matchMedia("(pointer:fine)").matches)input.focus();log.scrollTop=log.scrollHeight}else toggle.focus()}
+toggle.addEventListener("click",()=>setOpen(panel.hidden));close.addEventListener("click",()=>setOpen(false));root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)setOpen(false)});
+form.addEventListener("submit",async e=>{e.preventDefault();const question=input.value.trim();if(!question||busy)return;visitorQuestions.push(question);append(question,true);input.value="";busy=true;send.disabled=true;const typing=append("…");typing.classList.add("desk-typing");typing.setAttribute("aria-label","Preparing an answer");const started=performance.now();const waitForReply=async(length)=>{const delay=Math.min(1600,Math.max(650,500+length*4));await new Promise(resolve=>setTimeout(resolve,Math.max(0,delay-(performance.now()-started))));};try{const result=retrieve(question,await loadBank(),lastTopic,lastAnswer);lastTopic=result.topic||lastTopic;if(result.answer===lastAnswer&&!result.link){result.answer=invitation;result.link=contact;}lastAnswer=result.answer;await waitForReply(result.answer.length);append(result.answer,false,result.link,typing)}catch{await waitForReply(80);append("For assistance, please share your requirements through our contact form.",false,{href:"/contact",label:"Discuss your project"},typing)}finally{busy=false;send.disabled=false;if(!panel.hidden&&matchMedia("(pointer:fine)").matches)input.focus()}});
+})();
