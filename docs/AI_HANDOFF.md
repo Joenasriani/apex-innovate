@@ -25,3 +25,7 @@ Corporate search metadata and Organization, Service, OfferCatalog and ContactPoi
 ## Current release continuity
 
 PR #24 merged into `main` on 30 November 2026. Latest verified production remains PR #23 until the authorized workflow publishes the new application. See the acceptance register for exact SHAs and evidence. The merged source uses responsive image delivery with WebP negotiation, retains original artwork, and includes a project enquiry form on `/contact`. The XML sitemap contains only `/`, `/contact`, `/privacy`, `/terms`; the separate `/llms.txt` discovery resource is not an HTML canonical page. Verify production before marking deployment complete.
+
+## Apex Desk – deskoverlay development
+
+Floating, closed-by-default, bottom-right chat overlay on the standalone homepage and shared secondary layout. Same-origin script and CSS; deterministic starter retrieval from approved company capability and venture data; no paid API or chat persistence. Contact links lead to the existing visitor-sent email form. V1.2 full 260-entry draft archive integration and entry validation remain pending. Build, browser, accessibility and retrieval acceptance not yet verified. No production release or merge authorized by this change.
