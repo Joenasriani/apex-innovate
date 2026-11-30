@@ -108,19 +108,19 @@ export const capabilities = [
 export const approach = [
   [
     "Discover",
-    "Understand the business, its objectives, challenges and opportunities."
+    "Identify business objectives, operational requirements and opportunities to produce a focused project brief."
   ],
   [
     "Define",
-    "Establish the strategic direction, identify appropriate technologies and define the solution."
+    "Define the solution, technical approach, deliverables and agreed project scope."
   ],
   [
     "Develop",
-    "Translate the strategy into functional products, systems, prototypes or experiences."
+    "Design, build and test the agreed product, system, prototype or experience."
   ],
   [
     "Evolve",
-    "Refine solutions through evaluation, feedback and continuous improvement."
+    "Evaluate results, incorporate feedback and agree on improvements and next steps."
   ]
 ] as const;
 
