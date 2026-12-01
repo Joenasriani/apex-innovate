@@ -1,21 +1,22 @@
 /**
- * Apex Innovate — the copper sculpture as a real-time scene.
+ * Apex Innovate — the bronze pyramid as a real-time scene.
  *
- * A modelled interpretation of the approved hero artwork (two leaning copper blades and a steel
- * monolith) lives on a fixed stage behind the page. Scrolling moves the camera between authored
- * keyframes, one per section: the hero, the company introduction, each of the six capabilities,
- * the approach, collaboration, projects and the closing call to action. Hovering a capability
- * relights the sculpture from that capability's angle.
+ * A solid bronze pyramid with a polished capstone (the apex) stands on a fixed stage behind the
+ * page, lit by a warm softbox studio. Scrolling moves the camera between authored keyframes, one
+ * per section: the hero, the company introduction, each of the six capabilities, the approach,
+ * collaboration, projects and the closing call to action. Hovering a capability relights the
+ * pyramid from that capability's angle.
  *
  * Progressive enhancement: the original hero photograph stays in the HTML and remains the
  * experience for reduced motion, missing WebGL, or a failed load. Built to public/apex-sculpture.js.
  */
 import {
-  ACESFilmicToneMapping, BoxGeometry, CanvasTexture, Color, DirectionalLight, ExtrudeGeometry, Fog, Group,
-  Mesh, MeshPhysicalMaterial, PCFShadowMap, ShadowMaterial, PerspectiveCamera, PlaneGeometry,
-  PMREMGenerator, PointLight, RepeatWrapping, Scene, Shape, SpotLight, SRGBColorSpace, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, BackSide, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, Fog, Group,
+  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator,
+  PointLight, RepeatWrapping, Scene, ShaderMaterial, ShadowMaterial, SphereGeometry, SpotLight, SRGBColorSpace,
+  Vector3, WebGLRenderer,
 } from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+
 
 type Key = { az: number; el: number; dist: number; ty: number; shift: number; veil: number; light: number };
 type Anchor = { el: Element; key: Key; y: number };
@@ -74,17 +75,29 @@ function brushedTexture() {
   return t;
 }
 
-function blade(width: number, height: number, apexX: number, material: MeshPhysicalMaterial) {
-  const s = new Shape();
-  s.moveTo(0, 0);
-  s.lineTo(width, 0);
-  s.lineTo(apexX, height);
-  s.closePath();
-  const geo = new ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2 });
-  geo.translate(-apexX, 0, 0);
-  const m = new Mesh(geo, material);
-  m.castShadow = m.receiveShadow = true;
-  return m;
+/** Warm paper studio with softboxes for reflections (after Dioramas' studioEnvironment, MIT). */
+function studio() {
+  const s = new Scene();
+  const dome = new Mesh(new SphereGeometry(20, 48, 24), new ShaderMaterial({
+    side: BackSide, depthWrite: false,
+    uniforms: { top: { value: new Color(0xf4efe7) }, bottom: { value: new Color(0x4a3a2e) } },
+    vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ gl_FragColor = vec4(mix(bottom, top, smoothstep(-0.5, 0.7, vP.y)), 1.); }",
+  }));
+  s.add(dome);
+  const panels: [number[], number[], number, number][] = [
+    [[0, 7, 5], [9, 3], 4, 0xffffff],
+    [[-8, 2.5, 1], [3, 7], 3, 0xfff0dc],
+    [[8, 3, -2], [2.5, 7], 2.2, 0xffe2c4],
+    [[0, 1.5, -9], [10, 1.2], 1.6, 0xffd9b0],
+  ];
+  for (const [pos, size, k, c] of panels) {
+    const m = new Mesh(new PlaneGeometry(size[0], size[1]), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(k), side: DoubleSide }));
+    m.position.set(pos[0], pos[1], pos[2]);
+    m.lookAt(0, 0, 0);
+    s.add(m);
+  }
+  return s;
 }
 
 /* ------------------------------------------------------------------ */
@@ -100,16 +113,16 @@ function buildAnchors(): Anchor[] {
     const el = typeof sel === "string" ? document.querySelector(sel) : sel;
     if (el) list.push({ el, key, y: 0 });
   };
-  add(".hero", K(0.62, 0.12, 14.2, 1.55, 0.23, 0, 0.75));
+  add(".hero", K(0.62, 0.16, 15.5, 1.75, 0.23, 0, 0.75));
   add("#company", K(1.05, 0.2, 12.5, 2.0, 0.24, 0.9, 1.2));
   document.querySelectorAll("#capabilities .capability").forEach((el, i) =>
-    add(el, K(1.55 + i * 0.6, 0.06 + 0.06 * (i % 3), 10.2 - i * 0.35, 1.75, 0.25, 0, 2.2 + i * 0.75)));
-  add("#approach", K(0.18, 0.05, 8.2, 1.7, 0.27, 0.1, 0.2));
+    add(el, K(1.55 + i * 0.6, 0.06 + 0.06 * (i % 3), 13.2 - i * 0.3, 1.8, 0.25, 0, 2.2 + i * 0.75)));
+  add("#approach", K(0.18, 0.05, 11.5, 1.8, 0.27, 0.1, 0.2));
   document.querySelectorAll("#approach .capability").forEach((el, i) =>
-    add(el, K(0.05 - i * 0.22, 0.04 + i * 0.03, 7.6 - i * 0.3, 1.65 + i * 0.06, 0.27, 0.1, 0.4 - i * 0.5)));
+    add(el, K(0.05 - i * 0.22, 0.04 + i * 0.03, 11 - i * 0.4, 1.75 + i * 0.05, 0.27, 0.1, 0.4 - i * 0.5)));
   add("#collaboration", K(-0.6, 0.3, 15, 2.1, 0.2, 0.9, -1.2));
   add("#projects", K(-0.2, 0.36, 24, 2.2, 0.1, 0.95, -0.6));
-  add(".footer", K(0.32, 0.1, 15, 1.7, 0.31, 0, 0.55));
+  add(".footer", K(0.32, 0.1, 18, 1.8, 0.33, 0, 0.55));
   return list;
 }
 
@@ -146,37 +159,36 @@ function start() {
   scene.background = new Color(PAPER);
   scene.fog = new Fog(PAPER, 14, 40);
   const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 1.35;
+  scene.environment = pmrem.fromScene(studio(), 0.04).texture;
+  scene.environmentIntensity = 1.1;
   pmrem.dispose();
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 120);
 
-  /* Sculpture */
+  /* The bronze pyramid: a solid body and a polished capstone that catches the light at the apex. */
   const grain = brushedTexture();
-  const copper = new MeshPhysicalMaterial({
-    color: 0xd99a72, metalness: 1, roughness: 0.3, roughnessMap: grain, bumpMap: grain, bumpScale: 0.25,
-    clearcoat: 0.25, clearcoatRoughness: 0.4, anisotropy: 0.6,
+  const bronze = new MeshPhysicalMaterial({
+    color: 0xb9804a, metalness: 1, roughness: 0.3, roughnessMap: grain, bumpMap: grain, bumpScale: 0.12,
+    clearcoat: 0.35, clearcoatRoughness: 0.35,
   });
-  const copperDeep = copper.clone();
-  copperDeep.color = new Color(0xc98458);
-  const steel = new MeshPhysicalMaterial({
-    color: 0xd2d4d6, metalness: 1, roughness: 0.42, roughnessMap: grain, bumpMap: grain, bumpScale: 0.18,
-  });
+  const capMat = new MeshPhysicalMaterial({ color: 0xe0ad74, metalness: 1, roughness: 0.08, clearcoat: 0.6, clearcoatRoughness: 0.1 });
 
   const sculpture = new Group();
-  const bladeA = blade(3.9, 4.4, 2.75, copper);
-  bladeA.position.set(-0.55, 0, -0.75);
-  bladeA.rotation.set(0, -0.42, -0.04);
-  const bladeB = blade(3.2, 3.85, 0.7, copperDeep);
-  bladeB.position.set(0.7, 0, -0.05);
-  bladeB.rotation.set(0, 0.95, 0.05);
-  const monolith = new Mesh(new BoxGeometry(0.58, 3.1, 0.44), steel);
-  monolith.position.set(0.32, 1.55, 0.82);
-  monolith.rotation.y = 0.28;
-  monolith.castShadow = monolith.receiveShadow = true;
-  sculpture.add(bladeA, bladeB, monolith);
-  sculpture.position.y = 0;
+  const H = 3.6, B = 3.4; // height, base width
+  const CAP = 0.16; // capstone share of height
+  const r = B / Math.SQRT2; // cone radius whose 4 segments give a square base of width B
+  const bodyH = H * (1 - CAP);
+  const body = new Mesh(new CylinderGeometry(r * CAP, r, bodyH, 4, 1), bronze);
+  body.position.y = bodyH / 2;
+  const capH = H * CAP - 0.035; // hairline gap below the capstone
+  const cap = new Mesh(new CylinderGeometry(0, r * CAP * 0.985, capH, 4, 1), capMat);
+  cap.position.y = H - capH / 2;
+  for (const m of [body, cap]) {
+    m.rotation.y = Math.PI / 4;
+    m.castShadow = m.receiveShadow = true;
+    sculpture.add(m);
+  }
+  sculpture.rotation.y = 0.35;
   scene.add(sculpture);
 
   /* Floor: shadow only, so the sculpture stands on the page itself */
@@ -244,6 +256,7 @@ function start() {
   const t0 = performance.now();
   let last = t0;
   let shown = false;
+  let lower = 0, vlow = 0;
   let introStart = 0;
 
   const sample = (y: number) => {
@@ -257,9 +270,12 @@ function start() {
       // Small screens: text spans the full width. The sculpture sits on the right edge, partly
       // cropped, and is veiled behind dense text so copy always wins.
       const near = t < 0.5 ? a.el : b.el;
-      const quiet = near.classList.contains("hero") ? 0.3 : near.classList.contains("footer") ? 0.62 : 0.84;
-      tgt.shift = 0.3;
-      tgt.dist *= 1.12;
+      const hero = near.classList.contains("hero");
+      const quiet = hero ? 0.04 : near.classList.contains("footer") ? 0.62 : 0.84;
+      // Phones: the pyramid sits beneath the hero copy, then moves to the right edge behind text.
+      tgt.shift = hero ? 0.12 : 0.3;
+      tgt.dist *= hero ? 1.45 : 1.12;
+      lower = hero ? 0.3 : 0;
       tgt.veil = Math.max(tgt.veil, quiet);
     }
   };
@@ -289,7 +305,8 @@ function start() {
     camera.lookAt(target);
     // Lateral framing without moving the camera: the sculpture sits in the open side of the layout.
     const w = window.innerWidth, h = window.innerHeight;
-    camera.setViewOffset(w, h, -cur.shift * w, 0, w, h);
+    vlow += ((desktop.matches ? 0 : lower) - vlow) * damp;
+    camera.setViewOffset(w, h, -cur.shift * w, -vlow * h, w, h);
 
     // Key light orbits with the section; hovering a capability swings it to that pillar's angle.
     const la = mix(cur.light, hoverAngle, hover * 0.85);
@@ -303,6 +320,7 @@ function start() {
     rake.position.set(sweep, 2.4 + Math.sin(t * 0.33) * 0.6, 1.9);
     rake.intensity = (intro < 1 ? 28 : 12) + hover * 18;
 
+    sculpture.rotation.y = 0.35 + (now - t0) / 1000 * 0.06;
     veil!.style.opacity = cur.veil.toFixed(3);
     renderer.render(scene, camera);
 
