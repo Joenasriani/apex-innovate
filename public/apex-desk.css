@@ -1,20 +1,71 @@
-#apex-desk{--desk-orange:var(--brand-orange,#c88760);position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:inherit;color:#262421;font-size:14px;line-height:1.45}#apex-desk *{box-sizing:border-box}#apex-desk button{cursor:pointer;font:inherit}#apex-desk button:focus-visible,#apex-desk input:focus-visible,#apex-desk a:focus-visible{outline:2px solid #232622;outline-offset:3px}#apex-desk .desk-toggle{width:44px;height:44px;border:0;border-radius:50%;background:var(--desk-orange);color:#fff;display:grid;place-items:center;font-size:26px;line-height:1;box-shadow:0 3px 12px #0002}#apex-desk .desk-panel{width:min(320px,calc(100vw - 36px));height:min(400px,calc(100dvh - 100px));background:#fff;border:1px solid #dedad5;border-radius:10px;box-shadow:0 8px 30px #0002;display:flex;flex-direction:column;overflow:hidden}#apex-desk [hidden]{display:none!important}#apex-desk .desk-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e8e5e0;font-weight:600}#apex-desk .desk-close{border:0;background:none;color:#555;width:36px;height:36px;font-size:20px}#apex-desk .desk-log{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}#apex-desk .desk-msg{margin:0;max-width:94%;align-self:flex-start;padding:9px 11px;border-radius:7px;background:#f4f2ef;overflow-wrap:anywhere;white-space:pre-wrap}#apex-desk .desk-user{align-self:flex-end;background:var(--desk-orange);color:#232622}#apex-desk .desk-msg a{display:block;color:#232622;text-decoration:underline;margin-top:6px;font-weight:500}#apex-desk .desk-form{display:flex;align-items:center;gap:6px;padding:9px;border-top:1px solid #e8e5e0}#apex-desk input{min-width:0;flex:1;font:inherit;font-size:16px;border:1px solid #d7d3cd;border-radius:5px;background:white;color:#262421;padding:9px}#apex-desk .desk-send{border:0;background:var(--desk-orange);color:#fff;border-radius:5px;width:44px;height:44px;font-size:20px}#apex-desk .desk-send:disabled{opacity:.5;cursor:default}
-@media(max-width:600px){#apex-desk{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));gap:8px}#apex-desk .desk-panel{width:min(310px,calc(100vw - 24px));height:min(355px,calc(100dvh - 88px))}#apex-desk .desk-head{padding:4px 12px}#apex-desk .desk-log{padding:10px;gap:8px}#apex-desk .desk-msg{padding:7px 9px}#apex-desk .desk-form{padding:6px}}
-/* Frosted glass: solid fallback for browsers without backdrop filtering. */
-#apex-desk .desk-panel{border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 28px rgba(48,34,24,.14),inset 0 1px 0 rgba(255,255,255,.8)}
-@supports ((backdrop-filter:blur(4px)) or (-webkit-backdrop-filter:blur(4px))){#apex-desk .desk-panel{background:rgba(255,255,255,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#apex-desk .desk-msg:not(.desk-user){background:rgba(255,255,255,.78)}#apex-desk input{background:rgba(255,255,255,.85)}#apex-desk .desk-head{background:rgba(255,255,255,.45)}}
-@media(prefers-reduced-transparency:reduce){#apex-desk .desk-panel{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Ask Apex — website question widget. Solid paper panel, deep-copper accents (AA contrast), mobile bottom sheet. */
+#apex-desk{--desk-ink:#262421;--desk-muted:#6b665f;--desk-line:#e3ded6;--desk-paper:#fbfaf7;--desk-copper:#9c5a35;--desk-copper-hover:#7f4828;--desk-brand:var(--brand-orange,#c88760);position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;font-family:inherit;color:var(--desk-ink);font-size:14.5px;line-height:1.5}
+#apex-desk *{box-sizing:border-box}#apex-desk [hidden]{display:none!important}
+#apex-desk button{cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+#apex-desk button:focus-visible,#apex-desk a:focus-visible{outline:2px solid var(--desk-ink);outline-offset:3px}
 
-#apex-desk .desk-brand{display:inline-flex;align-items:baseline;gap:6px;font-family:"Oxanium",Arial,sans-serif;font-size:clamp(16px,1.7vw,21px);font-weight:700;line-height:1.05;letter-spacing:-.045em;text-transform:none;white-space:nowrap}#apex-desk .desk-mark{display:inline-flex;align-items:baseline;white-space:nowrap;flex:none;font:inherit;line-height:1;letter-spacing:-.075em}#apex-desk .desk-ai{color:var(--desk-orange);letter-spacing:-.055em}
+/* Launcher */
+#apex-desk .desk-toggle{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--desk-copper);color:#fff;font-weight:600;font-size:15px;letter-spacing:-.01em;box-shadow:0 10px 28px rgba(60,34,18,.22);transition:background-color .2s,transform .35s cubic-bezier(.19,1,.22,1)}
+#apex-desk .desk-toggle:hover{background:var(--desk-copper-hover);transform:translateY(-1px)}
+#apex-desk .desk-toggle svg{width:20px;height:20px;flex:none}
+#apex-desk.is-open .desk-toggle{display:none}
 
-#apex-desk .desk-typing{min-width:40px;letter-spacing:3px;font-weight:700;animation:apex-desk-pulse 1s ease-in-out infinite}@keyframes apex-desk-pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){#apex-desk .desk-typing{animation:none}}
+/* Panel */
+#apex-desk .desk-panel{width:min(372px,calc(100vw - 40px));height:min(580px,calc(100dvh - 120px));background:var(--desk-paper);border:1px solid var(--desk-line);border-radius:18px;box-shadow:0 28px 70px rgba(40,26,16,.2),0 2px 6px rgba(40,26,16,.06);display:flex;flex-direction:column;overflow:hidden;animation:desk-in .45s cubic-bezier(.19,1,.22,1)}
+@keyframes desk-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 
-@media(max-width:760px){#apex-desk .desk-brand{font-size:16px}}@media(max-width:420px){#apex-desk .desk-brand{font-size:15px}}
+#apex-desk .desk-head{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;border-bottom:1px solid var(--desk-line);background:#fff}
+#apex-desk .desk-avatar{flex:none;min-width:40px;height:36px;padding:0 7px;white-space:nowrap;border-radius:10px;background:#262421;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:"Oxanium",Arial,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:-.06em}
+#apex-desk .desk-avatar span{color:var(--desk-brand)}
+#apex-desk .desk-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+#apex-desk .desk-title strong{font-size:16px;font-weight:650;letter-spacing:-.02em}
+#apex-desk .desk-title small{font-size:12.5px;color:var(--desk-muted);margin-top:2px}
+#apex-desk .desk-close{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--desk-muted);display:grid;place-items:center;transition:background-color .2s,color .2s}
+#apex-desk .desk-close:hover{background:#f1ede7;color:var(--desk-ink)}
+#apex-desk .desk-close svg{width:18px;height:18px}
 
-/* Geometry-based launcher icon: independent of font baseline and glyph metrics. */
-#apex-desk .desk-toggle{position:relative;padding:0;display:block;font-size:0;line-height:0;flex:none}#apex-desk .desk-toggle::before,#apex-desk .desk-toggle::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:2px;background:currentColor;border-radius:1px;transform:translate(-50%,-50%);pointer-events:none}#apex-desk .desk-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}#apex-desk .desk-toggle[aria-expanded="true"]::after{display:none}
+/* Conversation */
+#apex-desk .desk-log{flex:1;min-height:0;overflow:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#apex-desk .desk-msg{margin:0;max-width:86%;align-self:flex-start;padding:10px 13px;border-radius:16px 16px 16px 5px;background:#fff;border:1px solid var(--desk-line);overflow-wrap:anywhere;white-space:pre-wrap}
+#apex-desk .desk-user{align-self:flex-end;background:var(--desk-copper);border-color:var(--desk-copper);color:#fff;border-radius:16px 16px 5px 16px}
+#apex-desk .desk-msg a{display:block;width:fit-content;margin-top:8px;color:var(--desk-copper);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+#apex-desk .desk-msg a:hover{color:var(--desk-copper-hover)}
+#apex-desk .desk-typing{min-width:54px;color:var(--desk-muted);letter-spacing:4px;font-weight:700;animation:desk-pulse 1s ease-in-out infinite}
+@keyframes desk-pulse{50%{opacity:.4}}
 
-#apex-desk .desk-close{min-width:44px;min-height:44px}#apex-desk .desk-msg a{text-decoration-color:var(--desk-orange);text-decoration-thickness:2px}
+/* Suggested questions */
+#apex-desk .desk-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
+#apex-desk .desk-chip{border:1px solid #d9cfc3;background:#fff;color:var(--desk-ink);border-radius:999px;padding:8px 13px;font-size:13.5px;line-height:1.2;text-align:left;transition:border-color .2s,background-color .2s,color .2s}
+#apex-desk .desk-chip:hover{border-color:var(--desk-copper);color:var(--desk-copper);background:#fdf8f4}
 
-/* Compact mobile launcher, with a 44px touch target. */
-@media(max-width:600px){#apex-desk .desk-toggle{width:44px;height:44px;border:4px solid transparent;background-clip:padding-box;box-shadow:none}#apex-desk .desk-toggle::before,#apex-desk .desk-toggle::after{width:12px}#apex-desk .desk-toggle{outline-offset:2px}}
+/* Composer */
+#apex-desk .desk-form{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;background:var(--desk-paper)}
+#apex-desk input{min-width:0;flex:1;height:46px;font:inherit;font-size:16px;border:1px solid #d9d4cc;border-radius:14px;background:#fff;color:var(--desk-ink);padding:0 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+#apex-desk input::placeholder{color:#8f8a83}
+#apex-desk input:focus{border-color:var(--desk-copper);box-shadow:0 0 0 3px rgba(156,90,53,.16)}
+#apex-desk .desk-send{flex:none;width:46px;height:46px;border:0;border-radius:14px;background:var(--desk-copper);color:#fff;display:grid;place-items:center;transition:background-color .2s}
+#apex-desk .desk-send:hover{background:var(--desk-copper-hover)}
+#apex-desk .desk-send svg{width:20px;height:20px}
+#apex-desk .desk-send:disabled{opacity:.45;cursor:default}
+#apex-desk .desk-foot{padding:0 16px 12px;font-size:12.5px;color:var(--desk-muted);background:var(--desk-paper)}
+#apex-desk .desk-foot a{color:var(--desk-ink);font-weight:600;text-decoration:underline;text-decoration-color:#cbbfb2;text-underline-offset:3px}
+#apex-desk .desk-foot a:hover{color:var(--desk-copper)}
+
+#apex-desk .desk-scrim{display:none}
+
+/* Phones: full-width bottom sheet over a light scrim; compact round launcher. */
+@media(max-width:600px){
+#apex-desk{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+#apex-desk .desk-toggle{width:56px;height:56px;padding:0;justify-content:center}
+#apex-desk .desk-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#apex-desk .desk-toggle svg{width:24px;height:24px}
+#apex-desk .desk-scrim{display:block;position:fixed;inset:0;background:rgba(28,22,17,.32);animation:desk-fade .3s ease-out}
+#apex-desk .desk-panel{position:fixed;left:0;right:0;bottom:0;width:100%;height:min(78dvh,620px);border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);animation:desk-up .45s cubic-bezier(.19,1,.22,1)}
+#apex-desk .desk-head{padding:12px 8px 12px 16px}
+#apex-desk .desk-head::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#ddd6cc}
+#apex-desk .desk-head{position:relative}
+#apex-desk .desk-msg{max-width:88%}
+}
+@keyframes desk-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes desk-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#apex-desk .desk-panel,#apex-desk .desk-scrim,#apex-desk .desk-typing{animation:none}#apex-desk .desk-toggle{transition:none}}
