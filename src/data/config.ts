@@ -145,10 +145,10 @@ export const corporateDetails = {
  */
 export const trainingExperience = {
   heading: "Experience across government and industry",
-  label: "SINCE 2016",
+  label: "FOUNDING TEAM",
   /** Names shown before "Show all"; the full list stays in the HTML for search and procurement readers. */
   visible: 6,
-  lead: "Since 2016, our founding team has trained teams at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners.",
+  lead: "Our founding team has trained staff at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners.",
   groups: [
     {
       title: "Government teams we've trained",

@@ -2,7 +2,7 @@
 
 ## Candidate under review – `training-lead` branch (2 December 2026, not released)
 
-- Training section intro reworded to lead with who was trained, and the "more than 100" figure removed at the owner's request: "Since 2016, our founding team has trained teams at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners."
+- Training section: intro reworded to lead with who was trained; the "more than 100" figure and all "since 2016" dating removed at the owner's request (the company was registered in 2025, so a standalone year could read as company age). Right-hand label "SINCE 2016" replaced with "FOUNDING TEAM". Intro: "Our founding team has trained staff at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners."
 
 ## Current approved application and release – 2 December 2026 (training-experience)
 
