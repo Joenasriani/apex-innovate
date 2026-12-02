@@ -3,7 +3,7 @@ import Link from "next/link";
 const navigation = [
   { label: "Company", href: "/#company" },
   { label: "Services", href: "/#capabilities" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Ventures", href: "/#projects" },
   { label: "Contact", href: "/contact" },
 ];
 

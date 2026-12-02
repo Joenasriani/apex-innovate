@@ -1,5 +1,9 @@
 # Apex Innovate – Current release and acceptance register
 
+## Candidate – our-ventures (2 December 2026)
+
+- Owner request: the homepage projects section is renamed "Our ventures" (was "Selected projects"), since the platforms are Apex's own ventures, not client work. Intro now "Digital platforms and products we develop and run ourselves." Nav label "Projects" becomes "Ventures" on the homepage and React pages (anchor `#projects` unchanged); structured-data list name, llms.txt heading and the Ask Apex chip label updated to match. Terms wording unchanged.
+
 ## Current approved application and release – 2 December 2026 (training-lead)
 
 - Application commit `f07f349b02387e20eb6da859ecc7c32d9c6d70d8`; production deployment `dpl_FkpNdovJF3xjfo24hHJ3hGKxbrgy`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API at the owner's instruction to fix on main directly (no preview review). Verified on the production domain: label "FOUNDING TEAM", new intro text, no "2016" or "100" in the training section.

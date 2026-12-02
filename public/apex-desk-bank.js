@@ -1778,7 +1778,7 @@ window.ApexDeskBank = [
     "answer": "Discover selected ongoing projects: RoboMarket, IdeaVent and Visual Framework.",
     "link": {
       "href": "/#projects",
-      "label": "View selected projects"
+      "label": "View our ventures"
     }
   },
   {

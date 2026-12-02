@@ -126,7 +126,7 @@ export function venturesNode(order: VentureId[]) {
   return {
     "@type": "ItemList",
     "@id": `${SITE_URL}/#projects`,
-    name: "Selected projects",
+    name: "Our ventures",
     itemListElement: order.map((id, index) => ({
       "@type": "ListItem",
       position: index + 1,

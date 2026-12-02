@@ -18,8 +18,8 @@ export function GET() {
     ...capabilities.flatMap(([name, description, services]) => [
       "### " + name, description, ...services.map(service => "- " + service), ""
     ]),
-    "## Selected projects",
-    "A selection of digital platforms and products developed through our multidisciplinary expertise.",
+    "## Our ventures",
+    "Digital platforms and products we develop and run ourselves.",
     ...Object.values(ventures).map(project => "- [" + project.name + "](" + project.url + "): " + project.detail),
     "",
     "## Official pages",
