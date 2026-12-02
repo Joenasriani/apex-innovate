@@ -2,11 +2,12 @@
 
 ## Candidate under review – `training-experience` branch (2 December 2026, not released)
 
-- New homepage section "Training & workshops" (id `training`, between collaboration and selected projects) listing all 31 government and company training engagements from the owner's verified training record (15 government/public sector, 16 companies, media and education), each with the team trained. Data in `trainingExperience` in `src/data/config.ts`.
+- New homepage section (id `training`, between collaboration and selected projects) listing all 31 government and company training engagements from the owner's verified training record (15 government/public sector, 16 companies, media and education), each with the team trained. Data in `trainingExperience` in `src/data/config.ts`.
 - Framed as founding-team experience since 2016 ("directly and through academic partners"), not as company client history; the company was registered on 3 December 2025. Names as plain text, no logos. Duplicate entries for the same Abu Dhabi Culture / National Theatre engagement merged into one; SAE Dubai and Abu Dhabi merged.
 - Media production brands and videos were considered and not included (owner: list only training engagements). Workshops are shown as past experience, not offered as a new service.
 - Removed links to the founder's personal website from Terms and the Ask Apex founder answer at the owner's request; the founder's name remains in Terms.
-- Verified locally: type-check, lint, build; 31 entries render on desktop and mobile; Terms no longer contains the personal-site link.
+- Owner review changes: no divider under the last name in each column; heading "Experience across government and industry" with column headings "Government teams we've trained" and "Companies & institutions we've trained" (makes clear the team delivered the training); the six strongest names lead each column and the rest sit behind a "Show all 31" toggle (all 31 remain in the HTML).
+- Verified locally: type-check, lint, build; 12 names visible collapsed, 31 expanded, toggle text and aria-expanded update, no console errors, desktop and mobile; Terms no longer contains the personal-site link.
 
 ## Current approved application and release – 2 December 2026 (commercial-wording)
 
