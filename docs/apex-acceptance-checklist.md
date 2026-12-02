@@ -1,5 +1,18 @@
 # Apex Innovate – Current release and acceptance register
 
+## Candidate under review – `b2b-services` branch (2 December 2026, not released)
+
+Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`. Preview only. No service, approach or company copy removed; all visible facts come from `src/data/config.ts`.
+
+- Wording: "Capabilities" → "Services" in the main nav (homepage and shared header), section heading "Our services", hero link "Explore our services", enquiry form placeholder "Select a service", `llms.txt` heading and the OfferCatalog name. Anchor `#capabilities` and data/variable names unchanged so existing links keep working.
+- Hero: primary "Discuss your project" button (to /contact) under the subtitle beside the services link.
+- Services: tender-style rows — number, title and summary on the left; the complete service list on the right in two columns (one on phones). Every existing bullet retained.
+- Approach: numbered 01–04 timeline (two columns on tablets, one on phones).
+- A "Company facts" block and downloadable capability statement were previewed and removed at the owner's request (too corporate).
+- Readability: nav 13.5px, eyebrows 11px, service lists 15px in darker grey; body greys darkened slightly.
+- Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
+- Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
+
 ## Current approved application and release – 2 December 2026
 
 - Application commit: `6d9282e71e3bcb343c9f34eb2d0d35c17f240bb5` on `main` (merges `3dapex` at `55480f9` and `desk-refresh` at `ee012a7`).
