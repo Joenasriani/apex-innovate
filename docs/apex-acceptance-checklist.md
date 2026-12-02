@@ -1,6 +1,9 @@
 # Apex Innovate – Current release and acceptance register
 
-## Candidate under review – `training-experience` branch (2 December 2026, not released)
+## Current approved application and release – 2 December 2026 (training-experience)
+
+- Application commit `2dbd42d09e19bdc207456caa6542a5a153fa4de4` (merge of `training-experience`); production deployment `dpl_CWoJqpsvdqZr6dTRXmxXPGWZsrfJ`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval of the preview. Verified on the production domain: new section heading, both column headings, 31 entries (19 marked `is-extra`) and the "Show all 31" toggle are in the homepage HTML; the site CSP permits the inline toggle handler.
+
 
 - New homepage section (id `training`, between collaboration and selected projects) listing all 31 government and company training engagements from the owner's verified training record (15 government/public sector, 16 companies, media and education), each with the team trained. Data in `trainingExperience` in `src/data/config.ts`.
 - Framed as founding-team experience since 2016 ("directly and through academic partners"), not as company client history; the company was registered on 3 December 2025. Names as plain text, no logos. Duplicate entries for the same Abu Dhabi Culture / National Theatre engagement merged into one; SAE Dubai and Abu Dhabi merged.
@@ -9,7 +12,7 @@
 - Owner review changes: no divider under the last name in each column; heading "Experience across government and industry" with column headings "Government teams we've trained" and "Companies & institutions we've trained" (makes clear the team delivered the training); the six strongest names lead each column and the rest sit behind a "Show all 31" toggle (all 31 remain in the HTML).
 - Verified locally: type-check, lint, build; 12 names visible collapsed, 31 expanded, toggle text and aria-expanded update, no console errors, desktop and mobile; Terms no longer contains the personal-site link.
 
-## Current approved application and release – 2 December 2026 (commercial-wording)
+## Previous approved application and release – 2 December 2026 (commercial-wording)
 
 - Application commit `2bdaa90705be790a99f77b08885f7fda4e96d8e7`; production deployment `dpl_C4tvUQLytRJP7gHtC6mGajsWRRQt`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval. Verified on the production deployment: homepage HTML contains the new hero subtitle, About paragraph, collaboration heading and modes line, and closing note.
 
