@@ -1,10 +1,13 @@
 # Apex Innovate – Current release and acceptance register
 
-## Candidate under review – `training-lead` branch (2 December 2026, not released)
+## Current approved application and release – 2 December 2026 (training-lead)
+
+- Application commit `f07f349b02387e20eb6da859ecc7c32d9c6d70d8`; production deployment `dpl_FkpNdovJF3xjfo24hHJ3hGKxbrgy`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API at the owner's instruction to fix on main directly (no preview review). Verified on the production domain: label "FOUNDING TEAM", new intro text, no "2016" or "100" in the training section.
+
 
 - Training section: intro reworded to lead with who was trained; the "more than 100" figure and all "since 2016" dating removed at the owner's request (the company was registered in 2025, so a standalone year could read as company age). Right-hand label "SINCE 2016" replaced with "FOUNDING TEAM". Intro: "Our founding team has trained staff at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners."
 
-## Current approved application and release – 2 December 2026 (training-experience)
+## Previous approved application and release – 2 December 2026 (training-experience)
 
 - Application commit `2dbd42d09e19bdc207456caa6542a5a153fa4de4` (merge of `training-experience`); production deployment `dpl_CWoJqpsvdqZr6dTRXmxXPGWZsrfJ`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval of the preview. Verified on the production domain: new section heading, both column headings, 31 entries (19 marked `is-extra`) and the "Show all 31" toggle are in the homepage HTML; the site CSP permits the inline toggle handler.
 
