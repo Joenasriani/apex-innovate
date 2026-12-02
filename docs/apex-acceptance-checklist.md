@@ -1,5 +1,16 @@
 # Apex Innovate – Current release and acceptance register
 
+## Candidate under review – `commercial-wording` branch (2 December 2026, not released)
+
+Owner-approved wording from an external audit, adjusted: states commercial availability (commissions, consultancy, partner delivery) without a procurement-style block. Copy moved into `companyPositioning` in `src/data/config.ts`.
+
+- Hero subtitle: "AI, software, consultancy and creative technology for businesses and organisations." (was "Intelligent solutions, digital products and creative experiences for businesses.").
+- About: second paragraph now "We provide consultancy, development and creative production services, transforming business requirements into intelligent systems, digital products and engaging experiences."
+- Collaboration heading "Your partner in project delivery."; client list unchanged (no government or unverified client types added); new line "We take on independent project commissions and join agencies and technology partners as a specialist on their projects, across strategy, design, development and implementation."
+- Closing section: headline "What's next for your business?" kept; note now "Connect with us for project commissions, consultancy, proposals and partnerships."
+- Unchanged: design, services, projects, Ask Apex, contact flow, metadata description.
+- Verified locally: type-check, lint and build pass; rendered copy checked on desktop.
+
 ## Current approved application and release – 2 December 2026 (fix-ask-apex-overlap)
 
 - Application commit `15d98787d555857d17e5dee02549c6b7b9376046`; production deployment `dpl_AJPy72zFDyrAGReFkEUseUzb7h84`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API with the owner's authorisation after owner acceptance on the preview.
