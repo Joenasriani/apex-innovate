@@ -1,6 +1,6 @@
 # Apex Innovate – Current release and acceptance register
 
-## Candidate under review – `b2b-services` branch (2 December 2026, not released)
+## Released – `b2b-services` (merged 2 December 2026)
 
 Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`. Preview only. No service, approach or company copy removed; all visible facts come from `src/data/config.ts`.
 
@@ -13,7 +13,15 @@ Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`
 - Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
 - Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
 
-## Current approved application and release – 2 December 2026
+## Current approved application and release – 2 December 2026 (Services)
+
+- Application commit: `1862722994fdf56da822d6d4ec6289e3c3a2e584` on `main` (merges `b2b-services` at `4ccbbfd`).
+- Production deployment: `dpl_EnyLPv33z5bbJD6532stnY6Ed4Y5`, state READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`, `apex-innovate.vercel.app`; created through the Vercel API with the owner's authorisation.
+- Verified on the production deployment: `/llms.txt` lists "## Services" and "[Company and services]".
+- Contents: see `b2b-services` below. Everything in the previous release remains.
+- Open: contact page "Send enquiry" button contrast (#C88760 with white text); real-device motion check.
+
+## Previous approved application and release – 2 December 2026 (motion layer + Ask Apex)
 
 - Application commit: `6d9282e71e3bcb343c9f34eb2d0d35c17f240bb5` on `main` (merges `3dapex` at `55480f9` and `desk-refresh` at `ee012a7`).
 - Production deployment: `dpl_J1HopfAd9NCJAE1nm6gba6BFS6nt`, state READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`, `apex-innovate.vercel.app`. Created through the Vercel API with the owner's explicit authorisation (2 Dec 2026) instead of the "Deploy production" workflow; same project, production target and environment.
