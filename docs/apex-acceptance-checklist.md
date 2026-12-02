@@ -13,6 +13,18 @@
 - Selected project destinations in current source: https://robomarket.ae, https://ideavent.ai, https://visual-framework-system.vercel.app. Earlier IdeaVent contract specifies ideavent.ae; external destination reconciliation remains open. Do not silently change.
 - Latest production READY and Actions success verified. Owner screenshot confirmed live desktop Contact before spacing-only update; independent rendered post-update desktop/mobile acceptance, external links, mailbox delivery, search indexing/recrawl, legal sufficiency and accessibility contrast remain separate checks. No claim of full browser acceptance. Analytics and full Arabic localisation deferred.
 
+## Candidate under review – `desk-refresh` branch (2 December 2026, not released)
+
+Owner-requested redesign of the website question window, branched from main at `55480f9`. Preview only. Answer retrieval, the local public answer library, the "Include my questions" contact prefill and the visitor-sent enquiry flow are unchanged; no question text leaves the page.
+
+- Visible name changed from "Apex Desk"/"</ai> Desk" to "Ask Apex" with the subtitle "Quick answers about our services" (element id `apex-desk` and file names unchanged). Privacy Notice section renamed to match, with the same facts.
+- Solid paper panel replaces the translucent frosted panel (page text no longer shows through); single × close in the header, launcher hidden while open, Escape and scrim tap close.
+- Phones (≤600px): full-width bottom sheet over a light scrim; round 56px launcher. Desktop: "Ask Apex" pill launcher.
+- Four suggested questions (overview, AI training, getting started, WhatsApp) answered by the same local library as typed questions; removed after the first question.
+- Visitor bubbles, send button and launcher use #9C5A35 (white 5.35:1, AA); reply bubbles white with hairline border; thin input border with copper focus ring.
+- Footer line "Prefer a person? WhatsApp · Email" (UAE WhatsApp and connect@apexinnovate.ae, as already published on the contact page).
+- Verified locally: production build passes; desktop and mobile screenshots of closed, open, chip answer, typed answer and contact-handover states; no console errors. Owner visual acceptance and production release remain open.
+
 ## Candidate under review – `3dapex` branch (30 November 2026, not released)
 
 Owner-requested motion and craft candidate, branched from main at `d173860`. Preview only; merge or deletion is the owner's decision. Not a production release and makes no claim about live state.

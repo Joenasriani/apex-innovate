@@ -23,8 +23,8 @@ export default function PrivacyPage() {
           <p className="mt-2">When you contact Apex Innovate by email, WhatsApp or another communication channel, we may receive your name, email address, phone number and the information you include in your message. We use this information to respond to enquiries and manage business correspondence. The enquiry form prepares an email in your browser for you to review and send using your email application. WhatsApp processes messages and related information under its own privacy terms.</p>
         </section>
         <section>
-          <h2 className="legal-heading">Apex Desk</h2>
-          <p className="mt-2">Apex Desk matches questions against a public answer library in your browser. Questions are not transmitted to Apex Innovate by the Desk. If you select Include my questions, your questions are temporarily stored in the current tab session and used to prefill the contact form. The Desk’s answers are not included. You can review, edit or remove them before sending your enquiry from your email application.</p>
+          <h2 className="legal-heading">Ask Apex</h2>
+          <p className="mt-2">Ask Apex, the question window on our website, matches questions against a public answer library in your browser. Questions are not transmitted to Apex Innovate by Ask Apex. If you select Include my questions, your questions are temporarily stored in the current tab session and used to prefill the contact form. Its answers are not included. You can review, edit or remove them before sending your enquiry from your email application.</p>
         </section>
         <section>
           <h2 className="legal-heading">Website technology</h2>
