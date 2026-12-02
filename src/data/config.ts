@@ -137,3 +137,59 @@ export const corporateDetails = {
   decree: "Amiri Decree No. 15 of 2023",
   address: "CWS-1V-223377, 26th Floor, Amber Gem Tower, Ajman, United Arab Emirates",
 } as const;
+
+/**
+ * Training delivered by the founding team (May 2016 onward, before and since the company's registration).
+ * Source: owner's verified training record. Present as team experience, never as company client history.
+ * Owner asked for all government and company training engagements to be listed (2 December 2026).
+ */
+export const trainingExperience = {
+  heading: "Experience across government and industry",
+  label: "SINCE 2016",
+  /** Names shown before "Show all"; the full list stays in the HTML for search and procurement readers. */
+  visible: 6,
+  lead: "Our founding team has delivered more than 100 training sessions, workshops, courses and lectures since 2016, in visual communication, multimedia production, digital media and creative technology, for government entities, companies and universities across the UAE and the region, directly and through academic partners.",
+  groups: [
+    {
+      title: "Government teams we've trained",
+      items: [
+        ["Government of Dubai Media Office", "Editors, photographers and media teams"],
+        ["Dubai Police", "Media Department"],
+        ["Abu Dhabi Police", "Media Department"],
+        ["Ministry of Interior", "Social Media Department"],
+        ["Executive Office of H.H. Sheikha Jawaher bint Mohammed bin Sultan Al Qasimi", "Event producers, designers and animators"],
+        ["Ministry of Culture and Knowledge Development · Abu Dhabi Culture", "National Theatre of Abu Dhabi team"],
+        ["UAE Armed Forces", "Abu Dhabi Media Department"],
+        ["Abu Dhabi City Municipality", "Media Production"],
+        ["Sharjah Department of Housing", "Executive Media Office"],
+        ["Supreme Council for Family Affairs, Sharjah", "Media Executive Office"],
+        ["Holy Quran Academy in Sharjah", "Editors and media production teams"],
+        ["Dubai Tourism", "Social Media Department"],
+        ["DEWA", "Training"],
+        ["Ministry of Foreign Affairs, Egypt", "Social media executives"],
+        ["Egyptian Ministry of Culture", "Media Department"]
+      ]
+    },
+    {
+      title: "Companies & institutions we've trained",
+      items: [
+        ["Cartier Middle East", "Social media executives"],
+        ["Emaar Properties", "Media Department"],
+        ["Meraas", "Media Department"],
+        ["ITP Media Group", "Executive editors"],
+        ["GEMS Education", "Educators and students"],
+        ["American University in Dubai", "Media workshop"],
+        ["Emaar Hospitality Group", "Graphic design and production team"],
+        ["The Address Hotels + Resorts", "Photography and video editing"],
+        ["Vida Hotels and Resorts", "Photography and video editing"],
+        ["Rove Hotels", "Social Media Department"],
+        ["A.W. Rostamani", "Media Production"],
+        ["Vision Valley", "Marketing Department"],
+        ["The Millennium School", "Training"],
+        ["Reyada Learning & Development", "Media and marketing departments"],
+        ["New Media Academy", "Adobe and social media video courses"],
+        ["SAE Institute Dubai & Abu Dhabi / SAE University College", "Courses, diplomas and corporate training"]
+      ]
+    }
+  ]
+} as const;
