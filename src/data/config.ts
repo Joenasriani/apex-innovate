@@ -148,7 +148,7 @@ export const trainingExperience = {
   label: "SINCE 2016",
   /** Names shown before "Show all"; the full list stays in the HTML for search and procurement readers. */
   visible: 6,
-  lead: "Our founding team has delivered more than 100 training sessions, workshops, courses and lectures since 2016, in visual communication, multimedia production, digital media and creative technology, for government entities, companies and universities across the UAE and the region, directly and through academic partners.",
+  lead: "Since 2016, our founding team has trained teams at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners.",
   groups: [
     {
       title: "Government teams we've trained",

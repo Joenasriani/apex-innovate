@@ -1,5 +1,9 @@
 # Apex Innovate – Current release and acceptance register
 
+## Candidate under review – `training-lead` branch (2 December 2026, not released)
+
+- Training section intro reworded to lead with who was trained, and the "more than 100" figure removed at the owner's request: "Since 2016, our founding team has trained teams at government entities, companies and universities across the UAE and the region in visual communication, multimedia production, digital media and creative technology, directly and through academic partners."
+
 ## Current approved application and release – 2 December 2026 (training-experience)
 
 - Application commit `2dbd42d09e19bdc207456caa6542a5a153fa4de4` (merge of `training-experience`); production deployment `dpl_CWoJqpsvdqZr6dTRXmxXPGWZsrfJ`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval of the preview. Verified on the production domain: new section heading, both column headings, 31 entries (19 marked `is-extra`) and the "Show all 31" toggle are in the homepage HTML; the site CSP permits the inline toggle handler.
