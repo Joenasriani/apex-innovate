@@ -13,13 +13,15 @@ Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`
 - Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
 - Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
 
-## Candidate under review – `fix-ask-apex-overlap` branch (2 December 2026, not released)
+## Current approved application and release – 2 December 2026 (fix-ask-apex-overlap)
+
+- Application commit `15d98787d555857d17e5dee02549c6b7b9376046`; production deployment `dpl_AJPy72zFDyrAGReFkEUseUzb7h84`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API with the owner's authorisation after owner acceptance on the preview.
 
 - Footers (homepage and shared React footer) get 96px bottom padding (84px on phones) so the last line is never under the Ask Apex launcher.
 - Phones: launcher 48px (from 56px); it tucks away while the visitor scrolls down and returns after a 0.7s pause, on scroll up, within 120px of the page end, on focus, and while the panel is open. Reduced-motion users keep it fixed in place.
 - Verified locally: tuck while scrolling down, return after pause and on scroll up, visible at page end, opens normally; desktop and phone footers clear of the launcher on homepage and contact page.
 
-## Current approved application and release – 2 December 2026 (fix-footer-cta)
+## Previous approved application and release – 2 December 2026 (fix-footer-cta)
 
 - Application commit `4d2591d59c4463cd0b2a97425d38fd766a75e3fe`; production deployment `dpl_mABaCAyirYew4TcpLcpnzxN7BMik`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API with the owner's authorisation.
 
