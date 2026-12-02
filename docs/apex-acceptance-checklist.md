@@ -1,18 +1,5 @@
 # Apex Innovate – Current release and acceptance register
 
-## Released – `b2b-services` (merged 2 December 2026)
-
-Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`. Preview only. No service, approach or company copy removed; all visible facts come from `src/data/config.ts`.
-
-- Wording: "Capabilities" → "Services" in the main nav (homepage and shared header), section heading "Our services", hero link "Explore our services", enquiry form placeholder "Select a service", `llms.txt` heading and the OfferCatalog name. Anchor `#capabilities` and data/variable names unchanged so existing links keep working.
-- Hero: primary "Discuss your project" button (to /contact) under the subtitle beside the services link.
-- Services: tender-style rows — number, title and summary on the left; the complete service list on the right in two columns (one on phones). Every existing bullet retained.
-- Approach: numbered 01–04 timeline (two columns on tablets, one on phones).
-- A "Company facts" block and downloadable capability statement were previewed and removed at the owner's request (too corporate).
-- Readability: nav 13.5px, eyebrows 11px, service lists 15px in darker grey; body greys darkened slightly.
-- Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
-- Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
-
 ## Current approved application and release – 2 December 2026 (fix-ask-apex-overlap)
 
 - Application commit `15d98787d555857d17e5dee02549c6b7b9376046`; production deployment `dpl_AJPy72zFDyrAGReFkEUseUzb7h84`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API with the owner's authorisation after owner acceptance on the preview.
@@ -59,6 +46,19 @@ Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`
 - Selected project destinations in current source: https://robomarket.ae, https://ideavent.ai, https://visual-framework-system.vercel.app. Earlier IdeaVent contract specifies ideavent.ae; external destination reconciliation remains open. Do not silently change.
 - Latest production READY and Actions success verified. Owner screenshot confirmed live desktop Contact before spacing-only update; independent rendered post-update desktop/mobile acceptance, external links, mailbox delivery, search indexing/recrawl, legal sufficiency and accessibility contrast remain separate checks. No claim of full browser acceptance. Analytics and full Arabic localisation deferred.
 
+## Released – `b2b-services` (merged 2 December 2026)
+
+Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`. Preview only. No service, approach or company copy removed; all visible facts come from `src/data/config.ts`.
+
+- Wording: "Capabilities" → "Services" in the main nav (homepage and shared header), section heading "Our services", hero link "Explore our services", enquiry form placeholder "Select a service", `llms.txt` heading and the OfferCatalog name. Anchor `#capabilities` and data/variable names unchanged so existing links keep working.
+- Hero: primary "Discuss your project" button (to /contact) under the subtitle beside the services link.
+- Services: tender-style rows — number, title and summary on the left; the complete service list on the right in two columns (one on phones). Every existing bullet retained.
+- Approach: numbered 01–04 timeline (two columns on tablets, one on phones).
+- A "Company facts" block and downloadable capability statement were previewed and removed at the owner's request (too corporate).
+- Readability: nav 13.5px, eyebrows 11px, service lists 15px in darker grey; body greys darkened slightly.
+- Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
+- Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
+
 ## Released – `desk-refresh` (merged 2 December 2026)
 
 Owner-requested redesign of the website question window, branched from main at `55480f9`. Preview only. Answer retrieval, the local public answer library, the "Include my questions" contact prefill and the visitor-sent enquiry flow are unchanged; no question text leaves the page.
@@ -89,4 +89,4 @@ Historical acceptance evidence, including PRs #18–25, prior Search Console ins
 
 ## Release procedure
 
-Use `.github/workflows/deploy-production.yml` on main for application releases; verify successful Actions run, exact SHA and READY production deployment. Documentation-only changes need not trigger an application release.
+Branch from `main`; build-test the branch; publish a Vercel preview for owner review; merge the reviewed branch into `main`; deploy `main` to production through `.github/workflows/deploy-production.yml` or, with the owner's authorization, a Vercel API production deployment of the exact `main` SHA; verify READY state, exact SHA and assigned production domains; record the release here and update the AGENTS.md baseline. Documentation-only changes need not trigger an application release. If a build fails in `next/font` while fetching Google Fonts, rebuild the same commit once.
