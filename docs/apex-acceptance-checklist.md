@@ -8,11 +8,10 @@ Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`
 - Hero: primary "Discuss your project" button (to /contact) under the subtitle beside the services link.
 - Services: tender-style rows — number, title and summary on the left; the complete service list on the right in two columns (one on phones). Every existing bullet retained.
 - Approach: numbered 01–04 timeline (two columns on tablets, one on phones).
-- New "Company facts — for procurement" block: legal name, jurisdiction, registration number and date, registered office, email, WhatsApp (all already published in Terms/Privacy/contact), with a downloadable one-page capability statement.
-- `public/apex-innovate-capability-statement.pdf`, generated from `src/data/config.ts` by `scripts/build-capability-statement.py` (re-run after data changes).
+- A "Company facts" block and downloadable capability statement were previewed and removed at the owner's request (too corporate).
 - Readability: nav 13.5px, eyebrows 11px, service lists 15px in darker grey; body greys darkened slightly.
 - Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
-- Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; PDF served as application/pdf. Owner visual acceptance and production release remain open.
+- Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
 
 ## Current approved application and release – 2 December 2026
 
