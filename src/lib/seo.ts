@@ -75,7 +75,7 @@ export const organizationNode = {
     { "@type": "ContactPoint", contactType: "business enquiries", email: companyEmail, telephone: "+96176713497", areaServed: "LB" },
   ],
   hasOfferCatalog: {
-    "@type": "OfferCatalog", name: "Apex Innovate capabilities",
+    "@type": "OfferCatalog", name: "Apex Innovate services",
     itemListElement: capabilities.map(([name, description, services]) => ({
       "@type": "Offer", itemOffered: {
         "@type": "Service", name, description,
