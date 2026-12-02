@@ -1,5 +1,13 @@
 # Apex Innovate – Current release and acceptance register
 
+## Candidate under review – `training-experience` branch (2 December 2026, not released)
+
+- New homepage section "Training & workshops" (id `training`, between collaboration and selected projects) listing all 31 government and company training engagements from the owner's verified training record (15 government/public sector, 16 companies, media and education), each with the team trained. Data in `trainingExperience` in `src/data/config.ts`.
+- Framed as founding-team experience since 2016 ("directly and through academic partners"), not as company client history; the company was registered on 3 December 2025. Names as plain text, no logos. Duplicate entries for the same Abu Dhabi Culture / National Theatre engagement merged into one; SAE Dubai and Abu Dhabi merged.
+- Media production brands and videos were considered and not included (owner: list only training engagements). Workshops are shown as past experience, not offered as a new service.
+- Removed links to the founder's personal website from Terms and the Ask Apex founder answer at the owner's request; the founder's name remains in Terms.
+- Verified locally: type-check, lint, build; 31 entries render on desktop and mobile; Terms no longer contains the personal-site link.
+
 ## Current approved application and release – 2 December 2026 (commercial-wording)
 
 - Application commit `2bdaa90705be790a99f77b08885f7fda4e96d8e7`; production deployment `dpl_C4tvUQLytRJP7gHtC6mGajsWRRQt`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval. Verified on the production deployment: homepage HTML contains the new hero subtitle, About paragraph, collaboration heading and modes line, and closing note.

@@ -59,7 +59,7 @@ const buyer=[
 [/\b(pricing|prices|rates|cost|budget|quote|quotation)\b/,"Pricing depends on the scope, requirements and deliverables. Share your project details for a tailored proposal.","pricing"],
 [/\b(based|location|located|office|headquarters|dubai|ajman)\b.*\b(you|apex|company|office|dubai|ajman)\b|\b(you|apex|company)\b.*\b(based|located|office|dubai|ajman)\b/,"Apex Innovate FZE LLC is registered in Ajman, United Arab Emirates. Contact us to discuss your project location and delivery requirements.","location"],
 [/\b(arabic|multilingual|bilingual)\b.*\b(chatbot|assistant|agent)\b|\b(chatbot|assistant|agent)\b.*\b(arabic|multilingual|bilingual)\b/,"We develop multilingual digital assistants, including Arabic and English, with language and accuracy testing suited to each project.","multilingual"],
-[/\b(founder|who founded)\b/,"Apex Innovate was founded by Joseph Ribal Nasr. His professional website is joenasr.me.","founder"],
+[/\b(founder|who founded)\b/,"Apex Innovate was founded by Joseph Ribal Nasr.","founder"],
 [/\b(nda|ndas|non disclosure|confidentiality agreement)\b/,"We can discuss confidentiality and NDA requirements before sensitive project details are shared.","confidentiality"],
 [/\b(training|workshop|workshops|upskilling|teach|course|courses)\b/,"We can discuss tailored AI workshops, staff training and advisory sessions based on your team's objectives and requirements.","training"],
 [/\b(when can|how soon|how long|timeline|turnaround|delivery time|deadline)\b/,"Project schedules depend on the scope and availability. Share your requirements so we can agree on a realistic timeline.","timeline"]

@@ -17,7 +17,7 @@ export default function TermsPage() {
         <section id="company-information">
           <h2 className="legal-heading">Company information and scope</h2>
           <p className="mt-2">This corporate website is presented by <strong>Apex Innovate FZE LLC</strong>, a free-zone entity incorporated in Ajman, United Arab Emirates, under <strong>Ajman NuVentures Centre Free Zone</strong>. Established under {corporateDetails.decree}; registration number {corporateDetails.registrationNumber}, registered on {corporateDetails.registrationDate}. Registered office: {corporateDetails.address}. These terms govern use of the Apex Innovate corporate website. Each separate product or project website is governed by its own applicable terms, privacy notices, contracts and policies.</p>
-          <p className="mt-2">Founder: Joseph Ribal Nasr. Professional website: <a href="https://joenasr.me/">joenasr.me</a>.</p>
+          <p className="mt-2">Founder: Joseph Ribal Nasr.</p>
         </section>
         <section>
           <h2 className="legal-heading">About the projects</h2>
