@@ -13,13 +13,19 @@ Owner-requested B2B restructure of the homepage, branched from main at `b8f5696`
 - Not added (needs owner facts): sectors served, client names/results, certifications, engagement models.
 - Verified locally: type-check, lint and production build pass; desktop and mobile full-page screenshots; Owner accepted the remaining changes on the preview (2 Dec 2026).
 
+## Fix – `fix-footer-cta` (2 December 2026)
+
+- Owner report: the closing "Discuss your project" button and note did not appear until the page was tapped. The footer reveal hid them until a scroll trigger fired, which some renders (e.g. mobile long screenshots) never do. The footer note, button and headline are now never hidden; the note and button only ease up into place. Scroll triggers are re-measured after `load`.
+- Owner request: one button colour site-wide. React pages' `--accent-text` changed from #C88760 to #9C5A35 (contact "Send enquiry" button, labels and kickers now match the homepage, Ask Apex and AA contrast); hover #7F4828. Brand mark keeps #C88760.
+- Verified locally: build passes; hero, footer, Ask Apex and contact buttons all compute to rgb(156,90,53); footer CTA visible without scrolling.
+
 ## Current approved application and release – 2 December 2026 (Services)
 
 - Application commit: `1862722994fdf56da822d6d4ec6289e3c3a2e584` on `main` (merges `b2b-services` at `4ccbbfd`).
 - Production deployment: `dpl_EnyLPv33z5bbJD6532stnY6Ed4Y5`, state READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`, `apex-innovate.vercel.app`; created through the Vercel API with the owner's authorisation.
 - Verified on the production deployment: `/llms.txt` lists "## Services" and "[Company and services]".
 - Contents: see `b2b-services` below. Everything in the previous release remains.
-- Open: contact page "Send enquiry" button contrast (#C88760 with white text); real-device motion check.
+- Open: real-device motion check. (Contact button contrast fixed in `fix-footer-cta`.)
 
 ## Previous approved application and release – 2 December 2026 (motion layer + Ask Apex)
 

@@ -59,6 +59,8 @@ function start() {
 
   // Fonts change line breaks; re-measure once they settle.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  // Late images and layout shifts move trigger points; re-measure once everything has loaded.
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -169,11 +171,11 @@ function scrollReveals() {
     }
   });
 
-  const footerTitle = document.querySelector(".footer-title");
-  if (footerTitle) revealLines(footerTitle);
-  gsap.fromTo(".footer-note, .footer-action", { autoAlpha: 0, y: 18 }, {
-    autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.1, ease: "apexOut",
-    scrollTrigger: { trigger: ".footer", start: "top 80%", once: true },
+  // The closing call to action is never hidden: it only eases up into place, so it stays visible
+  // even if a browser renders the page bottom without firing scroll events (e.g. long screenshots).
+  gsap.from(".footer-note, .footer-action", {
+    y: 18, duration: 1.1, stagger: 0.1, ease: "apexOut",
+    scrollTrigger: { trigger: ".footer", start: "top bottom", once: true },
   });
 }
 
