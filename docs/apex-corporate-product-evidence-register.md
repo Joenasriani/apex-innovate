@@ -4,7 +4,7 @@ Historical release baseline: PR #19, commit `0745f45d6f6979c79511fb6677d60f98339
 
 ## Current release evidence
 
-2 December 2026 – production application commit `15d98787d555857d17e5dee02549c6b7b9376046`; Vercel deployment `dpl_AJPy72zFDyrAGReFkEUseUzb7h84` READY with `apexinnovate.ae` and `www.apexinnovate.ae` assigned. Earlier 30 November 2026 release: commit `32921a6234a6c9fabe845e31c34474e6e11ccf1a`, Actions run 46472974316, deployment `dpl_nf7usdKu5mAYxeo8t7JFnqPM6hpn`. Documentation commits after the application SHA do not imply a new production deployment.
+2 December 2026 – production application commit `2bdaa90705be790a99f77b08885f7fda4e96d8e7`; Vercel deployment `dpl_C4tvUQLytRJP7gHtC6mGajsWRRQt` READY with `apexinnovate.ae` and `www.apexinnovate.ae` assigned. Earlier 30 November 2026 release: commit `32921a6234a6c9fabe845e31c34474e6e11ccf1a`, Actions run 46472974316, deployment `dpl_nf7usdKu5mAYxeo8t7JFnqPM6hpn`. Documentation commits after the application SHA do not imply a new production deployment.
 
 Current decisions and open checks are in the [acceptance register](apex-acceptance-checklist.md). Earlier evidence below is historical.
 

@@ -1,6 +1,8 @@
 # Apex Innovate – Current release and acceptance register
 
-## Candidate under review – `commercial-wording` branch (2 December 2026, not released)
+## Current approved application and release – 2 December 2026 (commercial-wording)
+
+- Application commit `2bdaa90705be790a99f77b08885f7fda4e96d8e7`; production deployment `dpl_C4tvUQLytRJP7gHtC6mGajsWRRQt`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API after owner approval. Verified on the production deployment: homepage HTML contains the new hero subtitle, About paragraph, collaboration heading and modes line, and closing note.
 
 Owner-approved wording from an external audit, adjusted: states commercial availability (commissions, consultancy, partner delivery) without a procurement-style block. Copy moved into `companyPositioning` in `src/data/config.ts`.
 
@@ -11,7 +13,7 @@ Owner-approved wording from an external audit, adjusted: states commercial avail
 - Unchanged: design, services, projects, Ask Apex, contact flow, metadata description.
 - Verified locally: type-check, lint and build pass; rendered copy checked on desktop.
 
-## Current approved application and release – 2 December 2026 (fix-ask-apex-overlap)
+## Previous approved application and release – 2 December 2026 (fix-ask-apex-overlap)
 
 - Application commit `15d98787d555857d17e5dee02549c6b7b9376046`; production deployment `dpl_AJPy72zFDyrAGReFkEUseUzb7h84`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; created through the Vercel API with the owner's authorisation after owner acceptance on the preview.
 
