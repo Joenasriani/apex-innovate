@@ -3,8 +3,14 @@ import type { CompanyConfig } from "@/types";
 /** Approved corporate copy shared by the homepage, SEO and handoff. Do not narrow the company to its current three showcased ventures. */
 export const companyPositioning = {
   heroEyebrow: "ARTIFICIAL INTELLIGENCE & INNOVATION · UNITED ARAB EMIRATES",
-  heroSubtitle: "Intelligent solutions, digital products and creative experiences for businesses.",
+  heroSubtitle: "AI, software, consultancy and creative technology for businesses and organisations.",
   description: "Apex Innovate is a UAE-based artificial intelligence, innovation and creative technology company.",
+  /** Commercial availability: commissions, consultancy and partner delivery (owner-approved 2 December 2026). */
+  introServices: "We provide consultancy, development and creative production services, transforming business requirements into intelligent systems, digital products and engaging experiences.",
+  collaborationHeading: "Your partner in project delivery.",
+  collaborationClients: "We collaborate with businesses, startups, enterprises, creative teams and research institutions across industries.",
+  collaborationModes: "We take on independent project commissions and join agencies and technology partners as a specialist on their projects, across strategy, design, development and implementation.",
+  contactNote: "Connect with us for project commissions, consultancy, proposals and partnerships.",
 } as const;
 
 export const siteConfig = {
