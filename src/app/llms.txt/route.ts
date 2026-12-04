@@ -1,4 +1,4 @@
-import { companyPositioning, capabilities, companyEmail } from "@/data/config";
+import { companyPositioning, capabilities, companyEmail, approach, trainingExperience, companyConfig } from "@/data/config";
 import { ventures } from "@/data/ventures";
 import { SITE_URL } from "@/lib/seo";
 
@@ -10,13 +10,30 @@ export function GET() {
     "",
     "> " + companyPositioning.description,
     "",
-    "Legal name: Apex Innovate FZE LLC. Registered in Ajman, United Arab Emirates.",
+    "Legal name: " + companyConfig.company + ". Registered in Ajman, United Arab Emirates.",
     "Business enquiries: " + companyEmail,
+    "",
+    companyPositioning.introServices,
     "",
     "## Services",
     "",
     ...capabilities.flatMap(([name, description, services]) => [
       "### " + name, description, ...services.map(service => "- " + service), ""
+    ]),
+    "## Project delivery",
+    companyPositioning.collaborationClients,
+    companyPositioning.collaborationModes,
+    companyPositioning.contactNote,
+    "",
+    "## Our approach",
+    ...approach.map(([name, description]) => "- " + name + ": " + description),
+    "",
+    "## " + trainingExperience.heading,
+    trainingExperience.lead,
+    ...trainingExperience.groups.flatMap(group => [
+      "### " + group.title,
+      ...group.items.map(([name, detail]) => "- " + name + ": " + detail),
+      ""
     ]),
     "## Our ventures",
     "Digital platforms and products we develop and run ourselves.",
@@ -25,7 +42,7 @@ export function GET() {
     "## Official pages",
     "- [Company and services](" + SITE_URL + "/)",
     "- [Contact](" + SITE_URL + "/contact)",
-    "- [Company information and terms](" + SITE_URL + "/terms)",
+    "- [Company information and terms](" + SITE_URL + "/terms#company-information)",
     "- [Privacy notice](" + SITE_URL + "/privacy)",
     ""
   ];
