@@ -36,7 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f8f8f5",
+  themeColor: "#0a0c0b",
 };
 
 const companyDescription = HOME_DESCRIPTION;
