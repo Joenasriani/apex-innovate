@@ -1,13 +1,21 @@
 # Apex Innovate – Current release and acceptance register
 
-## Preview only – `dot-mark` (4 December 2026, not released)
+## Merged to main – `dot-mark` (4 December 2026; production deployment not yet verified)
 
-Owner request (4 December 2026): a calm, dark homepage in the manner of 21vc.com with a 3D dot logo, keeping the existing fonts. Branched from `main` at `0ec1d43`. Preview only: merge or deletion is the owner's decision. Not a production release and makes no claim about live state.
+Owner approved the preview and asked for it to be merged on 4 December 2026. Previous main is preserved at branch `oldmainbackup` (commit `0ec1d43`) for rollback. Merging does not by itself establish live status: production deployment is to be released and verified separately.
+
+Follow-up changes after the first preview, same day, owner-reviewed on the preview:
+- Desktop hero: text block vertically centred on the same line as the dot mark (mark centre at 48% of hero height), removing the empty band under the nav; "Apex Innovate FZE LLC" line pinned to the hero bottom. Mobile layout unchanged.
+- Contact, Privacy and Terms now use the same dark palette (CSS variables and form field overrides appended to `src/app/globals.css`); fonts, layout, copy and links unchanged. Verified in the browser on desktop for Contact and Privacy; Terms shares the same styles. Mobile and a contrast pass on these pages not yet checked.
+
+Original dot-mark record (4 December 2026):
+
+Owner request (4 December 2026): a calm, dark homepage in the manner of 21vc.com with a 3D dot logo, keeping the existing fonts. Branched from `main` at `0ec1d43`. Was preview only at the time of writing; since merged (see above). Makes no claim about live state.
 
 - Hero: near-black hero, no copper photograph. The `</ai>` brand mark is drawn as a point cloud (plain canvas, no three.js) sampled from the real Oxanium 800 glyphs, brackets and slash in off-white, "ai" in #c88760. Dots assemble on load, then the mark turns slowly and follows the pointer. Pauses off-screen and in hidden tabs. Reduced-motion visitors get one still frame. If canvas or Oxanium is unavailable the same mark stays as CSS text.
 - Theme: homepage only, dark palette via CSS variables (`--paper` #0a0c0b, `--ink` #eceee9, text accent #c88760 for AA on dark). Buttons stay #9C5A35 with white text (5.35:1). Typography unchanged: Arial body, Oxanium brand mark and wordmark.
 - Copy, headline "Ideas with forward intent.", services, approach, training, ventures, Ask Apex, footer and links unchanged. Hero image helper lines removed from `src/app/astra-reviewed/route.ts`; the artwork bytes and the `/apex-art` route are untouched and still serve the venture banners.
-- Departures from the handoff to confirm on merge: the approved light editorial homepage and the copper hero photograph are no longer shown on `/`. Contact, Privacy and Terms remain light and would need the same theme if the owner wants them matched.
+- Departures from the handoff, now accepted by the owner on merge: the approved light editorial homepage and the copper hero photograph are no longer shown on `/`. Contact, Privacy and Terms were light at first and have since been themed dark (above).
 - Verified locally: type-check and lint pass; desktop (1440), mobile (390) and reduced-motion renders; every section legible on dark; no console errors. Not yet verified: Vercel preview build, real-device performance.
 
 ## Current approved application and release – 2 December 2026 (our-ventures)
