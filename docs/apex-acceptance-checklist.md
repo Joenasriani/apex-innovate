@@ -1,5 +1,16 @@
 # Apex Innovate – Current release and acceptance register
 
+## Merged to main – `smooth-nav` (4 December 2026; production deployment not yet verified)
+
+Owner asked for these and approved the merge on 4 December 2026. Merging does not establish live status.
+
+- Smooth scrolling on Contact, Privacy and Terms (`public/apex-smooth.js`, built from `src/motion/apex-smooth.ts` by `npm run build:smooth`, run in `prebuild`). Reduced motion keeps native scrolling.
+- Sticky header on all pages with a blurred dark backdrop; it keeps its place during the cross-page crossfade (`view-transition-name: site-header`).
+- Crossfade between pages via cross-document view transitions (supporting browsers; others navigate as before).
+- Links from secondary pages to homepage sections (Company, Services, Ventures, About) hand the target to the homepage, which shows the hero settled (no intro replay, no reveals hidden on the way, no fallback-mark flash) and glides to the section, stopping 16px under the header. URL hash is set after the glide ends.
+- Fallback CSS `</ai>` mark only fades in if the dot mark has not loaded within 1.6s.
+- Verified in the browser on desktop: Contact → Services, Contact → Ventures, Privacy → Company and homepage Ventures all land 16px under the header; smooth wheel scrolling on Contact. Not yet verified: mobile, Safari, Back button.
+
 ## Merged to main – `dot-mark` (4 December 2026; production deployment not yet verified)
 
 Owner approved the preview and asked for it to be merged on 4 December 2026. Previous main is preserved at branch `oldmainbackup` (commit `0ec1d43`) for rollback. Merging does not by itself establish live status: production deployment is to be released and verified separately.
