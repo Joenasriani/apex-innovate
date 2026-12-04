@@ -30,7 +30,12 @@ function takeGlideTarget(): HTMLElement | null {
     if (!hash) return null;
     sessionStorage.removeItem(APEX_GLIDE_KEY);
     const target = document.querySelector<HTMLElement>(hash);
-    if (target) history.replaceState(null, "", "/" + hash);
+    if (target) {
+      // Start from the top whatever the browser restored, so the glide is the only movement.
+      history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+      history.replaceState(null, "", "/" + hash);
+    }
     return target;
   } catch {
     return null;
