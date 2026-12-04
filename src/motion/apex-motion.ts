@@ -79,7 +79,11 @@ function start() {
   root.classList.add("motion");
 
   // Sections stop just below the sticky header.
-  const headerOffset = () => -((document.querySelector<HTMLElement>(".header")?.offsetHeight ?? 88) + 16);
+  // Lenis already subtracts the page's scroll-padding-top, so only the difference is added here.
+  const headerOffset = () => {
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    return pad - ((document.querySelector<HTMLElement>(".header")?.offsetHeight ?? 88) + 16);
+  };
   const lenis = new Lenis({
     lerp: 0.095,
     anchors: { offset: headerOffset() },
@@ -97,7 +101,7 @@ function start() {
         easing: (t: number) => 1 - Math.pow(1 - t, 4),
         onComplete: () => {
           // Settle exactly under the header if late layout moved the section during the glide.
-          const off = glideTo.el.getBoundingClientRect().top + headerOffset();
+          const off = glideTo.el.getBoundingClientRect().top - ((document.querySelector<HTMLElement>(".header")?.offsetHeight ?? 88) + 16);
           if (Math.abs(off) > 4) lenis.scrollTo(glideTo.el, { offset: headerOffset(), duration: 0.45 });
           history.replaceState(null, "", "/" + glideTo.hash);
           root.classList.remove("arriving");
