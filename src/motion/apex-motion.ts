@@ -23,20 +23,22 @@ const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const APEX_GLIDE_KEY = "apex:glide"; // set by apex-smooth.js when a secondary page links to a homepage section
 
-/** Hash handed over from another page, read once. */
-function takeGlideTarget(): HTMLElement | null {
+/**
+ * Hash handed over from another page, read once. The URL is NOT rewritten here: changing it to
+ * "/#section" before load finishes makes the browser jump to the fragment on its own, which is
+ * exactly the jump cut this avoids. Callers set the hash once the glide has ended.
+ */
+function takeGlideTarget(): { el: HTMLElement; hash: string } | null {
   try {
     const hash = sessionStorage.getItem(APEX_GLIDE_KEY);
     if (!hash) return null;
     sessionStorage.removeItem(APEX_GLIDE_KEY);
-    const target = document.querySelector<HTMLElement>(hash);
-    if (target) {
-      // Start from the top whatever the browser restored, so the glide is the only movement.
-      history.scrollRestoration = "manual";
-      window.scrollTo(0, 0);
-      history.replaceState(null, "", "/" + hash);
-    }
-    return target;
+    const el = document.querySelector<HTMLElement>(hash);
+    if (!el) return null;
+    // Start from the top whatever the browser restored, so the glide is the only movement.
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    return { el, hash };
   } catch {
     return null;
   }
@@ -53,7 +55,11 @@ function boot() {
   createDotMark();
   if (reduced) {
     // Honour the preference: go straight to the section, no glide.
-    takeGlideTarget()?.scrollIntoView();
+    const arrived = takeGlideTarget();
+    if (arrived) {
+      arrived.el.scrollIntoView();
+      history.replaceState(null, "", "/" + arrived.hash);
+    }
     return release();
   }
   try {
@@ -80,7 +86,16 @@ function start() {
   lenis.on("scroll", ScrollTrigger.update);
   // Arrived from Contact, Privacy or Terms: land on the hero, then glide to the chosen section.
   const glideTo = takeGlideTarget();
-  if (glideTo) gsap.delayedCall(0.7, () => lenis.scrollTo(glideTo, { offset: -32, duration: 1.9, easing: (t: number) => 1 - Math.pow(1 - t, 4) }));
+  if (glideTo) {
+    gsap.delayedCall(0.7, () =>
+      lenis.scrollTo(glideTo.el, {
+        offset: -32,
+        duration: 1.9,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        onComplete: () => history.replaceState(null, "", "/" + glideTo.hash),
+      }),
+    );
+  }
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
