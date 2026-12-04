@@ -78,29 +78,38 @@ function start() {
 
   root.classList.add("motion");
 
+  // Sections stop just below the sticky header.
+  const headerOffset = () => -((document.querySelector<HTMLElement>(".header")?.offsetHeight ?? 88) + 16);
   const lenis = new Lenis({
     lerp: 0.095,
-    anchors: { offset: -32 },
+    anchors: { offset: headerOffset() },
     prevent: (node: HTMLElement) => !!node.closest?.("#apex-desk"),
   });
   lenis.on("scroll", ScrollTrigger.update);
-  // Arrived from Contact, Privacy or Terms: land on the hero, then glide to the chosen section.
+  // Arrived from Contact, Privacy or Terms: the hero is shown settled (no intro replay) and the page
+  // glides straight to the chosen section once the crossfade has finished.
   const glideTo = takeGlideTarget();
   if (glideTo) {
-    gsap.delayedCall(0.7, () =>
+    gsap.delayedCall(0.45, () =>
       lenis.scrollTo(glideTo.el, {
-        offset: -32,
-        duration: 1.9,
+        offset: headerOffset(),
+        duration: 1.5,
         easing: (t: number) => 1 - Math.pow(1 - t, 4),
-        onComplete: () => history.replaceState(null, "", "/" + glideTo.hash),
+        onComplete: () => {
+          history.replaceState(null, "", "/" + glideTo.hash);
+          root.classList.remove("arriving");
+        },
       }),
     );
+  } else {
+    root.classList.remove("arriving");
   }
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
   const hero = createHeroLight();
-  introTimeline(hero);
+  if (!glideTo) introTimeline(hero);
+  else release();
   scrollReveals();
   if (hero) heroScroll(hero);
 
