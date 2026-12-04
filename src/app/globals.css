@@ -162,3 +162,4 @@
 .apx-mark-ai{letter-spacing:-.055em}
 @media(max-width:760px){.apx-nav a{font-size:13.5px}}
 @media(max-width:600px){.apx-nav a{font-size:12.5px}}
+.apx-mark,.apx-wordmark{font-family:var(--font-oxanium),"Oxanium",Arial,sans-serif}
