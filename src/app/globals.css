@@ -134,3 +134,16 @@
 .apx-page[data-section="contact"] .apx-enquiry{margin-bottom:clamp(56px,6vw,88px)}
 @media(max-width:760px){.apx-page[data-section="contact"] .apx-enquiry{margin-bottom:48px}}
 .apx-enquiry button{transition:background-color .25s}.apx-enquiry button:hover{background:#7f4828}
+
+/* Dark theme for Contact, Privacy and Terms: same palette as the dot-mark homepage. Fonts and layout unchanged. */
+:root{color-scheme:dark;--paper:#0a0c0b;--paper-2:#0f1211;--ink:#eceee9;--muted-ink:#a3a89f;--line:#222725;--accent-text:#c88760}
+::selection{background:#c88760;color:#0a0c0b}
+:focus-visible{outline-color:#c88760}
+.apx-header{border-bottom-color:transparent}
+.apx-legal,.apx-contact-intro{color:#b5b9b1}
+.apx-enquiry input,.apx-enquiry select,.apx-enquiry textarea{background:#0f1211;border-color:#6b716c;color:var(--ink)}
+.apx-enquiry select option{background:#0f1211;color:var(--ink)}
+.apx-enquiry input::placeholder,.apx-enquiry textarea::placeholder{color:#8f948c;opacity:1}
+.apx-enquiry button{background:#9c5a35;color:#fff}
+.apx-enquiry button:hover{background:#7f4828;box-shadow:inset 0 0 0 1px #c88760}
+.apx-enquiry-note a{color:var(--ink)}
