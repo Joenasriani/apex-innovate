@@ -1,5 +1,15 @@
 # Apex Innovate – Current release and acceptance register
 
+## Released – `header-fonts` merged to main and deployed to production (4 December 2026)
+
+Owner approved the merge and production release on 4 December 2026. Includes everything from `dot-mark` and `smooth-nav` below, first time live. Previous production: `dpl_6kDJ8RCnY9oPeUNHssBzq9LXsrd6` (commit `1d1e053`); previous main kept at branch `oldmainbackup` (`0ec1d43`).
+
+- Secondary-page header identical to the homepage: Oxanium now loaded via `next/font` (the remote `@import` in globals.css was dropped by the CSS build, so the brand mark fell back to Arial); nav in Arial at 13.5px (12.5px ≤600px).
+- Header solid #0a0c0b and excluded from the page crossfade, so it never ghosts between pages.
+- Service rows (desktop ≥901px): number and title raised 12px; first bullet line level with the title's first line.
+- Navigation: internal page links on Contact/Privacy/Terms load as real pages (always at the top, fresh scroll, crossfade); links to the current page glide to the top; homepage logo glides to the top. Fixes visitors landing mid-page after client-side routing.
+- Verified on the preview, desktop Chrome: 16-link click-through from the page bottom (pages open at top, sections land 16px under the header, same-page links glide to top, Back restores position). Not yet verified: mobile, Safari.
+
 ## Merged to main – `smooth-nav` (4 December 2026; production deployment not yet verified)
 
 Owner asked for these and approved the merge on 4 December 2026. Merging does not establish live status.
