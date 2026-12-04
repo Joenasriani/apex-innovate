@@ -154,7 +154,9 @@
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* Sticky header, same treatment as the homepage; stays put during the page crossfade. */
-.apx-header{position:sticky;top:0;z-index:40;background:rgba(10,12,11,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);view-transition-name:site-header}
+.apx-header{position:sticky;top:0;z-index:40;background:#0a0c0b;view-transition-name:site-header}
+/* The header does not take part in the page crossfade: it stays exactly as it is while the page underneath changes. */
+::view-transition-old(site-header){display:none}::view-transition-new(site-header),::view-transition-group(site-header){animation:none}
 
 /* Header identical to the homepage header: Arial nav at the same sizes, same brand-mark tracking. */
 .apx-header{font-family:Arial,Helvetica,sans-serif}
