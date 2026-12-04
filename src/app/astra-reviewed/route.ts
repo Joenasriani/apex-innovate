@@ -25,6 +25,7 @@ const darkCss=":root{color-scheme:dark;--paper:#0a0c0b;--ink:#eceee9;--muted:#a3
 ".hero-dark h1{font-size:clamp(2.7rem,5.8vw,5.6rem);margin:20px 0 18px;letter-spacing:-.06em}"+
 ".hero-dark .hero-subtitle{max-width:520px}"+
 ".hero-dark .hero-bottom{margin-top:36px}.hero-dark .hero-bottom>span{padding-right:150px}"+
+"@media(min-width:761px){.hero-dark .hero-inner{position:relative;justify-content:center;padding-block:48px 72px}.hero-dark .hero-bottom{position:absolute;left:0;right:0;bottom:28px;margin-top:0}}"+
 ".hero-mark{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}"+
 ".hero-dots{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}.hero-mark.is-ready .hero-dots{opacity:1}"+
 ".hero-mark-fallback{position:absolute;left:70%;top:44%;transform:translate(-50%,-50%);display:inline-flex;align-items:baseline;white-space:nowrap;font-family:\"Oxanium\",Arial,sans-serif;font-weight:800;font-size:clamp(88px,17vw,260px);letter-spacing:-.075em;line-height:1;color:#2a302d;transition:opacity .8s ease}"+

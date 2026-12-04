@@ -466,7 +466,7 @@ function createDotMark() {
     const small = mobile.matches;
     const size = Math.min(section.clientWidth * (small ? 0.78 : 0.45), 700) * dpr;
     const scale = size / markW;
-    const cx = w * (small ? 0.5 : 0.7), cy = h * (small ? 0.28 : 0.43);
+    const cx = w * (small ? 0.5 : 0.7), cy = h * (small ? 0.28 : 0.48);
     const F = 1500;
     const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
     const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
