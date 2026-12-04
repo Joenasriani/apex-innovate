@@ -90,6 +90,15 @@ function start() {
     prevent: (node: HTMLElement) => !!node.closest?.("#apex-desk"),
   });
   lenis.on("scroll", ScrollTrigger.update);
+  // The logo (href="/") on the homepage glides back to the top instead of reloading the page.
+  document.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element | null)?.closest?.("a");
+    if (!link || link.getAttribute("href") !== "/") return;
+    event.preventDefault();
+    history.replaceState(null, "", "/");
+    lenis.scrollTo(0, { duration: 1.2 });
+  });
   // Arrived from Contact, Privacy or Terms: the hero is shown settled (no intro replay) and the page
   // glides straight to the chosen section once the crossfade has finished.
   const glideTo = takeGlideTarget();
