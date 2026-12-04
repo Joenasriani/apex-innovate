@@ -96,6 +96,9 @@ function start() {
         duration: 1.5,
         easing: (t: number) => 1 - Math.pow(1 - t, 4),
         onComplete: () => {
+          // Settle exactly under the header if late layout moved the section during the glide.
+          const off = glideTo.el.getBoundingClientRect().top + headerOffset();
+          if (Math.abs(off) > 4) lenis.scrollTo(glideTo.el, { offset: headerOffset(), duration: 0.45 });
           history.replaceState(null, "", "/" + glideTo.hash);
           root.classList.remove("arriving");
         },
@@ -108,9 +111,14 @@ function start() {
   gsap.ticker.lagSmoothing(0);
 
   const hero = createHeroLight();
-  if (!glideTo) introTimeline(hero);
-  else release();
-  scrollReveals();
+  // Arriving visitors pass through every section on the glide: show content as-is rather than
+  // flying past half-hidden reveals.
+  if (!glideTo) {
+    introTimeline(hero);
+    scrollReveals();
+  } else {
+    release();
+  }
   if (hero) heroScroll(hero);
 
   // Fonts change line breaks; re-measure once they settle.
