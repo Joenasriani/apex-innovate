@@ -1,5 +1,15 @@
 # Apex Innovate – Current release and acceptance register
 
+## Preview only – `dot-mark` (4 December 2026, not released)
+
+Owner request (4 December 2026): a calm, dark homepage in the manner of 21vc.com with a 3D dot logo, keeping the existing fonts. Branched from `main` at `0ec1d43`. Preview only: merge or deletion is the owner's decision. Not a production release and makes no claim about live state.
+
+- Hero: near-black hero, no copper photograph. The `</ai>` brand mark is drawn as a point cloud (plain canvas, no three.js) sampled from the real Oxanium 800 glyphs, brackets and slash in off-white, "ai" in #c88760. Dots assemble on load, then the mark turns slowly and follows the pointer. Pauses off-screen and in hidden tabs. Reduced-motion visitors get one still frame. If canvas or Oxanium is unavailable the same mark stays as CSS text.
+- Theme: homepage only, dark palette via CSS variables (`--paper` #0a0c0b, `--ink` #eceee9, text accent #c88760 for AA on dark). Buttons stay #9C5A35 with white text (5.35:1). Typography unchanged: Arial body, Oxanium brand mark and wordmark.
+- Copy, headline "Ideas with forward intent.", services, approach, training, ventures, Ask Apex, footer and links unchanged. Hero image helper lines removed from `src/app/astra-reviewed/route.ts`; the artwork bytes and the `/apex-art` route are untouched and still serve the venture banners.
+- Departures from the handoff to confirm on merge: the approved light editorial homepage and the copper hero photograph are no longer shown on `/`. Contact, Privacy and Terms remain light and would need the same theme if the owner wants them matched.
+- Verified locally: type-check and lint pass; desktop (1440), mobile (390) and reduced-motion renders; every section legible on dark; no console errors. Not yet verified: Vercel preview build, real-device performance.
+
 ## Current approved application and release – 2 December 2026 (our-ventures)
 
 - Application commit `1d1e053b81e474fa25a7c968864122b289e5d2c4`; production deployment `dpl_6kDJ8RCnY9oPeUNHssBzq9LXsrd6`, READY, aliases `apexinnovate.ae`, `www.apexinnovate.ae`; released directly from main at the owner's instruction. Verified locally on desktop and mobile (nav fits on one line at 390px) and on production (llms.txt shows the new heading and intro).

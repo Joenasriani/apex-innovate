@@ -2,8 +2,10 @@
  * Apex Innovate homepage motion layer (progressive enhancement).
  *
  * The homepage HTML is complete and readable without this script. When it runs, it adds:
- *  1. A light pass over the original copper hero artwork, drawn in a single WebGL shader. The
- *     source image is the same approved artwork the <img> already shows, read unchanged as a texture.
+ *  0. The </ai> brand mark as a slowly turning point cloud (plain canvas), sampled from the real
+ *     Oxanium glyphs. Falls back to the same mark set in CSS text when canvas or the font is missing.
+ *  1. A light pass over the original copper hero artwork, drawn in a single WebGL shader. Only runs
+ *     when the hero still carries the artwork <img>; the dark hero does not.
  *  2. A headline and hero reveal on an authored easing curve.
  *  3. Scroll-timed reveals for section headings, capabilities, approach and project banners.
  *  4. Lenis smooth scrolling, driven by the GSAP ticker so scroll and animation share one clock.
@@ -26,7 +28,10 @@ function release() {
 
 // Invoked at the end of the file, after the shader sources and helpers are initialised.
 function boot() {
-  if (reduced || !document.querySelector(".hero")) return release();
+  if (!document.querySelector(".hero")) return release();
+  // The dot mark runs for everyone; reduced-motion visitors get one still frame.
+  createDotMark();
+  if (reduced) return release();
   try {
     start();
   } catch (error) {
@@ -363,6 +368,175 @@ function heroScroll(hero: HeroLight) {
   const st = { trigger: section, start: "top top", end: "bottom top", scrub: true };
   gsap.to(hero.uniforms, { scroll: 1, ease: "none", scrollTrigger: st });
   if (inner) gsap.to(inner, { yPercent: -10, autoAlpha: 0.35, ease: "none", scrollTrigger: st });
+}
+
+/* ------------------------------------------------------------------ */
+/* Dot mark: the </ai> brand mark as a turning point cloud            */
+/* ------------------------------------------------------------------ */
+
+type Dot = { x: number; y: number; z: number; sx: number; sy: number; sz: number; d: number; c: number };
+
+function createDotMark() {
+  const wrap = document.querySelector<HTMLElement>(".hero-mark");
+  const canvas = document.querySelector<HTMLCanvasElement>(".hero-dots");
+  const section = document.querySelector<HTMLElement>(".hero");
+  const ctx = canvas?.getContext("2d");
+  if (!wrap || !canvas || !section || !ctx) return;
+
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const FONT = "800 400px Oxanium";
+  const SRC_W = 1700;
+  const SRC_H = 640;
+  const DEPTH = 150; // slab thickness in source pixels
+  const COLORS = ["#e9eae4", "#c88760"]; // brackets and slash, "ai": the brand mark's own colours
+  const ALPHAS = [1, 0.7, 0.4];
+
+  let dots: Dot[] = [];
+  let markW = 1;
+
+  const build = (count: number) => {
+    const off = document.createElement("canvas");
+    off.width = SRC_W;
+    off.height = SRC_H;
+    const o = off.getContext("2d", { willReadFrequently: true });
+    if (!o) return false;
+    o.font = FONT;
+    o.textBaseline = "alphabetic";
+
+    // Same glyph order and tight tracking as the CSS brand mark (-.075em, "ai" -.055em).
+    const glyphs: [string, number, string][] = [
+      ["<", -0.075, "#ff0000"], ["/", -0.075, "#ff0000"], ["a", -0.055, "#00ff00"], ["i", -0.075, "#00ff00"], [">", 0, "#ff0000"],
+    ];
+    const widths = glyphs.map(([ch]) => o.measureText(ch).width);
+    const total = glyphs.reduce((n, [, track], i) => n + widths[i] + track * 400, 0);
+    let x = (SRC_W - total) / 2;
+    glyphs.forEach(([ch, track, fill], i) => {
+      o.fillStyle = fill;
+      o.fillText(ch, x, SRC_H * 0.72);
+      x += widths[i] + track * 400;
+    });
+
+    const data = o.getImageData(0, 0, SRC_W, SRC_H).data;
+    const hit: number[] = [];
+    let minX = SRC_W, maxX = 0, minY = SRC_H, maxY = 0;
+    for (let i = 0; i < SRC_W * SRC_H; i++) {
+      if (data[i * 4 + 3] < 128) continue;
+      hit.push(i);
+      const px = i % SRC_W, py = (i / SRC_W) | 0;
+      if (px < minX) minX = px;
+      if (px > maxX) maxX = px;
+      if (py < minY) minY = py;
+      if (py > maxY) maxY = py;
+    }
+    if (hit.length < 2000) return false; // font did not render as expected
+
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    markW = maxX - minX;
+    dots = [];
+    for (let n = 0; n < count; n++) {
+      const i = hit[(Math.random() * hit.length) | 0];
+      const px = (i % SRC_W) + Math.random(), py = ((i / SRC_W) | 0) + Math.random();
+      dots.push({
+        x: px - cx, y: py - cy, z: (Math.random() - 0.5) * DEPTH,
+        sx: (Math.random() - 0.5) * 2600, sy: (Math.random() - 0.5) * 1700, sz: (Math.random() - 0.5) * 1800,
+        d: Math.random() * 0.35,
+        c: data[i * 4] > data[i * 4 + 1] ? 0 : 1,
+      });
+    }
+    return true;
+  };
+
+  const state = { assemble: reduced ? 1 : 0, yaw: -0.28, pitch: 0.05 };
+  const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  let dpr = 1;
+  let visible = true;
+  let ready = false;
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, mobile.matches ? 1.5 : 2);
+    canvas.width = Math.round(section.clientWidth * dpr);
+    canvas.height = Math.round(section.clientHeight * dpr);
+  };
+
+  const ease = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+
+  const draw = () => {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const small = mobile.matches;
+    const size = Math.min(section.clientWidth * (small ? 0.78 : 0.45), 700) * dpr;
+    const scale = size / markW;
+    const cx = w * (small ? 0.5 : 0.7), cy = h * (small ? 0.28 : 0.43);
+    const F = 1500;
+    const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const dot = (small ? 1.05 : 1.25) * dpr;
+    const n = dots.length;
+    const X = new Float32Array(n), Y = new Float32Array(n), S = new Float32Array(n), B = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const d = dots[i];
+      const e = ease((state.assemble - d.d) / 0.65);
+      const ax = d.sx + (d.x - d.sx) * e, ay = d.sy + (d.y - d.sy) * e, az = d.sz + (d.z - d.sz) * e;
+      const x1 = ax * cyaw + az * syaw;
+      const z1 = -ax * syaw + az * cyaw;
+      const y1 = ay * cp - z1 * sp;
+      const z2 = ay * sp + z1 * cp;
+      const k = F / (F + z2);
+      X[i] = cx + x1 * k * scale;
+      Y[i] = cy + y1 * k * scale;
+      S[i] = dot * k * (0.55 + 0.45 * e);
+      B[i] = d.c * 3 + (z2 < -45 ? 0 : z2 < 45 ? 1 : 2);
+    }
+    for (let b = 0; b < 6; b++) {
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) if (B[i] === b) ctx.rect(X[i] - S[i], Y[i] - S[i], S[i] * 2, S[i] * 2);
+      ctx.globalAlpha = ALPHAS[b % 3];
+      ctx.fillStyle = COLORS[(b / 3) | 0];
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const t0 = performance.now();
+  const frame = () => {
+    requestAnimationFrame(frame);
+    if (!ready || !visible || document.hidden) return;
+    pointer.sx += (pointer.x - pointer.sx) * 0.05;
+    pointer.sy += (pointer.y - pointer.sy) * 0.05;
+    const t = (performance.now() - t0) / 1000;
+    state.yaw = Math.sin(t * 0.42) * 0.55 + pointer.sx * 0.3;
+    state.pitch = Math.sin(t * 0.31 + 1.2) * 0.09 - pointer.sy * 0.14;
+    draw();
+  };
+
+  const start = () => {
+    if (!build(mobile.matches ? 4200 : 12000)) return;
+    resize();
+    new ResizeObserver(() => {
+      resize();
+      if (reduced) draw();
+    }).observe(section);
+    ready = true;
+    draw();
+    wrap.classList.add("is-ready");
+    if (reduced) return;
+    if (window.matchMedia("(pointer: fine)").matches) {
+      section.addEventListener("pointermove", (e) => {
+        const r = section.getBoundingClientRect();
+        pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      });
+      section.addEventListener("pointerleave", () => { pointer.x = 0; pointer.y = 0; });
+    }
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(section);
+    gsap.to(state, { assemble: 1, duration: 2.8, ease: "power2.out", delay: 0.25 });
+    requestAnimationFrame(frame);
+  };
+
+  // Wait for the brand font so the dots are sampled from Oxanium, not a fallback face.
+  (document.fonts?.load(FONT, "</ai>") ?? Promise.resolve([])).then((faces) => {
+    if (faces.length) start();
+  }).catch(() => undefined);
 }
 
 boot();
