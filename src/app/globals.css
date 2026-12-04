@@ -147,3 +147,8 @@
 .apx-enquiry button{background:#9c5a35;color:#fff}
 .apx-enquiry button:hover{background:#7f4828;box-shadow:inset 0 0 0 1px #c88760}
 .apx-enquiry-note a{color:var(--ink)}
+
+/* Crossfade between pages instead of a hard cut (supporting browsers; others navigate as before). */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

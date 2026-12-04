@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "build:motion": "esbuild src/motion/apex-motion.ts --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=public/apex-motion.js",
-    "predev": "npm run build:motion",
+    "build:smooth": "esbuild src/motion/apex-smooth.ts --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=public/apex-smooth.js",
+    "predev": "npm run build:motion && npm run build:smooth",
     "dev": "next dev",
-    "prebuild": "npm run build:motion",
+    "prebuild": "npm run build:motion && npm run build:smooth",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint"

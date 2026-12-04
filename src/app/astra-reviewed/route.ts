@@ -15,7 +15,8 @@ const motionCss=".motion-pending .hero h1,.motion-pending .hero .eyebrow,.motion
 ".jump span,.venture-link span,.footer-action span,.footer-title{transition:transform .6s cubic-bezier(.19,1,.22,1),color .3s}.jump:hover span{transform:translateY(4px)}.venture-link:hover span:first-of-type,.footer-action:hover span{transform:translate(3px,-3px)}"+
 ".jump:hover{color:var(--accent-text)}.footer-action{transition:background-color .3s,box-shadow .3s}.footer-action:hover{background:#7f4828;box-shadow:none}";
 /* Dark editorial theme and dot-mark hero (dot-mark preview). Typography is unchanged: Arial body, Oxanium brand. */
-const darkCss=":root{color-scheme:dark;--paper:#0a0c0b;--ink:#eceee9;--muted:#a3a89f;--line:#222725;--accent-text:#c88760}"+
+const darkCss="@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}"+
+":root{color-scheme:dark;--paper:#0a0c0b;--ink:#eceee9;--muted:#a3a89f;--line:#222725;--accent-text:#c88760}"+
 ".intro h2 span{color:#6f746d}.service-list{color:#cdd0c9}.capability p,.intro p,.venture p,.projects-intro,.training-lead{color:#b5b9b1}.training-team{color:#8f948c}.footer{background:#0f1211}"+
 ".btn-primary,.footer-action{background:#9c5a35;color:#fff}.btn-primary:hover,.footer-action:hover{background:#7f4828;color:#fff;box-shadow:inset 0 0 0 1px #c88760}"+
 ".training-more:hover{background:#9c5a35;color:#fff}.venture-art{border-color:var(--line)}"+

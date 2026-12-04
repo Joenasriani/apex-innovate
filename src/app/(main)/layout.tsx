@@ -9,6 +9,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       <Header />
       {children}
       <Footer />
+      <Script src="/apex-smooth.js" strategy="afterInteractive" />
       <Script src="/apex-desk.js" strategy="afterInteractive" />
     </div>
   );

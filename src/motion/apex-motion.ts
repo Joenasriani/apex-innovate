@@ -21,6 +21,21 @@ import Lenis from "lenis";
 
 const root = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const APEX_GLIDE_KEY = "apex:glide"; // set by apex-smooth.js when a secondary page links to a homepage section
+
+/** Hash handed over from another page, read once. */
+function takeGlideTarget(): HTMLElement | null {
+  try {
+    const hash = sessionStorage.getItem(APEX_GLIDE_KEY);
+    if (!hash) return null;
+    sessionStorage.removeItem(APEX_GLIDE_KEY);
+    const target = document.querySelector<HTMLElement>(hash);
+    if (target) history.replaceState(null, "", "/" + hash);
+    return target;
+  } catch {
+    return null;
+  }
+}
 
 function release() {
   root.classList.remove("motion-pending");
@@ -31,7 +46,11 @@ function boot() {
   if (!document.querySelector(".hero")) return release();
   // The dot mark runs for everyone; reduced-motion visitors get one still frame.
   createDotMark();
-  if (reduced) return release();
+  if (reduced) {
+    // Honour the preference: go straight to the section, no glide.
+    takeGlideTarget()?.scrollIntoView();
+    return release();
+  }
   try {
     start();
   } catch (error) {
@@ -54,6 +73,9 @@ function start() {
     prevent: (node: HTMLElement) => !!node.closest?.("#apex-desk"),
   });
   lenis.on("scroll", ScrollTrigger.update);
+  // Arrived from Contact, Privacy or Terms: land on the hero, then glide to the chosen section.
+  const glideTo = takeGlideTarget();
+  if (glideTo) gsap.delayedCall(0.7, () => lenis.scrollTo(glideTo, { offset: -32, duration: 1.9, easing: (t: number) => 1 - Math.pow(1 - t, 4) }));
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
