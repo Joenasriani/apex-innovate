@@ -14,12 +14,12 @@ export const HOME_TITLE = "Apex Innovate | AI, Innovation & Creative Technology 
 export const HOME_DESCRIPTION =
   "UAE-based AI development, innovation consultancy, software development, digital commerce, creative technology and marketing solutions for businesses.";
 
-/** Branded sharing card: 1200x630, composed from the approved hero artwork and the Oxanium wordmark. */
+/** Branded sharing card: 1200x630, approved dark code mark and Oxanium wordmark. */
 export const SOCIAL_IMAGE = {
-  url: `${SITE_URL}/apex-og.jpg`,
+  url: `${SITE_URL}/apex-og.png`,
   width: 1200,
   height: 630,
-  alt: "apex innovate wordmark beside the copper architectural sculpture, with the line Ideas with forward intent.",
+  alt: "Apex Innovate code mark and lowercase wordmark on a dark background.",
 } as const;
 
 /** Metadata for a secondary page: own title, description, canonical, Open Graph and Twitter. */
